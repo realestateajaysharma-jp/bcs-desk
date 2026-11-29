@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v231">
-<!-- BCS DESK BUILD bcs-desk-v231 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v232">
+<!-- BCS DESK BUILD bcs-desk-v232 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17696,7 +17696,7 @@ body :is(.panel,.dash-card,.cat-card,.pcard,.adv-panel,.auc-card):hover{box-shad
 
 /* --- workflow steps read as engagement stages --- */
 body .page-flow{padding-top:12px;border-top:1px solid var(--adv-rule)}
-body .page-flow::before{content:"RECOMMENDED PATH";grid-column:1/-1;display:block;font:800 10px/1 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--gold);margin-bottom:2px}
+body .page-flow::before{content:none!important;display:none!important}
 body .page-flow .step-card{padding:13px 14px;border-radius:14px}
 body .page-flow .step-n{font-family:var(--adv-serif);font-size:14px;background:linear-gradient(135deg,var(--gold),var(--gold-deep,#A57B36))!important;color:#14170F}
 body .sec-head h3::before{background:linear-gradient(180deg,var(--gold),var(--gold-deep,#A57B36))!important}
@@ -17736,7 +17736,6 @@ body .ticker-live{letter-spacing:.16em!important}
   body.bcs-native .adv-method small{flex:0 0 auto !important;white-space:nowrap !important}
   body.bcs-native :is(.panel,.dash-card,.cat-card,.pcard,.adv-panel,.auc-card){border-radius:16px !important}
   body.bcs-native .page-flow{grid-template-columns:1fr !important}
-  body.bcs-native .page-flow::before{font-size:11px !important}
   body.bcs-native .lock-card{border-radius:26px !important;padding:26px 22px calc(22px + var(--bcs-safe-b)) !important}
   body.bcs-native .lock-card h2{font-size:31px !important}
   body.bcs-native .lock-card :is(button,.btn){min-height:46px !important}
@@ -73448,7 +73447,7 @@ body.bcs-native .digi-panel{padding:14px!important}
 </style>
 <style id="bcsMobileShellV227">
 /* ============================================================
-   BCS MOBILE SHELL v231 — clean native-style phone layout (body.bcs-native)
+   BCS MOBILE SHELL v232 — clean native-style phone layout (body.bcs-native)
    · Three-icon app bar; Add / Quick / Deck live inside the single Tools button.
    · Desk controls and tools share one reachable sheet.
    · One unified bottom surface: command row + five-tab navigation.
@@ -73880,6 +73879,68 @@ body.bcs-native .digi-panel{padding:14px!important}
   body.bcs-native #view-dashboard .hero-road{min-height:0!important;padding:0!important;gap:2px!important}
   body.bcs-native #view-dashboard .hero-road h3{font-size:9px!important;margin:0 0 2px!important}
   body.bcs-native #view-dashboard .hero-road-rows{margin-top:0!important;padding-bottom:0!important}
+
+  /* ---------- 9 · v232: no repeated path, one real page navigator ---------- */
+  body.bcs-native .page-flow,
+  body.bcs-native .page-jump{display:none!important}
+  body.bcs-native #navMorePanel{
+    position:fixed!important;
+    inset:calc(var(--bcs-safe-t) + 8px) 8px calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + var(--bcs-app-bar-h) + 8px)!important;
+    width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;
+    display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+    z-index:480!important;padding:10px 10px calc(12px + var(--bcs-safe-b))!important;
+    border-radius:22px!important;background:var(--panel)!important;
+    border:1px solid var(--line)!important;box-shadow:0 30px 70px -22px rgba(0,0,0,.7)!important;
+    overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-head{
+    position:sticky!important;top:0!important;z-index:3!important;
+    display:flex!important;align-items:center!important;gap:8px!important;
+    margin:-10px -10px 8px!important;padding:12px 12px 8px!important;
+    background:var(--panel)!important;border-bottom:1px solid var(--line)!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-head b{flex:1 1 auto!important;font-size:16px!important}
+  body.bcs-native #navMorePanel .nav-more-head span{display:none!important}
+  body.bcs-native #navMorePanel .bcs-pages-close{
+    flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;
+    margin:0!important;padding:0!important;border-radius:12px!important;
+    border:1px solid var(--line)!important;display:grid!important;place-items:center!important;
+    background:color-mix(in oklab,var(--gold,#C79A2E) 12%,var(--panel))!important;
+    color:var(--ink)!important;font-size:16px!important;font-weight:800!important;
+  }
+  body.bcs-native #navMorePanel .nav-page-search{
+    position:sticky!important;top:55px!important;z-index:3!important;
+    width:100%!important;min-height:44px!important;margin:0 0 8px!important;
+    background:color-mix(in oklab,var(--panel) 94%,var(--ink))!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-group{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;padding:8px 0!important;margin:0!important;
+    border-top:1px solid var(--line)!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-group[data-more-group="1. Start here"]{border-top:0!important;padding-top:0!important}
+  body.bcs-native #navMorePanel .nav-more-group-title{
+    grid-column:1/-1!important;margin:0!important;padding:4px 8px!important;
+    font:800 9px/1 'DM Sans',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;
+    color:var(--gold)!important;
+  }
+  body.bcs-native #navMorePanel [data-view]{
+    min-height:48px!important;height:auto!important;font-size:12px!important;
+    gap:6px!important;padding:6px 8px!important;overflow:hidden!important;
+  }
+  body.bcs-native #navMorePanel [data-view] .nav-lbl,
+  body.bcs-native #navMorePanel [data-view] .nav-pin-txt{
+    min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  }
+  body.bcs-native #navMorePanel .nav-pin-toggle{
+    flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
+    margin-left:auto!important;padding:0!important;border-radius:8px!important;
+    display:grid!important;place-items:center!important;font-size:14px!important;line-height:1!important;
+  }
+  body.bcs-native #navMorePanel .nav-urls{
+    grid-template-columns:1fr!important;gap:6px!important;margin:8px 0 0!important;
+    padding:10px 0 0!important;border-top:1px solid var(--line)!important;
+  }
 </style>
 <script id="bcsDigiPinJs">
 (function(){
@@ -74312,6 +74373,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     { id:'bcsDeckBtn', label:'Deck' }
   ];
   var quick = null, bar = null, moved = [], secondaryMoved = [], quickExtraMoved = [], deskWrap = null, quickWrap = null, appliedPhone = false;
+  var pagesPanel = null, pagesClose = null, pagesParent = null, pagesNext = null;
 
   function restoreHeader(){
     moved.slice().reverse().forEach(function(m){
@@ -74464,17 +74526,56 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(sp) sp.textContent = '▦'; else t.innerHTML = '<span>▦</span>';
     }
   }
+
+  /* More becomes a real full-screen page navigator on phones. Moving it out of
+     the tab-bar stacking context makes every page button tappable. */
+  function mountPagesSheet(){
+    var p = document.getElementById('navMorePanel');
+    if(!p || pagesClose) return;
+    pagesPanel = p;
+    if(!pagesParent){ pagesParent = p.parentNode; pagesNext = p.nextSibling; }
+    ['position','top','left','right','bottom','width','max-height','overflow-y'].forEach(function(k){
+      try{ p.style.removeProperty(k); }catch(e){}
+    });
+    if(p.parentNode !== document.body) document.body.appendChild(p);
+    var head = p.querySelector('.nav-more-head');
+    if(!head) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bcs-pages-close';
+    b.setAttribute('aria-label','Close all pages');
+    b.setAttribute('title','Close all pages');
+    b.textContent = '✕';
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      try{ bcsNavMoreClose(); }catch(err){ p.hidden = true; }
+    });
+    head.appendChild(b);
+    pagesClose = b;
+  }
+  function restorePagesSheet(){
+    if(pagesClose && pagesClose.parentNode) pagesClose.parentNode.removeChild(pagesClose);
+    pagesClose = null;
+    var p = pagesPanel || document.getElementById('navMorePanel');
+    if(p && pagesParent){
+      try{ pagesParent.insertBefore(p, pagesNext && pagesNext.parentNode === pagesParent ? pagesNext : null); }
+      catch(e){ try{ pagesParent.appendChild(p); }catch(e2){} }
+    }
+    pagesPanel = null; pagesParent = null; pagesNext = null;
+  }
   function apply(){
     if(MQ.matches){
       appliedPhone = true;
       mountHeader();
       mountBar();
       mountQuickTools();
+      mountPagesSheet();
       mountDeskControls();
       collapseDockForPhone();
       forceHbtnsVisible();
-    }else if(appliedPhone || quick || bar || deskWrap || quickWrap){
+    }else if(appliedPhone || quick || bar || deskWrap || quickWrap || pagesClose){
       appliedPhone = false;
+      restorePagesSheet();
       restoreQuickTools();
       restoreDeskControls();
       restoreHeader();
