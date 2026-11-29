@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v229">
-<!-- BCS DESK BUILD bcs-desk-v229 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v231">
+<!-- BCS DESK BUILD bcs-desk-v231 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -73448,28 +73448,26 @@ body.bcs-native .digi-panel{padding:14px!important}
 </style>
 <style id="bcsMobileShellV227">
 /* ============================================================
-   BCS MOBILE SHELL v229 — phone-only app layout (body.bcs-native)
-   · Real brand + quick actions in row 1; all other icons in row 2.
-   · Four-slot bottom command bar — each button has its own slot.
-   · Safe-area defaults work on real iPhone (no QA harness needed).
+   BCS MOBILE SHELL v231 — clean native-style phone layout (body.bcs-native)
+   · Three-icon app bar; Add / Quick / Deck live inside the single Tools button.
+   · Desk controls and tools share one reachable sheet.
+   · One unified bottom surface: command row + five-tab navigation.
    ============================================================ */
 
-/* Safe-area defaults so live iPhone behaves like the QA harness. */
-:root{--bcs-safe-t:env(safe-area-inset-top,0px);--bcs-safe-b:env(safe-area-inset-bottom,0px);--bcs-app-bar-h:64px}
+:root{--bcs-safe-t:env(safe-area-inset-top,0px);--bcs-safe-b:env(safe-area-inset-bottom,0px);--bcs-app-bar-h:56px;--bcs-tabbar-h:58px}
 @media (max-width:430px){
 
-  /* ---------- 1 · compact two-row app bar ---------- */
+  /* ---------- 1 · single-row app bar ---------- */
   body.bcs-native header{
     position:sticky!important;top:0!important;z-index:100!important;
-    padding:calc(6px + var(--bcs-safe-t)) 0 6px!important;
-    box-shadow:0 10px 24px -20px rgba(0,0,0,.55)!important;
+    padding:calc(5px + var(--bcs-safe-t)) 0 5px!important;
+    box-shadow:0 8px 20px -18px rgba(0,0,0,.6)!important;
   }
   body.bcs-native header .hwrap-top{
     display:grid!important;
-    grid-template-columns:minmax(76px,1fr) auto!important;
-    grid-template-rows:32px 38px!important;
-    align-items:center!important;
-    column-gap:6px!important;row-gap:5px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:32px!important;
+    align-items:center!important;column-gap:6px!important;
     padding:0 8px!important;min-height:0!important;
   }
   body.bcs-native .hwrap-top .brand{
@@ -73477,12 +73475,13 @@ body.bcs-native .digi-panel{padding:14px!important}
     gap:5px!important;overflow:hidden!important;
   }
   body.bcs-native .hwrap-top .brand .logo{
-    width:26px!important;height:26px!important;min-width:26px!important;
-    border-radius:8px!important;font-size:9px!important;
+    width:24px!important;height:24px!important;min-width:24px!important;
+    border-radius:7px!important;font-size:9px!important;
   }
   body.bcs-native .hwrap-top .brand h1{
     font-size:11px!important;line-height:1.05!important;max-width:none!important;
     white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    letter-spacing:-.2px!important;margin:0!important;
   }
   body.bcs-native .hwrap-top .brand p{display:none!important}
   body.bcs-native .hwrap-top .spacer,
@@ -73490,51 +73489,39 @@ body.bcs-native .digi-panel{padding:14px!important}
 
   body.bcs-native .hwrap-quick{
     grid-area:1/2!important;display:flex!important;flex-wrap:nowrap!important;
-    gap:4px!important;width:auto!important;max-width:none!important;overflow:visible!important;
+    gap:5px!important;width:auto!important;max-width:none!important;overflow:visible!important;
   }
   body.bcs-native .hwrap-quick>*{
-    width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
     padding:0!important;display:grid!important;place-items:center!important;
-    border-radius:8px!important;font-size:11px!important;
+    border-radius:9px!important;font-size:11px!important;
+    box-sizing:border-box!important;overflow:hidden!important;
   }
+  body.bcs-native #searchEngineBtn,
+  body.bcs-native #addProjectTop,
+  body.bcs-native #qaTrigger,
+  body.bcs-native #bcsDeckBtn,
+  body.bcs-native #bcsAskBtn,
+  body.bcs-native #lockBtn{
+    display:grid!important;visibility:visible!important;
+    width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;
+  }
+  body.bcs-native .hwrap-quick #addProjectTop,
+  body.bcs-native .hwrap-quick #qaTrigger,
+  body.bcs-native .hwrap-quick #bcsDeckBtn,
   body.bcs-native .hwrap-quick #bcsAskBtn{font-size:0!important}
-  body.bcs-native .hwrap-quick #bcsAskBtn::after{content:'✦';font-size:12px!important}
+  body.bcs-native .hwrap-quick #addProjectTop::after{content:'+';font-size:18px!important;font-weight:800!important;line-height:1!important}
+  body.bcs-native .hwrap-quick #qaTrigger::after{content:'⚡';font-size:13px!important;line-height:1!important}
+  body.bcs-native .hwrap-quick #bcsDeckBtn::after{content:'⌘';font-size:14px!important;line-height:1!important}
+  body.bcs-native .hwrap-quick #bcsAskBtn::after{content:'✦';font-size:13px!important;line-height:1!important}
   body.bcs-native .hwrap-quick #searchEngineBtn{order:0!important}
   body.bcs-native .hwrap-quick .lbl,
   body.bcs-native .hbtns .lbl,
   body.bcs-native #qaTrigger kbd{display:none!important}
-  body.bcs-native #qaTrigger,
-  body.bcs-native #exportBtn,
-  body.bcs-native #importBtn,
-  body.bcs-native #soundBtn{display:flex!important}
-
-  body.bcs-native .hwrap-top .hbtns{
-    grid-area:2/1/3/3!important;justify-self:stretch!important;
-    width:100%!important;min-width:0!important;height:38px!important;
-    padding:0!important;margin:0!important;gap:5px!important;
-    display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
-    align-items:center!important;
-    overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
-    -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
-  }
-  body.bcs-native .hwrap-top .hbtns>*{
-    width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
-    padding:0!important;display:grid!important;place-items:center!important;
-    border-radius:9px!important;visibility:visible!important;
-  }
-  body.bcs-native #exportBtn,
-  body.bcs-native #importBtn,
-  body.bcs-native #soundBtn,
-  body.bcs-native #sectionMgrGlobalBtn,
-  body.bcs-native #accentBtn,
-  body.bcs-native #themeBtn,
-  body.bcs-native #backupChipBtn,
-  body.bcs-native #reminderBellBtn{
-    display:grid!important;visibility:visible!important;
-  }
+  body.bcs-native .hwrap-top .hbtns{display:none!important}
+  body.bcs-native .role-chip{display:none!important}
   body.bcs-native .hwrap-top .hbtns svg,
   body.bcs-native .hwrap-quick svg{width:14px!important;height:14px!important}
-  body.bcs-native .role-chip{display:none!important}
 
   /* ---------- 2 · content reaches the real top and the real end ---------- */
   body.bcs-native main{
@@ -73544,57 +73531,105 @@ body.bcs-native .digi-panel{padding:14px!important}
   body.bcs-native .view{padding-bottom:0!important}
   body.bcs-native #view-dashboard::before{inset:0!important}
 
-  /* ---------- 3 · labelled command bar: four equal slots, no overlap ---------- */
+  /* ---------- 3 · unified bottom surface: command row + tabs ---------- */
   body.bcs-native #bcsMobileActions{
-    position:fixed!important;left:8px!important;right:8px!important;
-    bottom:calc(var(--bcs-tabbar-h,66px) + var(--bcs-safe-b) + 4px)!important;
-    height:66px!important;padding:4px 5px!important;gap:4px!important;border-radius:16px!important;
+    position:fixed!important;left:0!important;right:0!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b))!important;
+    height:var(--bcs-app-bar-h)!important;
+    padding:3px 6px!important;gap:4px!important;border-radius:14px 14px 0 0!important;
+    border:1px solid var(--line)!important;border-bottom:0!important;
     z-index:95!important;display:grid!important;
-    grid-template-columns:repeat(4,1fr)!important;
-    border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 26%,var(--line))!important;
-    background:color-mix(in oklab,var(--panel) 96%,var(--ink))!important;
-    box-shadow:0 14px 34px -18px rgba(0,0,0,.5)!important;
-    backdrop-filter:blur(12px) saturate(1.15)!important;
-    -webkit-backdrop-filter:blur(12px) saturate(1.15)!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    background:var(--panel)!important;box-shadow:none!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   }
-  .bcs-app-slot{position:relative;display:grid!important;place-items:center!important;min-width:0;padding:0!important}
+  .bcs-app-slot{
+    position:relative!important;display:grid!important;place-items:center!important;
+    grid-template-rows:40px 10px!important;align-content:center!important;
+    min-width:0!important;height:100%!important;padding:0!important;overflow:hidden!important;
+  }
   .bcs-app-slot::after{
-    content:attr(data-label);position:absolute;left:0;right:0;bottom:1px;
-    text-align:center;font:700 9px/1 'DM Sans',sans-serif;letter-spacing:.02em;
-    color:color-mix(in oklab,var(--ink) 62%,transparent)!important;pointer-events:none;
+    content:attr(data-label);grid-row:2!important;align-self:center!important;
+    text-align:center;font:800 8.5px/1 'DM Sans',sans-serif;letter-spacing:.02em;
+    color:color-mix(in oklab,var(--ink) 60%,transparent)!important;pointer-events:none;
   }
   body.bcs-native .bcs-app-btn{
     position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-    transform:none!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
-    margin:0!important;z-index:auto!important;border-radius:12px!important;
+    transform:none!important;grid-row:1!important;
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    margin:0!important;z-index:auto!important;border-radius:11px!important;
     display:grid!important;place-items:center!important;padding:0!important;
     box-sizing:border-box!important;overflow:hidden!important;
   }
   body.bcs-native #bcsMobileActions #toolDock{
     position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-    transform:none!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
-    margin:0!important;padding:0!important;gap:0!important;border-radius:12px!important;
-    overflow:hidden!important;display:grid!important;place-items:center!important;
+    transform:none!important;grid-row:1!important;
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    margin:0!important;padding:0!important;gap:0!important;border-radius:11px!important;
+    grid-template-columns:1fr!important;grid-template-rows:1fr!important;
+    justify-items:stretch!important;align-items:stretch!important;place-items:stretch!important;
+    overflow:hidden!important;display:grid!important;
     z-index:auto!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  }
+  body.bcs-native #toolDock.collapsed .dock-sep{display:none!important}
+  body.bcs-native #toolDock.collapsed #dockToggle{
+    position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+    width:100%!important;height:100%!important;
   }
   body.bcs-native #bcsMobileActions #toolDock #dockToggle{
     width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;
-    border-radius:12px!important;
+    border-radius:10px!important;
     border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 32%,var(--line))!important;
     background:color-mix(in oklab,var(--gold,#C79A2E) 12%,var(--panel))!important;
-    color:var(--ink)!important;display:grid!important;place-items:center!important;font-size:17px!important;
+    color:var(--ink)!important;display:grid!important;place-items:center!important;font-size:15px!important;
+    box-sizing:border-box!important;
   }
   body.bcs-native #bcsMobileActions #mediaDock{
     position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-    transform:none!important;width:42px!important;height:42px!important;margin:0!important;z-index:auto!important;
+    transform:none!important;grid-row:1!important;
+    width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+    margin:0!important;padding:0!important;z-index:auto!important;border:0!important;
+    display:grid!important;place-items:center!important;overflow:hidden!important;
   }
   body.bcs-native #bcsMobileActions #mediaDock .media-fab{
-    width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
-    border-radius:12px!important;display:grid!important;place-items:center!important;
+    position:static!important;transform:none!important;margin:0!important;
+    width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+    border:0!important;border-radius:11px!important;display:grid!important;place-items:center!important;
+    box-sizing:border-box!important;
   }
-  body.bcs-native #bcsMobileActions #geminiFab{display:flex!important}
-  body.bcs-native #bcsMobileActions #geminiFab svg{width:18px!important;height:18px!important}
+  body.bcs-native #bcsMobileActions #geminiFab{display:grid!important}
+  body.bcs-native #bcsMobileActions #geminiFab svg{width:16px!important;height:16px!important}
   body.bcs-native #bcsMobileActions #mobAdd{font-size:20px!important}
+
+  body.bcs-native #bcsTabBar{
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+    height:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b))!important;
+    padding:0 6px var(--bcs-safe-b)!important;margin:0!important;
+    display:block!important;z-index:92!important;
+    background:var(--panel)!important;border-top:1px solid var(--line)!important;
+    box-shadow:none!important;
+  }
+  body.bcs-native #bcsTabBar #nav{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:2px!important;height:var(--bcs-tabbar-h)!important;
+    padding:3px 0!important;margin:0!important;overflow:visible!important;
+  }
+  body.bcs-native #nav>.bcs-tab,
+  body.bcs-native #nav>.nav-more-wrap{
+    width:100%!important;min-width:0!important;height:52px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:2px!important;padding:0!important;margin:0!important;border-radius:10px!important;
+    font-size:9px!important;font-weight:700!important;line-height:1.1!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.bcs-native #nav>button:not(.bcs-tab):not(.nav-more-wrap){display:none!important}
+  body.bcs-native #navMoreBtn{
+    width:100%!important;height:100%!important;min-width:0!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:2px!important;padding:0!important;margin:0!important;border:0!important;border-radius:10px!important;
+    font-size:9px!important;font-weight:700!important;line-height:1.1!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
 
   /* tools open as a reachable sheet, not a hidden strip */
   body.bcs-native #bcsMobileActions #toolDock:not(.collapsed){
@@ -73616,6 +73651,56 @@ body.bcs-native .digi-panel{padding:14px!important}
   body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) #dockToggle{
     grid-column:1/-1!important;width:100%!important;height:42px!important;flex-direction:row!important;
     border-radius:12px!important;background:color-mix(in oklab,var(--gold,#C79A2E) 14%,var(--panel))!important;
+  }
+  body.bcs-native #toolDock .bcs-quick-tools{display:none!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools{
+    grid-column:1/-1!important;display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+    padding-bottom:10px!important;border-bottom:1px solid var(--line)!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools-title{
+    grid-column:1/-1!important;text-align:left!important;
+    font:800 9px/1 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--mut)!important;padding:0 2px!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools button{
+    width:100%!important;min-width:0!important;height:52px!important;min-height:52px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;padding:4px!important;margin:0!important;
+    border:1px solid var(--line)!important;border-radius:12px!important;
+    background:color-mix(in oklab,var(--gold,#C79A2E) 10%,var(--panel))!important;
+    color:var(--ink)!important;visibility:visible!important;opacity:1!important;
+    font-size:0!important;box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools button svg{width:15px!important;height:15px!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools button::after{
+    content:attr(data-label);font:800 8.5px/1 'DM Sans',sans-serif;
+    color:var(--ink)!important;white-space:nowrap!important;
+  }
+  body.bcs-native #toolDock .bcs-desk-controls{display:none!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls{
+    grid-column:1/-1!important;display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;
+    padding-top:10px!important;margin-top:2px!important;border-top:1px solid var(--line)!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls-title{
+    grid-column:1/-1!important;text-align:left!important;
+    font:800 9px/1 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--mut)!important;padding:0 2px!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls button{
+    width:100%!important;min-width:0!important;height:50px!important;min-height:50px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;padding:4px!important;margin:0!important;
+    border:1px solid var(--line)!important;border-radius:12px!important;
+    background:color-mix(in oklab,var(--panel) 92%,var(--ink))!important;
+    color:var(--ink)!important;visibility:visible!important;opacity:1!important;
+    font-size:0!important;box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls button svg{width:15px!important;height:15px!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls button::after{
+    content:attr(data-label);font:700 8.5px/1 'DM Sans',sans-serif;
+    color:var(--ink)!important;white-space:nowrap!important;
   }
   body.bcs-native #mediaPop .mp-hbtns button{min-width:36px!important;min-height:36px!important}
   body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) #dockToggle span{display:none!important}
@@ -73772,6 +73857,29 @@ body.bcs-native .digi-panel{padding:14px!important}
     margin-left:auto!important;flex:0 0 38px!important;
   }
 }
+
+  /* ---------- 8 · final compact dashboard pass ---------- */
+  body.bcs-native #view-dashboard .intro.hero-life{padding:8px!important}
+  body.bcs-native #view-dashboard .intro-main .eyebrow{display:none!important}
+  body.bcs-native #view-dashboard .intro-main h2{font-size:17px!important;line-height:1.1!important;margin:0 0 3px!important}
+  body.bcs-native #view-dashboard .intro-main p{-webkit-line-clamp:1!important;font-size:10px!important;line-height:1.25!important;margin:0 0 5px!important}
+  body.bcs-native #view-dashboard .hero-focus{min-height:26px!important;padding:4px 7px!important;font-size:9px!important;margin-top:5px!important}
+  body.bcs-native #view-dashboard .intro-cta{margin-top:5px!important;gap:5px!important}
+  body.bcs-native #view-dashboard .intro-cta .btn{height:28px!important;min-height:28px!important;padding:0 8px!important;font-size:9.5px!important}
+  body.bcs-native #view-dashboard .intro-right{margin-top:6px!important}
+  body.bcs-native #view-dashboard .intro-stats .istat{height:42px!important;flex:0 0 68px!important;width:68px!important;padding:4px!important}
+  body.bcs-native #view-dashboard .intro-stats .istat b{font-size:14px!important}
+  body.bcs-native #view-dashboard .intro-stats .istat span{font-size:8px!important}
+  body.bcs-native #view-dashboard .hero-pulse{margin-top:6px!important}
+  body.bcs-native #view-dashboard .hero-road-row{min-height:38px!important;flex:0 0 126px!important;width:126px!important;padding:4px 6px!important}
+  body.bcs-native #view-dashboard .hero-road-row b{font-size:9.5px!important}
+  body.bcs-native #view-dashboard .hero-road-row small,
+  body.bcs-native #view-dashboard .hero-road-row em{font-size:8px!important}
+  body.bcs-native #view-dashboard .intro-stats{height:44px!important;min-height:44px!important;gap:5px!important}
+  body.bcs-native #view-dashboard .hero-pulse{padding:0!important}
+  body.bcs-native #view-dashboard .hero-road{min-height:0!important;padding:0!important;gap:2px!important}
+  body.bcs-native #view-dashboard .hero-road h3{font-size:9px!important;margin:0 0 2px!important}
+  body.bcs-native #view-dashboard .hero-road-rows{margin-top:0!important;padding-bottom:0!important}
 </style>
 <script id="bcsDigiPinJs">
 (function(){
@@ -74181,14 +74289,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
   'use strict';
   var MQ = window.matchMedia('(max-width:430px)');
-  var HEADER_IDS = ['searchEngineBtn','addProjectTop','qaTrigger','bcsDeckBtn','bcsAskBtn','lockBtn'];
+  var HEADER_IDS = ['searchEngineBtn','bcsAskBtn','lockBtn'];
   var BAR_ITEMS = [
     { id:'toolDock', label:'Tools', cls:'' },
     { id:'mobAdd', label:'Add', cls:'bcs-app-btn' },
     { id:'mediaDock', label:'Music', cls:'' },
     { id:'geminiFab', label:'AI', cls:'bcs-app-btn' }
   ];
-  var quick = null, bar = null, moved = [], appliedPhone = false;
+  var SECONDARY = [
+    { id:'exportBtn', label:'Backup' },
+    { id:'importBtn', label:'Restore' },
+    { id:'sectionMgrGlobalBtn', label:'Sections' },
+    { id:'accentBtn', label:'Color' },
+    { id:'themeBtn', label:'Theme' },
+    { id:'soundBtn', label:'Sound' },
+    { id:'backupChipBtn', label:'Health' },
+    { id:'reminderBellBtn', label:'Alerts' }
+  ];
+  var QUICK_EXTRA = [
+    { id:'addProjectTop', label:'Add' },
+    { id:'qaTrigger', label:'Quick' },
+    { id:'bcsDeckBtn', label:'Deck' }
+  ];
+  var quick = null, bar = null, moved = [], secondaryMoved = [], quickExtraMoved = [], deskWrap = null, quickWrap = null, appliedPhone = false;
 
   function restoreHeader(){
     moved.slice().reverse().forEach(function(m){
@@ -74260,20 +74383,100 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
   }
 
-  function forceHbtnsVisible(){
-    ['sectionMgrGlobalBtn','accentBtn','themeBtn','soundBtn','backupChipBtn','reminderBellBtn','exportBtn','importBtn'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(el){ el.style.setProperty('visibility','visible','important'); }
+  function restoreDeskControls(){
+    secondaryMoved.slice().reverse().forEach(function(m){
+      if(!m.el || !m.parent) return;
+      try{ m.parent.insertBefore(m.el, m.next && m.next.parentNode === m.parent ? m.next : null); }
+      catch(e){ try{ m.parent.appendChild(m.el); }catch(e2){} }
+      m.el.removeAttribute('data-label');
     });
+    secondaryMoved = [];
+    if(deskWrap && deskWrap.parentNode) deskWrap.parentNode.removeChild(deskWrap);
+    deskWrap = null;
+  }
+  function mountDeskControls(){
+    if(deskWrap) return;
+    var dock = document.getElementById('toolDock');
+    if(!dock) return;
+    deskWrap = document.createElement('div');
+    deskWrap.className = 'bcs-desk-controls';
+    deskWrap.id = 'bcsDeskControls';
+    var title = document.createElement('div');
+    title.className = 'bcs-desk-controls-title';
+    title.textContent = 'Desk controls';
+    deskWrap.appendChild(title);
+    SECONDARY.forEach(function(spec){
+      var el = document.getElementById(spec.id);
+      if(!el || el.parentNode === deskWrap) return;
+      secondaryMoved.push({ el:el, parent:el.parentNode, next:el.nextSibling });
+      el.setAttribute('data-label', spec.label);
+      el.style.setProperty('visibility','visible','important');
+      deskWrap.appendChild(el);
+    });
+    dock.appendChild(deskWrap);
+  }
+  function restoreQuickTools(){
+    quickExtraMoved.slice().reverse().forEach(function(m){
+      if(!m.el || !m.parent) return;
+      try{ m.parent.insertBefore(m.el, m.next && m.next.parentNode === m.parent ? m.next : null); }
+      catch(e){ try{ m.parent.appendChild(m.el); }catch(e2){} }
+      m.el.removeAttribute('data-label');
+    });
+    quickExtraMoved = [];
+    if(quickWrap && quickWrap.parentNode) quickWrap.parentNode.removeChild(quickWrap);
+    quickWrap = null;
+  }
+  function mountQuickTools(){
+    if(quickWrap) return;
+    var dock = document.getElementById('toolDock');
+    if(!dock) return;
+    quickWrap = document.createElement('div');
+    quickWrap.className = 'bcs-quick-tools';
+    quickWrap.id = 'bcsQuickTools';
+    var title = document.createElement('div');
+    title.className = 'bcs-quick-tools-title';
+    title.textContent = 'Quick actions';
+    quickWrap.appendChild(title);
+    QUICK_EXTRA.forEach(function(spec){
+      var el = document.getElementById(spec.id);
+      if(!el || el.parentNode === quickWrap) return;
+      quickExtraMoved.push({ el:el, parent:el.parentNode, next:el.nextSibling });
+      el.setAttribute('data-label', spec.label);
+      el.style.setProperty('visibility','visible','important');
+      quickWrap.appendChild(el);
+    });
+    dock.appendChild(quickWrap);
+  }
+  function forceHbtnsVisible(){
+    SECONDARY.forEach(function(spec){
+      var el=document.getElementById(spec.id);
+      if(el) el.style.setProperty('visibility','visible','important');
+    });
+  }
+  function collapseDockForPhone(){
+    var d = document.getElementById('toolDock');
+    if(!d) return;
+    d.classList.add('collapsed');
+    var t = document.getElementById('dockToggle');
+    if(t){
+      t.setAttribute('aria-expanded','false');
+      var sp = t.querySelector('span');
+      if(sp) sp.textContent = '▦'; else t.innerHTML = '<span>▦</span>';
+    }
   }
   function apply(){
     if(MQ.matches){
       appliedPhone = true;
       mountHeader();
       mountBar();
+      mountQuickTools();
+      mountDeskControls();
+      collapseDockForPhone();
       forceHbtnsVisible();
-    }else if(appliedPhone || quick || bar){
+    }else if(appliedPhone || quick || bar || deskWrap || quickWrap){
       appliedPhone = false;
+      restoreQuickTools();
+      restoreDeskControls();
       restoreHeader();
       restoreBar();
     }
