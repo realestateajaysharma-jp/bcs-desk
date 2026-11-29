@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v232">
-<!-- BCS DESK BUILD bcs-desk-v232 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v234">
+<!-- BCS DESK BUILD bcs-desk-v234 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -73447,7 +73447,7 @@ body.bcs-native .digi-panel{padding:14px!important}
 </style>
 <style id="bcsMobileShellV227">
 /* ============================================================
-   BCS MOBILE SHELL v232 — clean native-style phone layout (body.bcs-native)
+   BCS MOBILE SHELL v234 — clean native-style phone layout (body.bcs-native)
    · Three-icon app bar; Add / Quick / Deck live inside the single Tools button.
    · Desk controls and tools share one reachable sheet.
    · One unified bottom surface: command row + five-tab navigation.
@@ -73893,6 +73893,7 @@ body.bcs-native .digi-panel{padding:14px!important}
     border:1px solid var(--line)!important;box-shadow:0 30px 70px -22px rgba(0,0,0,.7)!important;
     overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
   }
+  body.bcs-native #navMorePanel[hidden]{display:none!important}
   body.bcs-native #navMorePanel .nav-more-head{
     position:sticky!important;top:0!important;z-index:3!important;
     display:flex!important;align-items:center!important;gap:8px!important;
@@ -73941,6 +73942,48 @@ body.bcs-native .digi-panel{padding:14px!important}
     grid-template-columns:1fr!important;gap:6px!important;margin:8px 0 0!important;
     padding:10px 0 0!important;border-top:1px solid var(--line)!important;
   }
+  body.bcs-native #navMorePanel[hidden]{display:none!important}
+  /* ---------- 10 · v234: visible page navigation bar ---------- */
+  body.bcs-native header{
+    flex-direction:column!important;align-items:stretch!important;
+    gap:0!important;padding-bottom:0!important;
+  }
+  body.bcs-native header>.hwrap-top{width:100%!important}
+  body.bcs-native #bcsMobilePageNav{
+    flex:0 0 auto!important;width:100%!important;min-width:0!important;
+    display:flex!important;align-items:center!important;gap:6px!important;
+    height:44px!important;padding:0 8px 6px!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+    border-top:1px solid var(--line)!important;background:var(--panel)!important;
+  }
+  body.bcs-native #bcsMobilePageNav::-webkit-scrollbar{display:none!important}
+  body.bcs-native #bcsMobilePageNav .bcs-pagenav-btn{
+    flex:0 0 auto!important;height:32px!important;min-height:32px!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    gap:5px!important;padding:0 9px!important;margin:0!important;
+    border:1px solid var(--line)!important;border-radius:999px!important;
+    background:color-mix(in oklab,var(--panel) 92%,var(--ink))!important;
+    color:var(--ink)!important;font:700 10.5px/1 'DM Sans',sans-serif!important;
+    white-space:nowrap!important;box-sizing:border-box!important;
+  }
+  body.bcs-native #bcsMobilePageNav .bcs-pagenav-btn svg{width:13px!important;height:13px!important}
+  body.bcs-native #bcsMobilePageNav .bcs-pagenav-btn.on{
+    background:linear-gradient(135deg,var(--gold,#C79A2E),color-mix(in oklab,var(--gold,#C79A2E) 72%,var(--olive)))!important;
+    border-color:color-mix(in oklab,var(--gold,#C79A2E) 55%,var(--line))!important;
+    color:#15170F!important;
+  }
+  body.bcs-native #bcsMobilePageNav .bcs-pagenav-all{
+    flex:0 0 auto!important;height:32px!important;min-height:32px!important;
+    display:inline-flex!important;align-items:center!important;gap:4px!important;
+    padding:0 10px!important;margin:0 2px 0 0!important;
+    border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 45%,var(--line))!important;
+    border-radius:999px!important;background:color-mix(in oklab,var(--gold,#C79A2E) 12%,var(--panel))!important;
+    color:var(--ink)!important;font:800 10px/1 'DM Sans',sans-serif!important;
+    letter-spacing:.06em!important;white-space:nowrap!important;
+  }
+  body.bcs-native #navMorePanel{top:calc(var(--bcs-safe-t) + 94px)!important}
+  body.bcs-native #bcsMobilePageNav .bcs-pagenav-lbl{max-width:none!important}
 </style>
 <script id="bcsDigiPinJs">
 (function(){
@@ -74374,6 +74417,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   ];
   var quick = null, bar = null, moved = [], secondaryMoved = [], quickExtraMoved = [], deskWrap = null, quickWrap = null, appliedPhone = false;
   var pagesPanel = null, pagesClose = null, pagesParent = null, pagesNext = null;
+  var pageNav = null, goWrapped = false;
 
   function restoreHeader(){
     moved.slice().reverse().forEach(function(m){
@@ -74563,6 +74607,78 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     pagesPanel = null; pagesParent = null; pagesNext = null;
   }
+
+  /* Visible page navigation bar: page names, horizontally scrollable. */
+  function syncPageNav(){
+    if(!pageNav) return;
+    var active = (document.querySelector('.view.on') || {}).id || '';
+    active = active.replace(/^view-/, '');
+    Array.prototype.forEach.call(pageNav.querySelectorAll('.bcs-pagenav-btn'), function(b){
+      var on = b.getAttribute('data-view') === active;
+      b.classList.toggle('on', on);
+      if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+  }
+  function wrapGo(){
+    if(goWrapped || typeof window.go !== 'function') return;
+    var original = window.go;
+    window.go = function(){
+      var result;
+      try{ result = original.apply(this, arguments); }
+      finally{ syncPageNav(); }
+      return result;
+    };
+    goWrapped = true;
+  }
+  function mountPageNav(){
+    if(pageNav) return;
+    var header = document.querySelector('header');
+    var panel = document.getElementById('navMorePanel');
+    if(!header || !panel) return;
+    pageNav = document.createElement('nav');
+    pageNav.className = 'bcs-mobile-pagenav';
+    pageNav.id = 'bcsMobilePageNav';
+    pageNav.setAttribute('aria-label','All pages');
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'bcs-pagenav-all';
+    all.textContent = '☰ Pages';
+    all.setAttribute('aria-label','Open all pages');
+    all.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      try{ bcsNavMoreOpen(false); }catch(err){}
+    });
+    pageNav.appendChild(all);
+    Array.prototype.forEach.call(panel.querySelectorAll('button[data-view]'), function(src){
+      var view = src.getAttribute('data-view');
+      if(!view) return;
+      var label = src.getAttribute('aria-label') || view;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bcs-pagenav-btn';
+      b.setAttribute('data-view', view);
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+      var ic = src.querySelector('.nav-ic');
+      if(ic) b.appendChild(ic.cloneNode(true));
+      var lbl = document.createElement('span');
+      lbl.className = 'bcs-pagenav-lbl';
+      lbl.textContent = label;
+      b.appendChild(lbl);
+      b.addEventListener('click', function(){
+        try{ go(view); }catch(err){}
+        syncPageNav();
+      });
+      pageNav.appendChild(b);
+    });
+    header.appendChild(pageNav);
+    wrapGo();
+    syncPageNav();
+  }
+  function restorePageNav(){
+    if(pageNav && pageNav.parentNode) pageNav.parentNode.removeChild(pageNav);
+    pageNav = null;
+  }
   function apply(){
     if(MQ.matches){
       appliedPhone = true;
@@ -74570,11 +74686,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       mountBar();
       mountQuickTools();
       mountPagesSheet();
+      mountPageNav();
       mountDeskControls();
       collapseDockForPhone();
       forceHbtnsVisible();
     }else if(appliedPhone || quick || bar || deskWrap || quickWrap || pagesClose){
       appliedPhone = false;
+      restorePageNav();
       restorePagesSheet();
       restoreQuickTools();
       restoreDeskControls();
