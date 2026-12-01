@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v236">
-<!-- BCS DESK BUILD bcs-desk-v236 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v237">
+<!-- BCS DESK BUILD bcs-desk-v237 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19501,7 +19501,7 @@ try{
       <div class="auc-hero-chip"><b id="aucHeroLinks">36</b><span>Official, state &amp; discovery links</span></div>
       <div class="auc-hero-chip"><b id="aucHeroNational">8</b><span>National auction platforms</span></div>
       <div class="auc-hero-chip"><b id="aucHeroStates">11</b><span>State authority portals</span></div>
-      <div class="auc-hero-chip"><b>0</b><span>Auto-bids or invented prices</span></div>
+      <div class="auc-hero-chip"><b id="aucHeroTracked">0</b><span>On your local watchlist</span></div>
     </div>
 
     <div class="auc-sources panel">
@@ -19595,7 +19595,14 @@ try{
       <select id="aucStatusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="upcoming">Upcoming</option><option value="today">Today</option><option value="live">Live</option><option value="closed">Closed</option><option value="postponed">Postponed</option><option value="cancelled">Cancelled</option><option value="unknown">Unknown</option></select>
       <select id="aucSort" aria-label="Sort auctions"><option value="date-asc">Auction date: soonest</option><option value="date-desc">Auction date: latest</option><option value="updated">Recently updated</option><option value="reserve-desc">Reserve: high to low</option></select>
       <label class="news-pin-filter"><input type="checkbox" id="aucVerifiedOnly"> Verified only</label>
+      <label class="news-pin-filter"><input type="checkbox" id="aucTrackedOnly"> Watchlist</label>
+      <button type="button" class="btn ghost sm" id="aucSaveViewBtn" title="Save the current filters as a view">＋ Save view</button>
+      <button type="button" class="btn ghost sm" id="aucIcsBtn" title="Download auction + EMD dates as a calendar file">📅 .ics</button>
+      <button type="button" class="btn ghost sm" id="aucDupBtn" title="Find records with the same title and date">🔎 Duplicates</button>
     </div>
+
+    <div class="auc-saved" id="aucSavedBar" aria-label="Saved auction views"></div>
+    <div class="auc-city-chips" id="aucCityChips" aria-label="Filter auctions by city"></div>
 
     <div class="auc-workspace">
       <div class="auc-list-wrap" id="aucList"></div>
@@ -19626,7 +19633,7 @@ try{
       <div>
         <div class="eyebrow">BCS · Instagram reel DM desk</div>
         <h2 class="adv-title">Reel comments in,<br><em>personal replies out.</em></h2>
-        <p class="adv-sub">A free, local-first reply desk for your own reels. Import comments from Meta's official export or paste them manually, match each person to your own reply rules, approve the wording, then copy it or open the official Instagram DM. No scraping, no password automation, no auto-send.</p>
+        <p class="adv-sub">A free, local-first reply desk for your own reels. Save each post with its own keyword kit, import comments from Meta's official export or paste them manually, match every person to your rules, approve the wording, then copy it or open the official Instagram DM. Local analytics show what is working. No scraping, no password automation, no auto-send.</p>
       </div>
       <div class="adv-head-actions rd-hero-actions">
         <button type="button" class="btn ghost" data-rd-act="import">⤓ Import comments</button>
@@ -19666,6 +19673,15 @@ try{
               <button type="button" class="btn primary sm" data-rd-act="manual-add">Add comment</button>
             </div>
             <p class="rd-hint">Import the comments you are authorised to use. Official Meta data export is the cleanest source; no Instagram password is requested or stored.</p>
+            <details class="rd-details">
+              <summary>How to export your own comments from Meta</summary>
+              <ul>
+                <li>Instagram app → Settings → Accounts Center → <b>Your information and permissions</b> → Download your information.</li>
+                <li>Choose <b>Comments</b> (JSON is easiest) and download the export.</li>
+                <li>Open the comments file here with “Choose CSV / JSON”. Everything stays in this browser.</li>
+                <li>Automatic delivery is only possible through Meta's official Messaging API, under its messaging windows and rate limits. This page never auto-sends.</li>
+              </ul>
+            </details>
           </div>
 
           <div class="rd-toolbar">
@@ -19680,6 +19696,7 @@ try{
               <option value="replied">Replied</option>
               <option value="skipped">Skipped</option>
             </select>
+            <select id="rdInboxPost" aria-label="Filter by post or reel"><option value="">All posts / reels</option></select>
             <button type="button" class="btn ghost sm" data-rd-act="draft-all">⚡ Draft all new</button>
             <button type="button" class="btn ghost sm" data-rd-act="export-inbox">⤓ Export inbox</button>
           </div>
@@ -19688,24 +19705,41 @@ try{
 
         <section class="panel rd-panel">
           <div class="rd-panel-head">
-            <div><h3><span>2</span> Reply rules</h3><p>Your own keywords and wording. The first matching active rule wins.</p></div>
-            <span class="rd-chip" id="rdRuleCount">0</span>
+            <div><h3><span>2</span> Posts &amp; reels</h3><p>One row per own post. A post kit wins first, then your keyword rules.</p></div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span class="rd-chip" id="rdPostCount">0</span>
+              <button type="button" class="btn ghost sm" data-rd-act="post-new">＋ Add post</button>
+            </div>
           </div>
-          <div id="rdRuleList" class="rd-rules"></div>
+          <div id="rdPostList" class="rd-rules rd-posts"></div>
           <div class="rd-panel-foot">
-            <button type="button" class="rd-textbtn" data-rd-act="reset-rules">Restore starter rules</button>
-            <span class="rd-hint">Tokens: <code>{name}</code> <code>{reel}</code> <code>{advisor}</code> <code>{company}</code> <code>{city}</code> <code>{area}</code></span>
+            <button type="button" class="rd-textbtn" data-rd-act="export-posts">⤓ Export posts</button>
+            <span class="rd-hint">Post reply link is optional. Tokens: <code>{post}</code> <code>{keyword}</code> <code>{link}</code>.</span>
           </div>
         </section>
 
         <section class="panel rd-panel">
           <div class="rd-panel-head">
-            <div><h3><span>3</span> Approval queue</h3><p>Drafted replies wait here. Approve the text, then copy it or open the official DM.</p></div>
+            <div><h3><span>3</span> Reply rules</h3><p>Your own keywords and wording. The first matching active rule wins.</p></div>
+            <span class="rd-chip" id="rdRuleCount">0</span>
+          </div>
+          <div id="rdRuleList" class="rd-rules"></div>
+          <div class="rd-panel-foot">
+            <button type="button" class="rd-textbtn" data-rd-act="reset-rules">Restore starter rules</button>
+            <span class="rd-hint">Tokens: <code>{name}</code> <code>{reel}</code> <code>{post}</code> <code>{link}</code> <code>{advisor}</code> <code>{company}</code> <code>{city}</code> <code>{area}</code></span>
+          </div>
+        </section>
+
+        <section class="panel rd-panel">
+          <div class="rd-panel-head">
+            <div><h3><span>4</span> Approval queue</h3><p>Drafted replies wait here. Approve the text, then copy it or open the official DM.</p></div>
             <span class="rd-chip" id="rdQueueCount">0</span>
           </div>
           <div id="rdQueueList" class="rd-list rd-queue"></div>
           <div class="rd-panel-foot">
             <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="rd-textbtn" data-rd-act="approve-all">✓ Approve all pending</button>
+              <button type="button" class="rd-textbtn" data-rd-act="copy-approved">⧉ Copy approved</button>
               <button type="button" class="rd-textbtn" data-rd-act="export-queue">⤓ Export queue</button>
               <button type="button" class="rd-textbtn" data-rd-act="clear-approved">Clear sent replies</button>
             </div>
@@ -19715,6 +19749,10 @@ try{
       </div>
 
       <aside class="rd-side">
+        <section class="panel rd-panel">
+          <div class="rd-panel-head"><div><h3>Local analytics</h3><p>Computed from the comments on this device.</p></div></div>
+          <div id="rdAnalytics"></div>
+        </section>
         <section class="panel rd-panel">
           <div class="rd-panel-head"><div><h3>Reply voice</h3><p>Used for every token in your templates.</p></div></div>
           <label class="rd-field"><span>Advisor name</span><input id="rdAdvisor" type="text" autocomplete="off"></label>
@@ -23602,6 +23640,8 @@ try{
         <label class="fg"><span>Contact</span><input id="aucFContact" placeholder="Officer / phone / email"></label>
         <label class="fg" style="grid-column:1/-1"><span>Source URL (required before sharing)</span><input id="aucFUrl" placeholder="https://..." spellcheck="false"><div class="mut" style="font-size:11px;margin-top:4px">Paste official notice/listing URL. Aggregator links are fine for discovery, but verify on official notice before sharing.</div></label>
         <label class="fg" style="grid-column:1/-1"><span>Notes / terms / documents</span><textarea id="aucFNotes" rows="4" placeholder="EMD terms, documents needed, possession status, caution notes..."></textarea></label>
+        <label class="fg" style="grid-column:1/-1"><span>Documents checklist (one per line or comma separated)</span><textarea id="aucFDocs" rows="3" placeholder="Sale notice, EMD receipt, title deed, encumbrance certificate, possession certificate…"></textarea></label>
+        <label class="fg" style="grid-column:1/-1"><span>Tags (comma separated)</span><input id="aucFTags" placeholder="JDA, residential plot, Jagatpura, high priority"></label>
         <label class="fg" style="display:flex;gap:8px;align-items:center;padding-top:22px"><input id="aucFVerified" type="checkbox"> <span>Verified from official source</span></label>
       </div>
     </div>
@@ -23609,6 +23649,23 @@ try{
       <button class="btn danger ghost" id="aucFDelete" style="margin-right:auto;display:none">Delete</button>
       <button class="btn ghost" data-close="auctionModal">Cancel</button>
       <button class="btn primary" id="aucFSave">Save auction</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUCTION DETAIL ============ -->
+<div class="overlay" id="aucDetailModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aucDetailTitle" style="width:min(760px,96vw)">
+    <div class="modal-head">
+      <h3 id="aucDetailTitle">Auction detail</h3>
+      <button class="xbtn" data-close="aucDetailModal" aria-label="Close auction detail">✕</button>
+    </div>
+    <div class="modal-body" id="aucDetailBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn ghost" id="aucDetailEdit" style="margin-right:auto">Edit record</button>
+      <button type="button" class="btn ghost" data-close="aucDetailModal">Close</button>
+      <button type="button" class="btn ghost" id="aucDetailCopy">⧉ Copy summary</button>
+      <button type="button" class="btn primary" id="aucDetailSource">Open source ↗</button>
     </div>
   </div>
 </div>
@@ -23624,15 +23681,42 @@ try{
       <div class="rd-form-grid">
         <label class="rd-field rd-span-2"><span>Rule name</span><input id="rdRuleName" type="text" autocomplete="off" placeholder="e.g. Price or rate enquiry"></label>
         <label class="rd-field rd-span-2"><span>Keywords (comma separated)</span><input id="rdRuleKeywords" type="text" autocomplete="off" placeholder="price, rate, cost, budget, kitna"></label>
+        <label class="rd-field rd-span-2"><span>Applies to</span><select id="rdRulePost"><option value="">All posts / reels</option></select></label>
         <label class="rd-field rd-span-2"><span>Reply template</span><textarea id="rdRuleReply" rows="7" placeholder="Namaste {name} ji, ..."></textarea></label>
         <label class="rd-check rd-span-2"><input id="rdRuleActive" type="checkbox" checked> Active rule</label>
       </div>
-      <p class="rd-hint">Tokens: <code>{name}</code> <code>{reel}</code> <code>{advisor}</code> <code>{company}</code> <code>{city}</code> <code>{area}</code>. No message is sent automatically.</p>
+      <p class="rd-hint">Tokens: <code>{name}</code> <code>{reel}</code> <code>{post}</code> <code>{keyword}</code> <code>{link}</code> <code>{advisor}</code> <code>{company}</code> <code>{city}</code> <code>{area}</code>. No message is sent automatically.</p>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn danger ghost" id="rdRuleDelete" style="margin-right:auto;display:none">Delete rule</button>
       <button type="button" class="btn ghost" data-close="reelRuleModal">Cancel</button>
       <button type="button" class="btn primary" id="rdRuleSave">Save rule</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ POST / REEL KIT EDITOR ============ -->
+<div class="overlay" id="reelPostModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rdPostModalTitle" style="width:min(680px,96vw)">
+    <div class="modal-head">
+      <h3 id="rdPostModalTitle">New post / reel</h3>
+      <button class="xbtn" data-close="reelPostModal" aria-label="Close post editor">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="rd-form-grid">
+        <label class="rd-field rd-span-2"><span>Post / reel name *</span><input id="rdPostName" type="text" autocomplete="off" placeholder="e.g. Ajmer Road plot walkthrough"></label>
+        <label class="rd-field rd-span-2"><span>Instagram post / reel URL (optional)</span><input id="rdPostUrl" type="url" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></label>
+        <label class="rd-field"><span>Trigger keyword (optional)</span><input id="rdPostKeyword" type="text" autocomplete="off" placeholder="price, plot, PDF"></label>
+        <label class="rd-field"><span>Reply link (optional)</span><input id="rdPostLink" type="url" autocomplete="off" placeholder="https://wa.me/91… or a details page"></label>
+        <label class="rd-field rd-span-2"><span>Default reply for this post (optional)</span><textarea id="rdPostReply" rows="6" placeholder="Namaste {name} ji, is reel ke liye…"></textarea></label>
+        <label class="rd-check rd-span-2"><input id="rdPostActive" type="checkbox" checked> Active post kit</label>
+      </div>
+      <p class="rd-hint">Comments linked to this post use this kit first, then your keyword rules. {link} inserts the reply link. Nothing is sent automatically.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn danger ghost" id="rdPostDelete" style="margin-right:auto;display:none">Delete post</button>
+      <button type="button" class="btn ghost" data-close="reelPostModal">Cancel</button>
+      <button type="button" class="btn primary" id="rdPostSave">Save post</button>
     </div>
   </div>
 </div>
@@ -25414,7 +25498,8 @@ function defaultReelDm(){
   const now = Date.now();
   return {
     voice:{ advisor:'Ajay Sharma', company:'Business City Square', city:'Jaipur', area:'' },
-    rules: DEFAULT_REELDM_RULES.map((r,i)=>({ ...r, id:'rdr_' + uid().slice(0,10) + '_' + i, createdAt:now+i, updatedAt:now+i })),
+    posts:[],
+    rules: DEFAULT_REELDM_RULES.map((r,i)=>({ ...r, postId:'', id:'rdr_' + uid().slice(0,10) + '_' + i, createdAt:now+i, updatedAt:now+i })),
     inbox:[],
     queue:[],
     apiChecks:{ app:false, account:false, webhook:false, window:false }
@@ -26038,23 +26123,53 @@ function normalizeDb(d){
     contact: String(a.contact || '').slice(0, 140),
     status: ['upcoming','today','live','closed','cancelled','postponed','unknown'].includes(a.status) ? a.status : 'upcoming',
     verified: !!a.verified,
+    tracked: !!a.tracked,
     notes: String(a.notes || '').slice(0, 1200),
     documents: Array.isArray(a.documents) ? a.documents.filter(Boolean).map(x=>String(x).slice(0,300)).slice(0,20) : [],
     tags: Array.isArray(a.tags) ? a.tags.filter(Boolean).map(x=>String(x).slice(0,40)).slice(0,20) : [],
     createdAt: +a.createdAt || Date.now(),
     updatedAt: +a.updatedAt || Date.now()
   }));
+  /* ---- Auction desk: locally saved filter views (no account, no sync) ---- */
+  if(!d.auctionDesk || typeof d.auctionDesk !== 'object' || Array.isArray(d.auctionDesk)) d.auctionDesk = { savedSearches: [] };
+  if(!Array.isArray(d.auctionDesk.savedSearches)) d.auctionDesk.savedSearches = [];
+  d.auctionDesk.savedSearches = d.auctionDesk.savedSearches.filter(s => s && typeof s === 'object').map((s,i) => ({
+    id: String(s.id || ('aucs_' + (i+1))),
+    name: String(s.name || 'Saved view').slice(0,80),
+    q: String(s.q || '').slice(0,120),
+    city: String(s.city || '').slice(0,60),
+    source: String(s.source || '').slice(0,60),
+    status: String(s.status || '').slice(0,30),
+    sort: String(s.sort || 'date-asc').slice(0,30),
+    verified: !!s.verified,
+    tracked: !!s.tracked,
+    createdAt: +s.createdAt || Date.now()
+  })).slice(0,24);
   /* ---- Reel DM desk: local rules, imported comments, approval queue ---- */
   d.reeldm = (d.reeldm && typeof d.reeldm === 'object' && !Array.isArray(d.reeldm)) ? d.reeldm : defaultReelDm();
   const rd = d.reeldm;
   const rdDefaults = defaultReelDm();
   rd.voice = (rd.voice && typeof rd.voice === 'object' && !Array.isArray(rd.voice)) ? { ...rdDefaults.voice, ...rd.voice } : rdDefaults.voice;
   rd.apiChecks = (rd.apiChecks && typeof rd.apiChecks === 'object' && !Array.isArray(rd.apiChecks)) ? { ...rdDefaults.apiChecks, ...rd.apiChecks } : rdDefaults.apiChecks;
+  /* Posts / reels library — one row per own post with an optional per-post kit */
+  if(!Array.isArray(rd.posts)) rd.posts = [];
+  rd.posts = rd.posts.filter(p => p && typeof p === 'object').map((p,i) => ({
+    id: String(p.id || ('rdp_' + (i+1))),
+    name: String(p.name || p.title || 'Reel / post').slice(0,120),
+    url: String(p.url || '').slice(0,300),
+    keyword: String(p.keyword || '').slice(0,120),
+    link: String(p.link || '').slice(0,300),
+    reply: String(p.reply || '').slice(0,2000),
+    active: p.active !== false,
+    createdAt: +p.createdAt || Date.now(),
+    updatedAt: +p.updatedAt || Date.now()
+  })).slice(0,60);
   if(!Array.isArray(rd.rules) || !rd.rules.length) rd.rules = rdDefaults.rules;
   rd.rules = rd.rules.filter(r => r && typeof r === 'object').map((r,i) => ({
     id: String(r.id || ('rdr_' + (i+1))),
     name: String(r.name || 'Reply rule').slice(0,120),
     keywords: String(r.keywords || '').slice(0,300),
+    postId: String(r.postId || '').slice(0,60),
     reply: String(r.reply || '').slice(0,2000),
     active: r.active !== false,
     createdAt: +r.createdAt || Date.now(),
@@ -26067,6 +26182,8 @@ function normalizeDb(d){
     username: String(x.username || '').replace(/^@+/,'').slice(0,80),
     comment: String(x.comment || x.message || '').slice(0,1200),
     reel: String(x.reel || x.post || '').slice(0,180),
+    postId: String(x.postId || '').slice(0,60),
+    matchedRule: String(x.matchedRule || '').slice(0,120),
     status: ['new','pending','replied','skipped'].includes(x.status) ? x.status : 'new',
     createdAt: +x.createdAt || Date.now(),
     updatedAt: +x.updatedAt || Date.now()
@@ -26079,8 +26196,12 @@ function normalizeDb(d){
     username: String(x.username || '').replace(/^@+/,'').slice(0,80),
     comment: String(x.comment || '').slice(0,1200),
     reel: String(x.reel || '').slice(0,180),
+    postId: String(x.postId || '').slice(0,60),
+    matchedRule: String(x.matchedRule || '').slice(0,120),
     text: String(x.text || '').slice(0,2000),
     status: ['pending','approved','sent','skipped'].includes(x.status) ? x.status : 'pending',
+    approvedAt: +x.approvedAt || 0,
+    sentAt: +x.sentAt || 0,
     createdAt: +x.createdAt || Date.now(),
     updatedAt: +x.updatedAt || Date.now()
   }));
@@ -41355,6 +41476,7 @@ function aucFiltered(){
   const src=(($('#aucSourceFilter')||{}).value||'').trim();
   const st=(($('#aucStatusFilter')||{}).value||'').trim();
   const ver=!!(($('#aucVerifiedOnly')||{}).checked);
+  const tracked=!!(($('#aucTrackedOnly')||{}).checked);
   const city=(($('#aucCityFilter')||{}).value||'').trim();
   const sort=(($('#aucSort')||{}).value||'date-asc');
   let arr=(db.auctions||[]).filter(a=>{
@@ -41362,6 +41484,7 @@ function aucFiltered(){
     if(city && a.city!==city) return false;
     if(st && aucAutoStatus(a)!==st) return false;
     if(ver && !a.verified) return false;
+    if(tracked && !a.tracked) return false;
     if(q){
       const hay=[a.title,a.source,a.location,a.city,a.propertyType,a.reservePrice,a.emdAmount,a.bidIncrement,a.borrower,a.bankBranch,a.notes,a.contact,a.sourceUrl,(a.tags||[]).join(' ')].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
@@ -41380,6 +41503,191 @@ function aucMoney(v){ const s=String(v||'').trim(); return s?esc(s):'<span class
 function aucSourceLink(a){
   const u=String(a.sourceUrl||'').trim(); if(!u) return '<span class="mut">No source link</span>';
   const safe=esc(u); return `<a href="${safe}" target="_blank" rel="noopener" data-no-frame="1" class="btn ghost sm" style="padding:6px 10px;font-size:12px">Source ↗</a>`;
+}
+/* ---------- saved views, watchlist, detail, calendar, duplicates ---------- */
+function auctionDesk(){
+  if(!db.auctionDesk || typeof db.auctionDesk!=='object' || Array.isArray(db.auctionDesk)) db.auctionDesk={ savedSearches:[] };
+  if(!Array.isArray(db.auctionDesk.savedSearches)) db.auctionDesk.savedSearches=[];
+  return db.auctionDesk;
+}
+function aucCurrentFilters(){
+  return {
+    q:(($('#aucSearch')||{}).value||'').trim(),
+    city:(($('#aucCityFilter')||{}).value||'').trim(),
+    source:(($('#aucSourceFilter')||{}).value||'').trim(),
+    status:(($('#aucStatusFilter')||{}).value||'').trim(),
+    sort:(($('#aucSort')||{}).value||'date-asc'),
+    verified:!!(($('#aucVerifiedOnly')||{}).checked),
+    tracked:!!(($('#aucTrackedOnly')||{}).checked)
+  };
+}
+function aucViewLabel(f){
+  const parts=[f.city||'All India'];
+  if(f.status) parts.push(aucStatusMeta(f.status).label);
+  if(f.source) parts.push(f.source);
+  if(f.tracked) parts.push('Watchlist');
+  if(f.verified) parts.push('Verified');
+  if(f.q) parts.push('“'+f.q.slice(0,22)+'”');
+  return parts.join(' · ');
+}
+function renderAucSaved(){
+  const host=$('#aucSavedBar'); if(!host) return;
+  const list=auctionDesk().savedSearches;
+  if(!list.length){ host.innerHTML=''; return; }
+  host.innerHTML='<span class="mut" style="font-size:10.5px;font-weight:700">Saved views</span>'+list.map(s=>
+    `<span class="auc-saved-chip"><button type="button" data-auc-saved="${esc(s.id)}" title="Apply this view">${esc(s.name)}</button><button type="button" data-auc-saved-del="${esc(s.id)}" aria-label="Delete saved view">×</button></span>`
+  ).join('');
+}
+function renderAucCities(){
+  const host=$('#aucCityChips'); if(!host) return;
+  const all=db.auctions||[];
+  const counts=new Map();
+  all.forEach(a=>{ const c=String(a.city||'').trim(); if(c) counts.set(c,(counts.get(c)||0)+1); });
+  let entries=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12);
+  if(!entries.length) entries=[['Jaipur',0],['Delhi NCR',0],['Mumbai',0],['Bengaluru',0]];
+  const cur=(($('#aucCityFilter')||{}).value||'').trim();
+  host.innerHTML=`<button type="button" data-auc-city="" class="${cur?'':'on'}">All India <b>${all.length}</b></button>`+
+    entries.map(([city,n])=>`<button type="button" data-auc-city="${esc(city)}" class="${cur===city?'on':''}">${esc(city)} <b>${n}</b></button>`).join('');
+}
+function aucSaveCurrentView(){
+  const f=aucCurrentFilters();
+  const name=aucViewLabel(f);
+  const desk=auctionDesk();
+  const same=desk.savedSearches.find(s=>s.name===name);
+  if(same){ toast('Ye view pehle se saved hai', true); return; }
+  desk.savedSearches.unshift({ id:uid(), name:name.slice(0,80), ...f, createdAt:Date.now() });
+  desk.savedSearches=desk.savedSearches.slice(0,24);
+  save(); renderAucSaved(); toast('View saved on this device');
+}
+function aucApplySaved(id){
+  const s=auctionDesk().savedSearches.find(x=>x.id===id); if(!s) return;
+  const set=(sel,v)=>{ const el=$(sel); if(el) el.value=v; };
+  set('#aucSearch',s.q||''); set('#aucSourceFilter',s.source||''); set('#aucStatusFilter',s.status||''); set('#aucSort',s.sort||'date-asc');
+  const city=String(s.city||'');
+  const cityEl=$('#aucCityFilter');
+  if(cityEl && city && ![...cityEl.options].some(o=>o.value===city)){ const o=document.createElement('option'); o.value=city; o.textContent=city; cityEl.appendChild(o); }
+  if(cityEl) cityEl.value=city;
+  const ver=$('#aucVerifiedOnly'); if(ver) ver.checked=!!s.verified;
+  const tr=$('#aucTrackedOnly'); if(tr) tr.checked=!!s.tracked;
+  renderAuctions(); toast('Saved view applied');
+}
+function aucDeleteSaved(id){
+  const desk=auctionDesk();
+  desk.savedSearches=desk.savedSearches.filter(s=>s.id!==id);
+  save(); renderAucSaved(); toast('Saved view removed');
+}
+function aucTrackToggle(id){
+  const a=(db.auctions||[]).find(x=>x.id===id); if(!a) return;
+  a.tracked=!a.tracked; a.updatedAt=Date.now();
+  save(); renderAuctions();
+  toast(a.tracked?'Added to your local watchlist':'Removed from watchlist');
+}
+function aucDetailHtml(a){
+  if(!a) return '';
+  const st=aucStatusMeta(aucAutoStatus(a));
+  const docs=(a.documents||[]).filter(Boolean);
+  const tags=(a.tags||[]).filter(Boolean);
+  const money=(v)=>v?esc(v):'<span class="mut">Not recorded</span>';
+  return `<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px">
+      <span class="pill" style="background:${st.color}18;color:${st.color};border:1px solid ${st.color}33">${esc(st.label)}</span>
+      <span class="pill">${esc(a.source||'Other')}</span>
+      ${a.verified?'<span class="pill" style="background:#16a34a18;color:#16a34a;border:1px solid #16a34a33">Verified</span>':'<span class="pill" style="background:#f59e0b18;color:#b45309;border:1px solid #f59e0b33">Unverified</span>'}
+      ${a.tracked?'<span class="pill" style="background:#7c3aed18;color:#7c3aed;border:1px solid #7c3aed33">On watchlist</span>':''}
+    </div>
+    <div class="auc-detail-grid">
+      <div><div class="k">Auction date</div><div class="v">${esc(aucDateLabel(a.auctionDate))}</div></div>
+      <div><div class="k">EMD last date</div><div class="v">${esc(a.emdLastDate||'Not recorded')}</div></div>
+      <div><div class="k">Inspection</div><div class="v">${esc(a.inspectionDate||'Not recorded')}</div></div>
+      <div><div class="k">Reserve price</div><div class="v">${money(a.reservePrice)}</div></div>
+      <div><div class="k">EMD amount</div><div class="v">${money(a.emdAmount)}</div></div>
+      <div><div class="k">Bid increment</div><div class="v">${money(a.bidIncrement)}</div></div>
+      <div><div class="k">Area / size</div><div class="v">${esc(a.areaSize||'Not recorded')}</div></div>
+      <div><div class="k">Property type</div><div class="v">${esc(a.propertyType||'Not recorded')}</div></div>
+      <div><div class="k">City</div><div class="v">${esc([a.location,a.city].filter(Boolean).join(' · ')||'Not recorded')}</div></div>
+      <div><div class="k">Borrower / owner</div><div class="v">${esc(a.borrower||'Not recorded')}</div></div>
+      <div><div class="k">Bank / branch</div><div class="v">${esc(a.bankBranch||'Not recorded')}</div></div>
+      <div><div class="k">Contact</div><div class="v">${esc(a.contact||'Not recorded')}</div></div>
+    </div>
+    ${a.notes?`<div class="auc-detail-section"><h4>Notes / terms</h4><p>${esc(a.notes)}</p></div>`:''}
+    <div class="auc-detail-section"><h4>Documents checklist</h4>${docs.length?`<ul class="auc-detail-list">${docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:'<p class="mut">No documents recorded yet. Edit the record to add the checklist.</p>'}</div>
+    ${tags.length?`<div class="auc-detail-section"><h4>Tags</h4><div class="auc-docs">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
+    <div class="auc-detail-section"><h4>Official source</h4>${a.sourceUrl?`<p><a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener" data-no-frame="1" style="color:var(--gold);overflow-wrap:anywhere">${esc(a.sourceUrl)}</a></p>`:'<p class="mut">No source URL saved. Add one before sharing this record.</p>'}</div>`;
+}
+let aucDetailId=null;
+function aucOpenDetail(id){
+  const a=(db.auctions||[]).find(x=>x.id===id); if(!a) return;
+  aucDetailId=a.id;
+  const title=$('#aucDetailTitle'); if(title) title.textContent=a.title||'Auction detail';
+  const body=$('#aucDetailBody'); if(body) body.innerHTML=aucDetailHtml(a);
+  const edit=$('#aucDetailEdit'); if(edit) edit.style.display=isAdmin()?'inline-flex':'none';
+  const src=$('#aucDetailSource'); if(src) src.disabled=!a.sourceUrl;
+  showOverlay('aucDetailModal');
+}
+function aucCopyDetail(){
+  const a=(db.auctions||[]).find(x=>x.id===aucDetailId); if(!a) return;
+  const lines=[a.title||'Auction property',
+    `${aucDateLabel(a.auctionDate)} · ${aucStatusMeta(aucAutoStatus(a)).label}`,
+    [a.location,a.city].filter(Boolean).join(', '),
+    `Source: ${a.source||'Other'}`,
+    `Reserve: ${a.reservePrice||'—'} | EMD: ${a.emdAmount||'—'}${a.emdLastDate?' | EMD last date: '+a.emdLastDate:''}`,
+    a.bidIncrement?`Bid increment: ${a.bidIncrement}`:'',
+    a.sourceUrl||'', '', 'Verify all figures and dates on the official notice.'].filter(Boolean);
+  copyText(lines.join('\n'),'Auction summary copied');
+}
+function aucOpenDetailSource(){
+  const a=(db.auctions||[]).find(x=>x.id===aucDetailId);
+  if(!a||!a.sourceUrl) return toast('Source URL saved nahi hai', true);
+  window.open(a.sourceUrl,'_blank','noopener');
+}
+function aucDupKey(a){
+  return String(a.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+'|'+aucDateKey(a.auctionDate);
+}
+function aucFindDuplicates(){
+  const all=db.auctions||[];
+  const groups=new Map();
+  all.forEach(a=>{ if(!String(a.title||'').trim()) return; const k=aucDupKey(a); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(a); });
+  const dups=[...groups.values()].filter(g=>g.length>1);
+  const byUrl=new Map();
+  all.forEach(a=>{ const u=String(a.sourceUrl||'').split('?')[0].trim().toLowerCase(); if(!u) return; if(!byUrl.has(u)) byUrl.set(u,[]); byUrl.get(u).push(a); });
+  [...byUrl.values()].filter(g=>g.length>1).forEach(g=>{ if(!dups.some(d=>d[0].id===g[0].id)) dups.push(g); });
+  const title=$('#aucDetailTitle'); if(title) title.textContent='Possible duplicate auctions';
+  const body=$('#aucDetailBody');
+  if(body){
+    if(!dups.length) body.innerHTML='<div class="rd-empty"><b>No duplicates found</b>Records are matched on the same title + auction date, or the same source URL.</div>';
+    else body.innerHTML=dups.map(g=>`<div class="auc-detail-section" style="margin-top:0"><h4>${g.length} similar records</h4>${g.map(a=>`<div class="auc-dup-item"><div><b>${esc(a.title||'Untitled')}</b><small>${esc(aucDateLabel(a.auctionDate))} · ${esc(a.source||'Other')} · ${esc(a.city||'')}</small></div><button type="button" class="btn ghost sm" data-auc-detail="${esc(a.id)}">View</button></div>`).join('')}</div>`).join('');
+  }
+  aucDetailId=null;
+  const edit=$('#aucDetailEdit'); if(edit) edit.style.display='none';
+  const src=$('#aucDetailSource'); if(src) src.disabled=true;
+  showOverlay('aucDetailModal');
+  if(body) body.querySelectorAll('[data-auc-detail]').forEach(b=>b.addEventListener('click',()=>aucOpenDetail(b.getAttribute('data-auc-detail'))));
+}
+function aucExportIcs(){
+  const list=aucFiltered();
+  if(!list.length) return toast('Calendar export ke liye koi auction list me nahi hai', true);
+  const pad=n=>String(n).padStart(2,'0');
+  const ymd=d=>''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BCS Desk//Auction watch//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:BCS auction watch'];
+  let count=0;
+  list.forEach(a=>{
+    const pushes=(iso,label)=>{
+      const d=aucParseDate(iso); if(!d) return;
+      const end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+      const desc=[`Source: ${a.source||'Other'}`,`Reserve: ${a.reservePrice||'—'}`,`EMD: ${a.emdAmount||'—'}`,a.location||a.city?'Location: '+[a.location,a.city].filter(Boolean).join(', '):'',a.sourceUrl||'','Verify the official notice before acting.'].filter(Boolean).join('\n');
+      lines.push('BEGIN:VEVENT',`UID:bcs-auc-${a.id}-${label.replace(/\W+/g,'')}-${ymd(d)}@bcsdesk`,'DTSTAMP:'+icsStamp(),'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(end),'SUMMARY:'+icsEsc((label==='auction'?'Auction — ':'EMD deadline — ')+(a.title||'Property')),'DESCRIPTION:'+icsEsc(desc),a.location||a.city?'LOCATION:'+icsEsc([a.location,a.city].filter(Boolean).join(', ')):'',a.sourceUrl?'URL:'+icsEsc(a.sourceUrl):'','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Auction reminder: '+(a.title||'Property')),'END:VALARM','END:VEVENT');
+      count++;
+    };
+    pushes(a.auctionDate,'auction');
+    if(a.emdLastDate && aucDateKey(a.emdLastDate)!==aucDateKey(a.auctionDate)) pushes(a.emdLastDate,'emd');
+    if(a.inspectionDate && aucDateKey(a.inspectionDate)!==aucDateKey(a.auctionDate)) pushes(a.inspectionDate,'inspection');
+  });
+  if(!count) return toast('Records me valid dates nahi hain', true);
+  lines.push('END:VCALENDAR');
+  const blob=new Blob([lines.filter(Boolean).join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bcs-auctions-'+todayISO()+'.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(count+' auction dates exported — iPhone/Google Calendar me import karein');
 }
 function aucCard(a){
   const st=aucStatusMeta(aucAutoStatus(a));
@@ -41401,7 +41709,11 @@ function aucCard(a){
         <h4 style="margin:0 0 6px;font-size:18px;line-height:1.3">${esc(a.title||'Untitled auction property')}</h4>
         <div class="mut" style="font-size:13px">${esc([a.propertyType,a.location,a.city].filter(Boolean).join(' · ')||'Location not set')}</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${aucSourceLink(a)}${isAdmin()?`<button class="btn ghost sm" data-auc-edit="${esc(a.id)}">Edit</button><button class="btn ghost sm" data-auc-del="${esc(a.id)}" style="color:var(--danger)">Delete</button>`:'<span class="mut" style="font-size:10px">Read-only · admin edits</span>'}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost sm" data-auc-detail="${esc(a.id)}">Details</button>
+        <button class="btn ghost sm auc-track ${a.tracked?'on':''}" data-auc-track="${esc(a.id)}">${a.tracked?'★ Tracking':'☆ Track'}</button>
+        ${aucSourceLink(a)}${isAdmin()?`<button class="btn ghost sm" data-auc-edit="${esc(a.id)}">Edit</button><button class="btn ghost sm" data-auc-del="${esc(a.id)}" style="color:var(--danger)">Delete</button>`:'<span class="mut" style="font-size:10px">Read-only · admin edits</span>'}
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px">
       <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">Reserve</div><div style="font-weight:700">${aucMoney(a.reservePrice)}</div></div>
@@ -41414,8 +41726,11 @@ function aucCard(a){
     </div>
     <div class="auc-tagline">
       ${a.city?`<span>📍 ${esc(a.city)}</span>`:''}
+      ${a.tracked?'<span>★ Watchlist</span>':''}
+      ${(a.tags||[]).filter(Boolean).map(t=>`<span>#${esc(t)}</span>`).join('')}
       ${a.verified?'<span>✓ Official source checked</span>':'<span>⚠ Verify before sharing</span>'}
     </div>
+    ${docs.length?`<div class="auc-docs">${docs.slice(0,8).map(d=>`<span>${esc(d)}</span>`).join('')}${docs.length>8?`<span>+${docs.length-8} more</span>`:''}</div>`:''}
     ${a.notes?`<div style="margin-top:10px;font-size:13px;color:var(--ink2);white-space:pre-wrap">${esc(a.notes)}</div>`:''}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mut)">
       ${a.bankBranch?`<span>Branch: ${esc(a.bankBranch)}</span>`:''}
@@ -41429,6 +41744,7 @@ function renderAuctions(){
   const host=$('#aucList'), stats=$('#aucStats'); if(!host) return;
   const addEl=$('#aucAddBtn'); if(addEl) addEl.hidden=!isAdmin();
   aucNormalizeAll(false);
+  try{ renderAucSaved(); renderAucCities(); }catch(e){}
   try{ aucNewsEnsure(); }catch(e){}
   try{ renderAucNews(); }catch(e){}
 
@@ -41438,12 +41754,15 @@ function renderAuctions(){
   const upcoming=all.filter(a=>['upcoming','today','live'].includes(aucAutoStatus(a))).length;
   const today=all.filter(a=>aucAutoStatus(a)==='today').length;
   const verified=all.filter(a=>a.verified).length;
+  const tracked=all.filter(a=>a.tracked).length;
+  const heroTracked=$('#aucHeroTracked'); if(heroTracked) heroTracked.textContent=String(tracked);
   if(stats) stats.innerHTML=[
-    ['Total',all.length],['Upcoming/Live',upcoming],['Today',today],['Verified',verified]
+    ['Total',all.length],['Upcoming/Live',upcoming],['Today',today],['Verified',verified],['Watchlist',tracked]
   ].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
 
   if(!arr.length){
-    host.innerHTML=`<div class="panel" style="padding:18px"><b>No auction records found.</b><div class="mut" style="margin-top:6px">Add auction properties from JDA/UDH, bank e-auctions, LSG, RIICO, or court notices. Always keep the source link.</div></div>`;
+    const filtered=all.length>0;
+    host.innerHTML=`<div class="panel" style="padding:18px"><b>${filtered?'No auction records match this view.':'No auction records found.'}</b><div class="mut" style="margin-top:6px">${filtered?'Clear the search or filters, or apply All India. Saved views stay on this device.':'Add auction properties from JDA/UDH, bank e-auctions, LSG, RIICO, or court notices. Always keep the source link.'}</div></div>`;
     return;
   }
   const groups=new Map();
@@ -41456,6 +41775,8 @@ function renderAuctions(){
 
   host.querySelectorAll('[data-auc-edit]').forEach(btn=>btn.addEventListener('click',()=>openAuctionForm(btn.getAttribute('data-auc-edit'))));
   host.querySelectorAll('[data-auc-del]').forEach(btn=>btn.addEventListener('click',()=>deleteAuction(btn.getAttribute('data-auc-del'))));
+  host.querySelectorAll('[data-auc-track]').forEach(btn=>btn.addEventListener('click',()=>aucTrackToggle(btn.getAttribute('data-auc-track'))));
+  host.querySelectorAll('[data-auc-detail]').forEach(btn=>btn.addEventListener('click',()=>aucOpenDetail(btn.getAttribute('data-auc-detail'))));
 }
 let editingAuctionId=null;
 function openAuctionForm(id, prefill){
@@ -41483,6 +41804,8 @@ function openAuctionForm(id, prefill){
   $('#aucFContact').value=base.contact||'';
   $('#aucFUrl').value=base.sourceUrl||'';
   $('#aucFNotes').value=base.notes||'';
+  $('#aucFDocs').value=(base.documents||[]).join('\n');
+  $('#aucFTags').value=(base.tags||[]).join(', ');
   $('#aucFVerified').checked=!!base.verified;
   $('#aucFDelete').style.display=isEdit?'inline-flex':'none';
   showOverlay('auctionModal');
@@ -41511,15 +41834,18 @@ function saveAuctionForm(){
     contact:($('#aucFContact').value||'').trim(),
     sourceUrl:($('#aucFUrl').value||'').trim(),
     notes:($('#aucFNotes').value||'').trim(),
+    documents:(($('#aucFDocs').value||'').split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean)).slice(0,20),
+    tags:(($('#aucFTags').value||'').split(',').map(x=>x.trim().replace(/^#+/,'')).filter(Boolean)).slice(0,20),
     verified:!!$('#aucFVerified').checked,
-    documents: prev.documents || [],
-    tags: prev.tags || [],
+    tracked:!!prev.tracked,
     createdAt: prev.createdAt || Date.now(),
     updatedAt: Date.now()
   };
   if(!rec.title){ toast('Auction title required',true); return; }
   if(!rec.auctionDate){ toast('Auction date required',true); return; }
   if(rec.sourceUrl && !/^https?:\/\//i.test(rec.sourceUrl)){ toast('Source URL must start with http/https',true); return; }
+  const dup=(db.auctions||[]).find(x=>x.id!==rec.id && ((String(x.title||'').trim() && aucDupKey(x)===aucDupKey(rec)) || (rec.sourceUrl && String(x.sourceUrl||'').split('?')[0].toLowerCase()===rec.sourceUrl.split('?')[0].toLowerCase())));
+  if(dup && !confirm('Possible duplicate:\n\n"'+(dup.title||'Untitled')+'"\n'+aucDateLabel(dup.auctionDate)+'\n\nSave this record anyway?')) return;
   rec.status = aucAutoStatus(rec);
   if(prev.id){ const i=db.auctions.findIndex(x=>x.id===prev.id); if(i>-1) db.auctions[i]=rec; }
   else { db.auctions.unshift(rec); }
@@ -41548,6 +41874,9 @@ function aucCopyWeeklyBrief(){
     lines.push(`   Location: ${[a.location,a.city].filter(Boolean).join(', ')||'—'}`);
     if(a.bidIncrement) lines.push(`   Bid increment: ${a.bidIncrement}`);
     lines.push(`   Reserve: ${a.reservePrice||'—'} | EMD: ${a.emdAmount||'—'}${a.emdLastDate?` | EMD last date: ${a.emdLastDate}`:''}`);
+    if(a.inspectionDate) lines.push(`   Inspection: ${a.inspectionDate}`);
+    if((a.documents||[]).filter(Boolean).length) lines.push(`   Documents: ${a.documents.filter(Boolean).join(', ')}`);
+    if(a.tracked) lines.push('   ★ On your watchlist');
     if(a.sourceUrl) lines.push(`   Source: ${a.sourceUrl}`);
     if(a.notes) lines.push(`   Note: ${a.notes}`);
     lines.push('');
@@ -41654,9 +41983,9 @@ function aucTrackNews(i){
 function aucExportCsv(){
   const all = db.auctions || [];
   if(!all.length) return toast('Export ke liye koi auction record nahi', true);
-  const rows = [['Title','Source','Auction date','Status','City','Location','Property type','Reserve','EMD','Bid increment','EMD last date','Inspection','Area / size','Borrower / owner','Bank / branch','Contact','Verified','Source URL','Notes']];
+  const rows = [['Title','Source','Auction date','Status','City','Location','Property type','Reserve','EMD','Bid increment','EMD last date','Inspection','Area / size','Borrower / owner','Bank / branch','Contact','Verified','Watchlist','Documents','Tags','Source URL','Notes']];
   all.slice().sort((a,b) => aucDateKey(a.auctionDate).localeCompare(aucDateKey(b.auctionDate))).forEach(a => {
-    rows.push([a.title || '', a.source || '', a.auctionDate || '', aucStatusMeta(aucAutoStatus(a)).label, a.city || '', a.location || '', a.propertyType || '', a.reservePrice || '', a.emdAmount || '', a.bidIncrement || '', a.emdLastDate || '', a.inspectionDate || '', a.areaSize || '', a.borrower || '', a.bankBranch || '', a.contact || '', a.verified ? 'Verified' : 'Unverified', a.sourceUrl || '', a.notes || '']);
+    rows.push([a.title || '', a.source || '', a.auctionDate || '', aucStatusMeta(aucAutoStatus(a)).label, a.city || '', a.location || '', a.propertyType || '', a.reservePrice || '', a.emdAmount || '', a.bidIncrement || '', a.emdLastDate || '', a.inspectionDate || '', a.areaSize || '', a.borrower || '', a.bankBranch || '', a.contact || '', a.verified ? 'Verified' : 'Unverified', a.tracked ? 'Watchlist' : '', (a.documents || []).join('; '), (a.tags || []).join('; '), a.sourceUrl || '', a.notes || '']);
   });
   csvDownload(rows, 'BCS-auctions-' + todayISO() + '.csv');
   toast('Auction CSV downloaded');
@@ -41683,6 +42012,27 @@ function initAuctions(){
   $('#aucRefreshStatusBtn')?.addEventListener('click',()=>{ aucNormalizeAll(true); renderAuctions(); toast('Auction statuses refreshed'); });
   $('#aucCopyWeeklyBtn')?.addEventListener('click',aucCopyWeeklyBrief);
   $('#aucExportBtn')?.addEventListener('click',aucExportCsv);
+  $('#aucSaveViewBtn')?.addEventListener('click',aucSaveCurrentView);
+  $('#aucIcsBtn')?.addEventListener('click',aucExportIcs);
+  $('#aucDupBtn')?.addEventListener('click',aucFindDuplicates);
+  $('#aucCityChips')?.addEventListener('click',e=>{
+    const b=e.target.closest('[data-auc-city]'); if(!b) return;
+    const city=b.getAttribute('data-auc-city')||'';
+    const sel=$('#aucCityFilter');
+    if(city && sel && ![...sel.options].some(o=>o.value===city)){ const o=document.createElement('option'); o.value=city; o.textContent=city; sel.appendChild(o); }
+    if(sel) sel.value=city;
+    renderAuctions();
+  });
+  $('#aucSavedBar')?.addEventListener('click',e=>{
+    const del=e.target.closest('[data-auc-saved-del]'); if(del) return aucDeleteSaved(del.getAttribute('data-auc-saved-del'));
+    const ap=e.target.closest('[data-auc-saved]'); if(ap) return aucApplySaved(ap.getAttribute('data-auc-saved'));
+  });
+  $('#aucDetailCopy')?.addEventListener('click',aucCopyDetail);
+  $('#aucDetailSource')?.addEventListener('click',aucOpenDetailSource);
+  $('#aucDetailEdit')?.addEventListener('click',()=>{
+    const a=(db.auctions||[]).find(x=>x.id===aucDetailId); if(!a) return;
+    closeModal('aucDetailModal'); openAuctionForm(a.id);
+  });
   const refreshNews=()=>aucNewsLoad(aucNewsState.filter,true);
   $('#aucRefreshNewsBtn')?.addEventListener('click',refreshNews);
   $('#aucNewsRefreshBtn')?.addEventListener('click',refreshNews);
@@ -41695,7 +42045,7 @@ function initAuctions(){
     if(tr){ aucTrackNews(+tr.dataset.aucTrack); return; }
     if(e.target.closest('[data-auc-news-retry]')) refreshNews();
   });
-  ['aucSearch','aucSourceFilter','aucCityFilter','aucStatusFilter','aucSort','aucVerifiedOnly'].forEach(id=>{
+  ['aucSearch','aucSourceFilter','aucCityFilter','aucStatusFilter','aucSort','aucVerifiedOnly','aucTrackedOnly'].forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
     const ev=el.type==='checkbox'?'change':(el.tagName==='SELECT'?'change':'input');
     el.addEventListener(ev, renderAuctions);
@@ -45613,6 +45963,7 @@ bcsRegisterDelegated('pipeline','Sales / pipeline','pipeline','💼','#view-pipe
 bcsRegisterDelegated('news','Saved news','news','📰','#view-news',()=>openNews(),id=>openNews(id),item=>deleteNews(item.id));
 bcsRegisterDelegated('auctions','Auction properties','auctions','🔨','#view-auctions',()=>openAuctionForm(),id=>openAuctionForm(id),item=>deleteAuction(item.id));
 bcsRegisterDelegated('reeldmRules','Reel DM reply rules','reeldm.rules','💬','#view-reeldm',()=>window.BCS_REELDM&&window.BCS_REELDM.openRule(),id=>window.BCS_REELDM&&window.BCS_REELDM.openRule(id),item=>window.BCS_REELDM&&window.BCS_REELDM.deleteRule(item&&item.id));
+bcsRegisterDelegated('reeldmPosts','Reel DM posts & reels','reeldm.posts','🎬','#view-reeldm',()=>window.BCS_REELDM&&window.BCS_REELDM.openPost(),id=>window.BCS_REELDM&&window.BCS_REELDM.openPost(id),item=>window.BCS_REELDM&&window.BCS_REELDM.deletePost(item&&item.id));
 bcsRegisterDelegated('links','Website directory','links','🔗','#view-links',()=>openLink(),id=>openLink(id),item=>deleteLink(item.id));
 bcsRegisterDelegated('linkCats','Link categories','linkCategories','🗂','#view-links',()=>openLinkCategory(),id=>openLinkCategory(id),item=>deleteLinkCategory(item.id));
 bcsRegisterDelegated('templates','Message templates','templates','✉','#view-templates',()=>openTemplate(),id=>openTemplate(id));
@@ -73512,6 +73863,32 @@ body.bcs-native .bcs-ask-btn,body.bcs-native .bcs-l2-gate button,body.bcs-native
 .auc-news-empty button{margin-top:8px}
 .auc-tagline{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 .auc-tagline span{font:700 10px/1 'DM Sans',sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)}
+.auc-saved{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.auc-saved:empty{display:none}
+.auc-saved-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklab,var(--panel) 94%,var(--gold) 6%);padding:5px 6px 5px 10px;font:700 10.5px/1 'DM Sans',sans-serif;color:var(--ink2)}
+.auc-saved-chip button{border:0;background:transparent;color:var(--mut);font:700 13px/1 'DM Sans',sans-serif;cursor:pointer;padding:2px 5px;border-radius:999px}
+.auc-saved-chip button:hover{color:var(--danger);background:color-mix(in oklab,var(--danger) 12%,transparent)}
+.auc-city-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.auc-city-chips button{min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:700 10.5px/1 'DM Sans',sans-serif;cursor:pointer}
+.auc-city-chips button.on{background:color-mix(in oklab,var(--gold) 14%,transparent);border-color:color-mix(in oklab,var(--gold) 45%,var(--line));color:var(--gold)}
+.auc-city-chips button b{color:var(--gold);margin-left:4px}
+.auc-card .auc-track{color:var(--gold)}
+.auc-card .auc-track.on{background:color-mix(in oklab,var(--gold) 14%,transparent);border-color:color-mix(in oklab,var(--gold) 45%,var(--line));color:var(--gold)}
+.auc-card .auc-docs{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.auc-card .auc-docs span{font:700 9.5px/1 'DM Sans',sans-serif;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--mut);background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)}
+.auc-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.auc-detail-grid>div{padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:color-mix(in oklab,var(--panel) 94%,var(--bg) 6%);min-width:0}
+.auc-detail-grid .k{font:800 9.5px/1.2 'DM Sans',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.auc-detail-grid .v{font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.auc-detail-section{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.auc-detail-section h4{margin:0 0 5px;font-size:12.5px}
+.auc-detail-section p{margin:0;font-size:12px;line-height:1.55;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.auc-detail-list{margin:0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--ink2)}
+.auc-detail-list li{overflow-wrap:anywhere}
+.auc-dup-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.auc-dup-item:last-child{border-bottom:0}
+.auc-dup-item b{display:block;overflow-wrap:anywhere}
+.auc-dup-item small{display:block;color:var(--mut);font-size:10.5px;margin-top:2px}
 
 .rd-head .adv-sub{max-width:78ch}
 .rd-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
@@ -73599,6 +73976,18 @@ body.bcs-native .bcs-ask-btn,body.bcs-native .bcs-l2-gate button,body.bcs-native
 .rd-queue-text{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 10px;font:12.5px/1.5 'DM Sans',sans-serif;resize:vertical;margin-top:8px}
 .rd-queue-text:focus{border-color:color-mix(in oklab,var(--gold) 55%,var(--line));outline:none}
 .rd-note-admin{font-size:10px;color:var(--mut);margin-top:6px}
+.rd-field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 10px;font:13px/1.45 'DM Sans',sans-serif;outline:none}
+.rd-field select:focus{border-color:color-mix(in oklab,var(--gold) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in oklab,var(--gold) 13%,transparent)}
+.rd-toolbar #rdInboxPost{max-width:170px}
+.rd-posts{max-height:none}
+.rd-item-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rd-mini-tag{display:inline-flex;align-items:center;gap:3px;font:700 9.5px/1 'DM Sans',sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)}
+.rd-post-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px;font-size:10px;color:var(--mut)}
+.rd-post-stats b{color:var(--gold);font:800 12px/1 'DM Sans',sans-serif;margin-right:2px}
+.rd-analytics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rd-analytics>div{padding:10px;border:1px solid var(--line);border-radius:11px;background:color-mix(in oklab,var(--panel) 94%,var(--bg) 6%);min-width:0}
+.rd-analytics b{display:block;font:800 18px/1 'DM Sans',sans-serif;color:var(--gold);letter-spacing:-.02em}
+.rd-analytics span{display:block;font-size:9.5px;line-height:1.35;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
 @media(max-width:1180px){
  .auc-workspace,.rd-grid{grid-template-columns:minmax(0,1fr)}
  .auc-news,.rd-side{position:static;max-height:none}
@@ -75397,6 +75786,7 @@ function data(){
   if(!db.reeldm || typeof db.reeldm !== 'object' || Array.isArray(db.reeldm)) db.reeldm = defaultReelDm();
   var d = db.reeldm;
   if(!d.voice || typeof d.voice !== 'object') d.voice = defaultReelDm().voice;
+  if(!Array.isArray(d.posts)) d.posts = [];
   if(!Array.isArray(d.rules)) d.rules = defaultReelDm().rules;
   if(!Array.isArray(d.inbox)) d.inbox = [];
   if(!Array.isArray(d.queue)) d.queue = [];
@@ -75420,11 +75810,41 @@ function displayName(x){ return String((x && x.name) || '').trim() || normUser(x
 function inboxKey(x){
   return [normUser(x && x.username).toLowerCase(), String((x && x.comment) || '').trim().toLowerCase(), String((x && x.reel) || '').trim().toLowerCase()].join('|');
 }
-function fillTokens(tpl, item){
+function postById(id){
+  if(!id) return null;
+  return data().posts.find(function(p){ return p && p.id === id; }) || null;
+}
+function postForItem(item){
+  if(!item) return null;
+  if(item.postId){ var byId = postById(item.postId); if(byId) return byId; }
+  var reel = String(item.reel || '').trim().toLowerCase();
+  if(!reel) return null;
+  var list = data().posts;
+  for(var i = 0; i < list.length; i++){
+    var p = list[i];
+    if(!p) continue;
+    if((p.url && String(p.url).toLowerCase() === reel) || (p.name && String(p.name).toLowerCase() === reel)) return p;
+  }
+  return null;
+}
+function keywordsMatch(keywords, text){
+  var kws = String(keywords || '').split(',').map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean);
+  if(!kws.length) return false;
+  return kws.some(function(k){ return text.indexOf(k) !== -1; });
+}
+function postKit(post){
+  if(!post || !String(post.reply || '').trim()) return null;
+  return { id:'postkit_' + post.id, name:'Post kit · ' + (post.name || 'Reel'), keywords:String(post.keyword || ''), postId:post.id, reply:post.reply, active:true, _postKit:true };
+}
+function fillTokens(tpl, item, rule){
   var d = data(), v = d.voice || {};
+  var p = (rule && rule.postId ? postById(rule.postId) : null) || postForItem(item);
   var map = {
     name: displayName(item),
     reel: String((item && item.reel) || '').trim() || 'your recent reel',
+    post: (p && p.name) || String((item && item.reel) || '').trim() || 'your recent reel',
+    keyword: (p && p.keyword) || '',
+    link: (p && p.link) || '',
     advisor: String(v.advisor || '').trim(),
     company: String(v.company || '').trim(),
     city: String(v.city || '').trim(),
@@ -75435,20 +75855,33 @@ function fillTokens(tpl, item){
   out = out.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([,.;:!?])/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
   return out;
 }
-function pickRule(text){
+function pickRule(text, item){
   var d = data(), s = String(text || '').toLowerCase();
+  var post = postForItem(item);
   var active = d.rules.filter(function(r){ return r && r.active !== false && String(r.reply || '').trim(); });
-  for(var i = 0; i < active.length; i++){
-    var kws = String(active[i].keywords || '').split(',').map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean);
-    if(kws.length && kws.some(function(k){ return s.indexOf(k) !== -1; })) return active[i];
-  }
-  return active.find(function(r){ return !String(r.keywords || '').trim(); }) || active[0] || null;
+  var scoped = post ? active.filter(function(r){ return r.postId === post.id; }) : [];
+  var global = active.filter(function(r){ return !r.postId; });
+  var hit = scoped.find(function(r){ return keywordsMatch(r.keywords, s); });
+  if(hit) return hit;
+  var kit = postKit(post);
+  if(kit && (!String(kit.keywords || '').trim() || keywordsMatch(kit.keywords, s))) return kit;
+  hit = global.find(function(r){ return keywordsMatch(r.keywords, s); });
+  if(hit) return hit;
+  var scopedFallback = scoped.find(function(r){ return !String(r.keywords || '').trim(); });
+  if(scopedFallback) return scopedFallback;
+  if(kit) return kit;
+  return global.find(function(r){ return !String(r.keywords || '').trim(); }) || global[0] || null;
+}
+function ruleNameFor(item){
+  var r = pickRule(item && item.comment, item);
+  return r ? String(r.name || '') : '';
 }
 function draftFor(item){
-  var r = pickRule(item && item.comment);
-  return r ? fillTokens(r.reply, item) : '';
+  var r = pickRule(item && item.comment, item);
+  return r ? fillTokens(r.reply, item, r) : '';
 }
 function blankDraft(item, text){
+  var p = postForItem(item);
   return {
     id: uid(),
     inboxId: String(item.id || ''),
@@ -75456,8 +75889,12 @@ function blankDraft(item, text){
     username: normUser(item.username),
     comment: String(item.comment || '').slice(0, 1200),
     reel: String(item.reel || '').slice(0, 180),
+    postId: p ? p.id : '',
+    matchedRule: ruleNameFor(item),
     text: String(text || '').slice(0, 2000),
     status: 'pending',
+    approvedAt: 0,
+    sentAt: 0,
     createdAt: Date.now(),
     updatedAt: Date.now()
   };
@@ -75589,10 +76026,14 @@ function addInbox(rows){
       username: normUser(r.username).slice(0, 80),
       comment: comment.slice(0, 1200),
       reel: String(r.reel || '').trim().slice(0, 180),
+      postId: String(r.postId || '').slice(0, 60),
+      matchedRule: '',
       status: 'new',
       createdAt: Date.now(),
       updatedAt: Date.now()
     };
+    var linkedPost = postForItem(rec);
+    if(linkedPost) rec.postId = linkedPost.id;
     if(d.inbox.some(function(x){ return inboxKey(x) === inboxKey(rec); })){ dup++; return; }
     d.inbox.unshift(rec);
     added++;
@@ -75620,15 +76061,21 @@ function ensureDraft(item, force){
   if(q && q.status !== 'pending'){ if(!force) return q; }
   var text = draftFor(item);
   if(!text){ toast('Pehle ek active reply rule add karein', true); return null; }
+  var p = postForItem(item);
+  var matched = ruleNameFor(item);
   if(q){
     if(!force && q.text) return q;
     q.text = text;
+    q.matchedRule = matched;
+    q.postId = p ? p.id : (q.postId || '');
     q.updatedAt = Date.now();
   } else {
     q = blankDraft(item, text);
     d.queue.unshift(q);
   }
   item.status = 'pending';
+  item.matchedRule = matched;
+  item.postId = p ? p.id : (item.postId || '');
   item.updatedAt = Date.now();
   persist();
   return q;
@@ -75675,14 +76122,34 @@ function approveQueue(id){
   if(!q) return;
   if(!String(q.text || '').trim()) return toast('Reply text khali hai', true);
   q.status = 'approved';
+  q.approvedAt = Date.now();
   q.updatedAt = Date.now();
   persist(); render(); toast('Reply approved — copy karein ya official DM kholen');
+}
+function approveAllPending(){
+  if(!canEdit()) return toast('Approval admin-only hai', true);
+  var d = data(), n = 0;
+  d.queue.forEach(function(q){
+    if(q.status === 'pending' && String(q.text || '').trim()){ q.status = 'approved'; q.approvedAt = Date.now(); q.updatedAt = Date.now(); n++; }
+  });
+  if(!n) return toast('Koi pending draft nahi hai', true);
+  persist(); render(); toast(n + ' draft' + (n === 1 ? '' : 's') + ' approved');
+}
+function copyApproved(){
+  var d = data();
+  var list = d.queue.filter(function(q){ return q.status === 'approved' && String(q.text || '').trim(); });
+  if(!list.length) return toast('Koi approved reply nahi hai', true);
+  var text = list.map(function(q){
+    return 'To @' + (q.username || q.name || 'instagram') + ':\n' + q.text;
+  }).join('\n\n---\n\n');
+  copyText(text, list.length + ' approved repl' + (list.length === 1 ? 'y' : 'ies') + ' copied');
 }
 function markSent(id){
   if(!canEdit()) return toast('Ye action admin-only hai', true);
   var d = data(), q = d.queue.find(function(x){ return x.id === id; });
   if(!q) return;
   q.status = 'sent';
+  q.sentAt = Date.now();
   q.updatedAt = Date.now();
   var item = d.inbox.find(function(x){ return x.id === q.inboxId; });
   if(item){ item.status = 'replied'; item.updatedAt = Date.now(); }
@@ -75709,15 +76176,26 @@ function clearSent(){
 }
 
 /* ---------- rules ---------- */
+function refreshRulePostOptions(){
+  var sel = document.getElementById('rdRulePost'); if(!sel) return;
+  var cur = sel.value;
+  var d = data();
+  sel.innerHTML = '<option value="">All posts / reels</option>' + d.posts.map(function(p){
+    return '<option value="' + esc(p.id) + '">' + esc(p.name || 'Reel') + '</option>';
+  }).join('');
+  if(cur) sel.value = cur;
+}
 function openRule(id){
   if(!canEdit()) return toast('Rules admin-only hain', true);
   var d = data();
   var r = id ? d.rules.find(function(x){ return x.id === id; }) : null;
   editingRuleId = r ? r.id : null;
+  refreshRulePostOptions();
   var el;
   if((el = document.getElementById('rdRuleModalTitle'))) el.textContent = r ? 'Edit reply rule' : 'New reply rule';
   if((el = document.getElementById('rdRuleName'))) el.value = r ? r.name : '';
   if((el = document.getElementById('rdRuleKeywords'))) el.value = r ? r.keywords : '';
+  if((el = document.getElementById('rdRulePost'))) el.value = r ? (r.postId || '') : '';
   if((el = document.getElementById('rdRuleReply'))) el.value = r ? r.reply : '';
   if((el = document.getElementById('rdRuleActive'))) el.checked = r ? r.active !== false : true;
   if((el = document.getElementById('rdRuleDelete'))) el.style.display = r ? 'inline-flex' : 'none';
@@ -75734,6 +76212,7 @@ function saveRule(){
   var payload = {
     name: name.slice(0, 120),
     keywords: String((document.getElementById('rdRuleKeywords') || {}).value || '').trim().slice(0, 300),
+    postId: String((document.getElementById('rdRulePost') || {}).value || '').slice(0, 60),
     reply: reply.slice(0, 2000),
     active: !!(document.getElementById('rdRuleActive') || {}).checked,
     updatedAt: Date.now()
@@ -75771,6 +76250,76 @@ function resetRules(){
   var d = data();
   d.rules = defaultReelDm().rules;
   persist(); render(); toast('Starter rules restored');
+}
+
+/* ---------- posts / reels library ---------- */
+var editingPostId = null;
+function openPost(id){
+  if(!canEdit()) return toast('Posts admin-only hain', true);
+  var d = data();
+  var p = id ? d.posts.find(function(x){ return x.id === id; }) : null;
+  editingPostId = p ? p.id : null;
+  var el;
+  if((el = document.getElementById('rdPostModalTitle'))) el.textContent = p ? 'Edit post / reel' : 'New post / reel';
+  if((el = document.getElementById('rdPostName'))) el.value = p ? p.name : '';
+  if((el = document.getElementById('rdPostUrl'))) el.value = p ? p.url : '';
+  if((el = document.getElementById('rdPostKeyword'))) el.value = p ? p.keyword : '';
+  if((el = document.getElementById('rdPostLink'))) el.value = p ? p.link : '';
+  if((el = document.getElementById('rdPostReply'))) el.value = p ? p.reply : '';
+  if((el = document.getElementById('rdPostActive'))) el.checked = p ? p.active !== false : true;
+  if((el = document.getElementById('rdPostDelete'))) el.style.display = p ? 'inline-flex' : 'none';
+  showOverlay('reelPostModal');
+  setTimeout(function(){ var n = document.getElementById('rdPostName'); if(n) n.focus(); }, 80);
+}
+function savePost(){
+  if(!canEdit()) return toast('Posts admin-only hain', true);
+  var name = String((document.getElementById('rdPostName') || {}).value || '').trim();
+  if(!name) return toast('Post / reel name likhein', true);
+  var d = data();
+  var payload = {
+    name: name.slice(0, 120),
+    url: String((document.getElementById('rdPostUrl') || {}).value || '').trim().slice(0, 300),
+    keyword: String((document.getElementById('rdPostKeyword') || {}).value || '').trim().slice(0, 120),
+    link: String((document.getElementById('rdPostLink') || {}).value || '').trim().slice(0, 300),
+    reply: String((document.getElementById('rdPostReply') || {}).value || '').trim().slice(0, 2000),
+    active: !!(document.getElementById('rdPostActive') || {}).checked,
+    updatedAt: Date.now()
+  };
+  var p = editingPostId ? d.posts.find(function(x){ return x.id === editingPostId; }) : null;
+  if(p) Object.assign(p, payload);
+  else d.posts.unshift(Object.assign({ id:uid(), createdAt:Date.now() }, payload));
+  persist();
+  closeModal('reelPostModal');
+  editingPostId = null;
+  render();
+  toast('Post / reel saved');
+}
+function deletePost(id){
+  if(!canEdit()) return toast('Posts admin-only hain', true);
+  var d = data();
+  var p = d.posts.find(function(x){ return x.id === id; });
+  if(!p) return;
+  var linked = d.rules.filter(function(r){ return r.postId === id; }).length + d.inbox.filter(function(x){ return x.postId === id; }).length;
+  if(!confirm('Delete "' + (p.name || 'this post') + '"?' + (linked ? ' ' + linked + ' linked rule/comment(s) will stay but lose the post link.' : ''))) return;
+  d.posts = d.posts.filter(function(x){ return x.id !== id; });
+  d.rules.forEach(function(r){ if(r.postId === id) r.postId = ''; });
+  d.inbox.forEach(function(x){ if(x.postId === id) x.postId = ''; });
+  d.queue.forEach(function(x){ if(x.postId === id) x.postId = ''; });
+  if(editingPostId === id) editingPostId = null;
+  persist(); closeModal('reelPostModal'); render(); toast('Post / reel deleted');
+}
+function togglePost(id){
+  if(!canEdit()) return toast('Posts admin-only hain', true);
+  var d = data(), p = d.posts.find(function(x){ return x.id === id; });
+  if(!p) return;
+  p.active = p.active === false;
+  p.updatedAt = Date.now();
+  persist(); render(); toast(p.active ? 'Post kit active' : 'Post kit paused');
+}
+function openPostUrl(id){
+  var p = postById(id);
+  if(!p || !p.url) return toast('Post URL saved nahi hai', true);
+  try{ window.open(p.url, '_blank', 'noopener'); }catch(e){ copyText(p.url, 'Post URL copied'); }
 }
 
 /* ---------- voice / API setup ---------- */
@@ -75846,22 +76395,31 @@ function downloadHandler(){
 
 /* ---------- exports ---------- */
 function exportInbox(){
-  var rows = [['Name','Username','Comment','Reel / post','Status','Imported at']];
+  var rows = [['Name','Username','Comment','Reel / post','Post','Matched rule','Status','Imported at']];
   data().inbox.forEach(function(x){
-    rows.push([x.name, x.username ? '@' + x.username : '', x.comment, x.reel, x.status, new Date(x.createdAt || Date.now()).toISOString()]);
+    rows.push([x.name, x.username ? '@' + x.username : '', x.comment, x.reel, (postById(x.postId) || {}).name || '', x.matchedRule || '', x.status, new Date(x.createdAt || Date.now()).toISOString()]);
   });
   if(rows.length === 1) return toast('Inbox khali hai', true);
   csvDownload(rows, 'BCS-reel-inbox-' + todayISO() + '.csv');
   toast('Inbox CSV downloaded');
 }
 function exportQueue(){
-  var rows = [['Name','Username','Original comment','Reply draft','Status','Reel / post','Updated at']];
+  var rows = [['Name','Username','Original comment','Reply draft','Status','Post','Matched rule','Reel / post','Approved at','Sent at','Updated at']];
   data().queue.forEach(function(q){
-    rows.push([q.name, q.username ? '@' + q.username : '', q.comment, q.text, q.status, q.reel, new Date(q.updatedAt || Date.now()).toISOString()]);
+    rows.push([q.name, q.username ? '@' + q.username : '', q.comment, q.text, q.status, (postById(q.postId) || {}).name || '', q.matchedRule || '', q.reel, q.approvedAt ? new Date(q.approvedAt).toISOString() : '', q.sentAt ? new Date(q.sentAt).toISOString() : '', new Date(q.updatedAt || Date.now()).toISOString()]);
   });
   if(rows.length === 1) return toast('Queue khali hai', true);
   csvDownload(rows, 'BCS-reel-queue-' + todayISO() + '.csv');
   toast('Queue CSV downloaded');
+}
+function exportPosts(){
+  var rows = [['Post / reel','URL','Keyword','Reply link','Reply template','Active']];
+  data().posts.forEach(function(p){
+    rows.push([p.name, p.url, p.keyword, p.link, p.reply, p.active !== false ? 'Active' : 'Paused']);
+  });
+  if(rows.length === 1) return toast('Koi post / reel saved nahi hai', true);
+  csvDownload(rows, 'BCS-reel-posts-' + todayISO() + '.csv');
+  toast('Posts CSV downloaded');
 }
 
 /* ---------- render ---------- */
@@ -75872,10 +76430,12 @@ function render(){
   var root = document.getElementById('view-reeldm');
   if(!root || typeof db === 'undefined' || !db) return;
   var d = data();
-  var inbox = d.inbox, queue = d.queue, rules = d.rules;
+  var inbox = d.inbox, queue = d.queue, rules = d.rules, posts = d.posts;
   var newCount = inbox.filter(function(x){ return x.status === 'new'; }).length;
   var queueOpen = queue.filter(function(x){ return x.status === 'pending' || x.status === 'approved'; }).length;
+  var approvedCount = queue.filter(function(x){ return x.status === 'approved'; }).length;
   var sentCount = queue.filter(function(x){ return x.status === 'sent'; }).length;
+  var skippedCount = inbox.filter(function(x){ return x.status === 'skipped'; }).length;
 
   var status = document.getElementById('rdStatus');
   if(status){
@@ -75892,6 +76452,7 @@ function render(){
   setText('rdInboxCount', inbox.length);
   setText('rdRuleCount', rules.length);
   setText('rdQueueCount', queueOpen);
+  setText('rdPostCount', posts.length);
 
   var note = document.getElementById('rdAdminNote');
   if(note) note.textContent = canEdit() ? 'Admin mode · import, rules and approval are enabled on this device.' : 'Advisor mode · you can copy approved replies and open official DMs. Import, rules and approval are admin-only.';
@@ -75911,29 +76472,37 @@ function render(){
 
   /* admin-only controls */
   var locked = !canEdit();
-  root.querySelectorAll('[data-rd-act="import"],[data-rd-act="choose-file"],[data-rd-act="toggle-paste"],[data-rd-act="toggle-manual"],[data-rd-act="draft-all"],[data-rd-act="reset-rules"],[data-rd-act="save-voice"],[data-rd-act="rule-new"],[data-rd-act="clear-approved"]').forEach(function(b){ b.disabled = locked; });
+  root.querySelectorAll('[data-rd-act="import"],[data-rd-act="choose-file"],[data-rd-act="toggle-paste"],[data-rd-act="toggle-manual"],[data-rd-act="draft-all"],[data-rd-act="reset-rules"],[data-rd-act="save-voice"],[data-rd-act="rule-new"],[data-rd-act="clear-approved"],[data-rd-act="post-new"],[data-rd-act="approve-all"]').forEach(function(b){ b.disabled = locked; });
 
   /* inbox */
   var host = document.getElementById('rdInboxList');
   if(host){
     var q = String((document.getElementById('rdInboxSearch') || {}).value || '').trim().toLowerCase();
     var sf = String((document.getElementById('rdInboxStatus') || {}).value || '');
+    var pf = String((document.getElementById('rdInboxPost') || {}).value || '');
     var list = inbox.slice().sort(function(a,b){ return (b.createdAt || 0) - (a.createdAt || 0); }).filter(function(x){
       if(sf && x.status !== sf) return false;
+      if(pf){ var linked = x.postId || (postForItem(x) || {}).id || ''; if(linked !== pf) return false; }
       if(!q) return true;
-      return [x.name, x.username, x.comment, x.reel].join(' ').toLowerCase().indexOf(q) !== -1;
+      return [x.name, x.username, x.comment, x.reel, postById(x.postId) ? postById(x.postId).name : ''].join(' ').toLowerCase().indexOf(q) !== -1;
     });
     if(!list.length){
-      host.innerHTML = '<div class="rd-empty"><b>' + (inbox.length ? 'No comments match this filter' : 'Import your first reel comments') + '</b>' + (inbox.length ? 'Change the status filter or search text.' : 'Use the official Meta export, a CSV/JSON file, or paste a few comments. Nothing is uploaded anywhere.') + '</div>';
+      host.innerHTML = '<div class="rd-empty"><b>' + (inbox.length ? 'No comments match this filter' : 'Import your first reel comments') + '</b>' + (inbox.length ? 'Change the status / post filter or search text.' : 'Use the official Meta export, a CSV/JSON file, or paste a few comments. Nothing is uploaded anywhere.') + '</div>';
     } else {
       host.innerHTML = list.map(function(x){
         var queued = queue.find(function(z){ return z.inboxId === x.id && z.status !== 'skipped'; });
         var initial = (displayName(x) || '?').slice(0, 1).toUpperCase();
+        var p = postById(x.postId) || postForItem(x);
+        var matched = x.matchedRule || ruleNameFor(x);
         return '<article class="rd-item">' +
           '<div class="rd-item-top"><div class="rd-who"><span class="rd-avatar">' + esc(initial) + '</span><div><b>' + esc(displayName(x)) + '</b><small>' + (x.username ? '@' + esc(x.username) : 'no username') + '</small></div></div>' +
           '<span class="rd-status-pill ' + esc(x.status) + '">' + esc(statusLabel(x.status)) + '</span></div>' +
           '<div class="rd-item-comment">' + esc(x.comment) + '</div>' +
           (x.reel ? '<div class="rd-item-reel">🎬 ' + esc(x.reel) + '</div>' : '') +
+          '<div class="rd-item-tags">' +
+            (p ? '<span class="rd-mini-tag">📌 ' + esc(p.name) + '</span>' : '') +
+            (matched ? '<span class="rd-mini-tag">⚡ ' + esc(matched) + '</span>' : '') +
+          '</div>' +
           '<div class="rd-item-actions">' +
             (queued
               ? '<button type="button" disabled>✓ In queue</button><button type="button" data-rd-edit-queue="' + esc(queued.id) + '">Review draft</button>'
@@ -75949,6 +76518,65 @@ function render(){
     }
   }
 
+  /* post filter options */
+  var psel = document.getElementById('rdInboxPost');
+  if(psel){
+    var pcur = psel.value;
+    psel.innerHTML = '<option value="">All posts / reels</option>' + posts.map(function(p){
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+    }).join('');
+    psel.value = (pcur && posts.some(function(p){ return p.id === pcur; })) ? pcur : '';
+  }
+  refreshRulePostOptions();
+
+  /* posts / reels library */
+  var pHost = document.getElementById('rdPostList');
+  if(pHost){
+    if(!posts.length){
+      pHost.innerHTML = '<div class="rd-empty"><b>No posts or reels saved</b>Add your own post once — name, URL, keyword and an optional reply kit. Every comment linked to that post uses its kit first, then your shared rules.</div>';
+    } else {
+      pHost.innerHTML = posts.map(function(p){
+        var pInbox = inbox.filter(function(x){ return x.postId === p.id || (postForItem(x) || {}).id === p.id; }).length;
+        var pSent = queue.filter(function(x){ return (x.postId === p.id) && x.status === 'sent'; }).length;
+        var pApproved = queue.filter(function(x){ return (x.postId === p.id) && x.status === 'approved'; }).length;
+        var pRules = rules.filter(function(r){ return r.postId === p.id; }).length;
+        return '<article class="rd-rule rd-post ' + (p.active === false ? 'off' : '') + '">' +
+          '<div class="rd-rule-top"><b>📌 ' + esc(p.name || 'Reel / post') + '</b><span class="rd-status-pill ' + (p.active === false ? 'skipped' : 'approved') + '">' + (p.active === false ? 'Paused' : 'Active') + '</span></div>' +
+          '<div class="rd-rule-kw">' + (p.keyword ? 'Trigger: ' + esc(p.keyword) : 'No trigger keyword — acts as the post default') + (p.link ? ' · Reply link saved' : '') + '</div>' +
+          (p.reply ? '<div class="rd-rule-reply">' + esc(String(p.reply).slice(0, 200)) + (String(p.reply).length > 200 ? '…' : '') + '</div>' : '') +
+          '<div class="rd-post-stats"><span><b>' + pInbox + '</b> comments</span><span><b>' + pApproved + '</b> approved</span><span><b>' + pSent + '</b> replied</span><span><b>' + pRules + '</b> rules</span></div>' +
+          '<div class="rd-rule-acts">' +
+            (p.url ? '<button type="button" data-rd-post-open="' + esc(p.id) + '">Open post ↗</button>' : '') +
+            '<button type="button" data-rd-post-edit="' + esc(p.id) + '"' + (locked ? ' disabled' : '') + '>Edit</button>' +
+            '<button type="button" data-rd-post-toggle="' + esc(p.id) + '"' + (locked ? ' disabled' : '') + '>' + (p.active === false ? 'Turn on' : 'Pause') + '</button>' +
+            '<button type="button" data-rd-post-del="' + esc(p.id) + '"' + (locked ? ' disabled' : '') + '>Delete</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+  }
+
+  /* local analytics */
+  var aHost = document.getElementById('rdAnalytics');
+  if(aHost){
+    var repliedInbox = inbox.filter(function(x){ return x.status === 'replied'; }).length;
+    var rate = inbox.length ? Math.round((repliedInbox / inbox.length) * 100) : 0;
+    var activeRules = rules.filter(function(r){ return r.active !== false; }).length;
+    var activePosts = posts.filter(function(p){ return p.active !== false; }).length;
+    var topPost = null, topCount = 0;
+    posts.forEach(function(p){
+      var c = inbox.filter(function(x){ return x.postId === p.id || (postForItem(x) || {}).id === p.id; }).length;
+      if(c > topCount){ topCount = c; topPost = p; }
+    });
+    aHost.innerHTML = '<div class="rd-analytics">' +
+      '<div><b>' + rate + '%</b><span>Reply rate<br>' + repliedInbox + ' of ' + inbox.length + ' comments</span></div>' +
+      '<div><b>' + approvedCount + '</b><span>Approved<br>ready to copy or DM</span></div>' +
+      '<div><b>' + skippedCount + '</b><span>Skipped<br>kept out of the queue</span></div>' +
+      '<div><b>' + activePosts + '</b><span>Active posts<br>' + activeRules + ' rules on</span></div>' +
+      '</div>' +
+      (topPost ? '<p class="rd-hint">Top post: <b>' + esc(topPost.name) + '</b> · ' + topCount + ' imported comments.</p>' : '<p class="rd-hint">Add a post / reel to see per-post performance here.</p>');
+  }
+
   /* rules */
   var rHost = document.getElementById('rdRuleList');
   if(rHost){
@@ -75957,9 +76585,10 @@ function render(){
     } else {
       rHost.innerHTML = rules.map(function(r){
         var kws = String(r.keywords || '').trim();
+        var scope = r.postId ? ((postById(r.postId) || {}).name || '') : '';
         return '<article class="rd-rule ' + (r.active === false ? 'off' : '') + '">' +
           '<div class="rd-rule-top"><b>' + esc(r.name || 'Reply rule') + '</b><span class="rd-status-pill ' + (r.active === false ? 'skipped' : 'approved') + '">' + (r.active === false ? 'Off' : 'Active') + '</span></div>' +
-          '<div class="rd-rule-kw">' + (kws ? 'Keywords: ' + esc(kws) : 'Fallback rule — matches when nothing else does') + '</div>' +
+          '<div class="rd-rule-kw">' + (kws ? 'Keywords: ' + esc(kws) : 'Fallback rule — matches when nothing else does') + ' · ' + (scope ? 'only ' + esc(scope) : 'all posts') + '</div>' +
           '<div class="rd-rule-reply">' + esc(String(r.reply || '').slice(0, 220)) + (String(r.reply || '').length > 220 ? '…' : '') + '</div>' +
           '<div class="rd-rule-acts">' +
             '<button type="button" data-rd-rule-edit="' + esc(r.id) + '"' + (locked ? ' disabled' : '') + '>Edit</button>' +
@@ -75984,10 +76613,12 @@ function render(){
       qHost.innerHTML = qList.map(function(x){
         var approved = x.status === 'approved';
         var sent = x.status === 'sent';
+        var pname = (postById(x.postId) || {}).name || '';
         return '<article class="rd-item">' +
-          '<div class="rd-item-top"><div class="rd-who"><span class="rd-avatar">' + esc((x.name || '?').slice(0,1).toUpperCase()) + '</span><div><b>' + esc(x.name || 'Instagram commenter') + '</b><small>' + (x.username ? '@' + esc(x.username) : 'no username') + (x.reel ? ' · ' + esc(x.reel) : '') + '</small></div></div>' +
+          '<div class="rd-item-top"><div class="rd-who"><span class="rd-avatar">' + esc((x.name || '?').slice(0,1).toUpperCase()) + '</span><div><b>' + esc(x.name || 'Instagram commenter') + '</b><small>' + (x.username ? '@' + esc(x.username) : 'no username') + (pname ? ' · 📌 ' + esc(pname) : (x.reel ? ' · ' + esc(x.reel) : '')) + '</small></div></div>' +
           '<span class="rd-status-pill ' + esc(x.status) + '">' + esc(statusLabel(x.status)) + '</span></div>' +
           '<div class="rd-item-comment">' + esc(x.comment) + '</div>' +
+          (x.matchedRule ? '<div class="rd-item-tags"><span class="rd-mini-tag">⚡ ' + esc(x.matchedRule) + '</span></div>' : '') +
           '<textarea class="rd-queue-text" rows="5" data-rd-qtext="' + esc(x.id) + '"' + (sent ? ' readonly' : '') + ' aria-label="Reply draft for ' + esc(x.name) + '">' + esc(x.text) + '</textarea>' +
           '<div class="rd-item-actions">' +
             (!sent && !approved ? '<button type="button" class="primary" data-rd-approve="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>✓ Approve</button>' : '') +
@@ -75995,6 +76626,7 @@ function render(){
             '<button type="button" data-rd-open-dm="' + esc(x.id) + '">Open official DM ↗</button>' +
             (!sent ? '<button type="button" data-rd-sent="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>Mark replied</button>' : '') +
             '<button type="button" class="danger" data-rd-remove-q="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>Remove</button>' +
+            (sent && x.sentAt ? '<span class="rd-mini-tag">Sent ' + esc(new Date(x.sentAt).toLocaleDateString('en-IN')) + '</span>' : '') +
           '</div>' +
         '</article>';
       }).join('');
@@ -76029,14 +76661,18 @@ function onAct(act){
       ['rdManualName','rdManualUser','rdManualComment','rdManualReel'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
       break;
     case 'rule-new': openRule(null); break;
+    case 'post-new': openPost(null); break;
     case 'reset-rules': resetRules(); break;
     case 'save-voice': saveVoice(); break;
     case 'copy-handler': copyHandler(); break;
     case 'download-handler': downloadHandler(); break;
     case 'clear-approved': clearSent(); break;
+    case 'approve-all': approveAllPending(); break;
+    case 'copy-approved': copyApproved(); break;
     case 'draft-all': draftAll(); break;
     case 'export-inbox': exportInbox(); break;
     case 'export-queue': exportQueue(); break;
+    case 'export-posts': exportPosts(); break;
   }
 }
 function bind(){
@@ -76074,6 +76710,10 @@ function bind(){
     if((b = e.target.closest('[data-rd-rule-edit]'))){ e.preventDefault(); return openRule(b.dataset.rdRuleEdit); }
     if((b = e.target.closest('[data-rd-rule-toggle]'))){ e.preventDefault(); return toggleRule(b.dataset.rdRuleToggle); }
     if((b = e.target.closest('[data-rd-rule-del]'))){ e.preventDefault(); return deleteRule(b.dataset.rdRuleDel); }
+    if((b = e.target.closest('[data-rd-post-edit]'))){ e.preventDefault(); return openPost(b.dataset.rdPostEdit); }
+    if((b = e.target.closest('[data-rd-post-toggle]'))){ e.preventDefault(); return togglePost(b.dataset.rdPostToggle); }
+    if((b = e.target.closest('[data-rd-post-del]'))){ e.preventDefault(); return deletePost(b.dataset.rdPostDel); }
+    if((b = e.target.closest('[data-rd-post-open]'))){ e.preventDefault(); return openPostUrl(b.dataset.rdPostOpen); }
   });
   root.addEventListener('input', function(e){
     if(e.target && (e.target.id === 'rdInboxSearch')) render();
@@ -76081,7 +76721,7 @@ function bind(){
   root.addEventListener('change', function(e){
     var t = e.target;
     if(!t) return;
-    if(t.id === 'rdInboxStatus') return render();
+    if(t.id === 'rdInboxStatus' || t.id === 'rdInboxPost') return render();
     if(t.id === 'rdFile'){
       var file = t.files && t.files[0]; if(!file) return;
       var reader = new FileReader();
@@ -76105,6 +76745,10 @@ function bind(){
   if(save) save.addEventListener('click', function(e){ e.preventDefault(); saveRule(); });
   var del = document.getElementById('rdRuleDelete');
   if(del) del.addEventListener('click', function(e){ e.preventDefault(); if(editingRuleId) deleteRule(editingRuleId); });
+  var psave = document.getElementById('rdPostSave');
+  if(psave) psave.addEventListener('click', function(e){ e.preventDefault(); savePost(); });
+  var pdel = document.getElementById('rdPostDelete');
+  if(pdel) pdel.addEventListener('click', function(e){ e.preventDefault(); if(editingPostId) deletePost(editingPostId); });
   render();
 }
 
@@ -76113,7 +76757,10 @@ window.BCS_REELDM = {
   init: bind,
   openRule: openRule,
   deleteRule: deleteRule,
-  rules: function(){ return data().rules; }
+  openPost: openPost,
+  deletePost: deletePost,
+  rules: function(){ return data().rules; },
+  posts: function(){ return data().posts; }
 };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once:true });
 else bind();
