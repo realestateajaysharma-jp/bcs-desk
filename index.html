@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v235">
-<!-- BCS DESK BUILD bcs-desk-v235 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v236">
+<!-- BCS DESK BUILD bcs-desk-v236 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18088,6 +18088,7 @@ try{
       <button type="button" data-view="pulse" aria-label="Market Pulse"><span class="nav-ic" aria-hidden="true">↗</span><span class="nav-lbl">Market Pulse</span><span class="nav-fire" aria-hidden="true">🔥</span></button>
       <button type="button" data-view="news" aria-label="News"><span class="nav-ic" aria-hidden="true">📰</span><span class="nav-lbl">News</span><span class="nav-fire" aria-hidden="true">🔥</span></button>
       <button type="button" data-view="auctions" aria-label="Auctions"><span class="nav-ic" aria-hidden="true">🔨</span><span class="nav-lbl">Auctions</span></button>
+      <button type="button" data-view="reeldm" aria-label="Reel DM Desk"><span class="nav-ic" aria-hidden="true">💬</span><span class="nav-lbl">Reel DM</span></button>
       <button type="button" data-view="calc" aria-label="Calculators"><span class="nav-ic" aria-hidden="true">⌘</span><span class="nav-lbl">Calculators</span></button>
       <button type="button" data-view="finance" aria-label="Finance"><span class="nav-ic" aria-hidden="true">💰</span><span class="nav-lbl">Finance</span></button>
       <div class="nav-more-wrap">
@@ -18123,7 +18124,6 @@ try{
             <div class="nav-more-group-title">4. Market &amp; tools</div>
             <button type="button" class="more-pinned" data-view="pulse"><span class="nav-ic" aria-hidden="true">↗</span>Market Pulse</button>
             <button type="button" class="more-pinned" data-view="news"><span class="nav-ic" aria-hidden="true">📰</span>News</button>
-            <button type="button" data-view="auctions"><span class="nav-ic" aria-hidden="true">🔨</span>Auctions</button>
             <button type="button" class="more-pinned" data-view="calc"><span class="nav-ic" aria-hidden="true">⌘</span>Calculators</button>
             <button type="button" data-view="tax"><span class="nav-ic" aria-hidden="true">₹</span>Tax &amp; Advice</button>
             <button type="button" data-view="terminology"><span class="nav-ic" aria-hidden="true">Aa</span>Terminology</button>
@@ -18135,6 +18135,8 @@ try{
             <div class="nav-more-group-title">5. Create &amp; manage</div>
             <button type="button" data-view="applications"><span class="nav-ic" aria-hidden="true">▤</span>Applications</button>
             <button type="button" data-view="social"><span class="nav-ic" aria-hidden="true">🌐</span>Social Media</button>
+            <button type="button" data-view="auctions"><span class="nav-ic" aria-hidden="true">🔨</span>Auctions</button>
+            <button type="button" data-view="reeldm"><span class="nav-ic" aria-hidden="true">💬</span>Reel DM Desk</button>
             <button type="button" data-view="podcasts"><span class="nav-ic" aria-hidden="true">🎙</span>Podcasts</button>
             <button type="button" data-view="tts"><span class="nav-ic" aria-hidden="true">🔊</span>Hindi TTS</button>
             <button type="button" data-view="whiteboard"><span class="nav-ic" aria-hidden="true">✎</span>EZWrite Board</button>
@@ -19477,92 +19479,297 @@ try{
 
   <!-- ============ AUCTIONS TRACKER ============ -->
   <section class="view" id="view-auctions">
-    <div class="adv-head">
+    <div class="adv-head auc-head">
       <div>
-        <div class="eyebrow">BCS · auction watch</div>
-        <h2 class="adv-title">Auction properties,<br><em>date-wise, verified.</em></h2>
-        <p class="adv-sub">Track Jaipur bank, JDA, UDH, LSG, RIICO and other auction properties in one place. Add source links, verify details, and share weekly auction updates with clients through videos or messages.</p>
+        <div class="eyebrow">BCS · India auction intelligence</div>
+        <h2 class="adv-title">Every auction,<br><em>one verified desk.</em></h2>
+        <p class="adv-sub">Bank, tribunal, authority and municipal auctions from across India — tracked with official source links, dates, reserve/EMD and live auction news. Add only what you have verified, keep the original notice, and share a clean weekly brief. No invented figures, no scraped listings.</p>
       </div>
-      <div class="adv-head-actions">
-        <button class="btn ghost sm" id="aucRefreshStatusBtn" title="Recalculate upcoming/today/closed by date">↻ Refresh status</button>
-        <button class="btn ghost sm" id="aucCopyWeeklyBtn" title="Copy weekly auction brief">📋 Weekly brief</button>
-        <button class="btn primary" id="aucAddBtn">
+      <div class="adv-head-actions auc-head-actions">
+        <button type="button" class="btn ghost sm" id="aucRefreshStatusBtn" title="Recalculate upcoming/today/closed by date">↻ Refresh status</button>
+        <button type="button" class="btn ghost sm" id="aucRefreshNewsBtn" title="Refresh live auction news">📡 Refresh news</button>
+        <button type="button" class="btn ghost sm" id="aucCopyWeeklyBtn" title="Copy weekly auction brief">📋 Weekly brief</button>
+        <button type="button" class="btn ghost sm" id="aucExportBtn" title="Download your auction records as CSV">⤓ Export CSV</button>
+        <button type="button" class="btn primary" id="aucAddBtn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
           Add auction
         </button>
       </div>
     </div>
 
-    <div class="auc-sources panel" style="margin-bottom:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <div><b style="font-size:15px">Official & reference portals</b><div class="mut" style="font-size:12px">Use official portals for final notice/terms. Aggregators are useful for discovery — always open the source notice and verify dates, reserve, EMD, possession, and documents before sharing.</div></div>
-      </div>
-      <div style="font:700 11px 'DM Sans',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:4px 0 8px">Official / primary</div>
-      <div class="page-jump" style="margin:0 0 12px">
-        <a href="https://udhonline.rajasthan.gov.in/Portal/PortalAuctionList" target="_blank" rel="noopener" data-no-frame="1">JDA / UDH Auctions</a>
-        <a href="https://jdaauction.databanks.in/" target="_blank" rel="noopener" data-no-frame="1">JDA Auction (Databanks)</a>
-        <a href="https://lsgeauction.rajasthan.gov.in/" target="_blank" rel="noopener" data-no-frame="1">LSG E-Auction</a>
-        <a href="https://riico.rajasthan.gov.in/eAuction.aspx?menu_id=25" target="_blank" rel="noopener" data-no-frame="1">RIICO E-Auction</a>
-        <a href="https://ibapi.in/" target="_blank" rel="noopener" data-no-frame="1">IBAPI</a>
-        <a href="https://eauction.gov.in/" target="_blank" rel="noopener" data-no-frame="1">eAuction India</a>
-        <a href="https://baanknet.com/" target="_blank" rel="noopener" data-no-frame="1">BAANKNET</a>
-      </div>
-      <div style="font:700 11px 'DM Sans',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:4px 0 8px">Statutory / auction platforms</div>
-      <div class="page-jump" style="margin:0 0 12px">
-        <a href="https://bankdrt.com/" target="_blank" rel="noopener" data-no-frame="1">BankDRT</a>
-        <a href="https://foreclosureindia.com/" target="_blank" rel="noopener" data-no-frame="1">Foreclosure India</a>
-        <a href="https://auction.arcil.co.in/" target="_blank" rel="noopener" data-no-frame="1">Arcil Auctions</a>
-        <a href="https://bankeauctions.com/" target="_blank" rel="noopener" data-no-frame="1">C1 India Bank E-Auctions</a>
-        <a href="https://www.mstcecommerce.com/" target="_blank" rel="noopener" data-no-frame="1">MSTC E-Commerce</a>
-      </div>
-      <div style="font:700 11px 'DM Sans',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:4px 0 8px">Newspaper / notice sources</div>
-      <div class="page-jump" style="margin:0 0 12px">
-        <a href="https://www.bhaskar.com/" target="_blank" rel="noopener" data-no-frame="1">Dainik Bhaskar</a>
-        <a href="https://www.patrika.com/" target="_blank" rel="noopener" data-no-frame="1">Rajasthan Patrika</a>
-        <span class="mut" style="font-size:12px;align-self:center">Check classified/e-auction notice sections for statutory notices.</span>
-      </div>
-      <div style="font:700 11px 'DM Sans',sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:4px 0 8px">Discovery / reference aggregators</div>
-      <div class="page-jump" style="margin:0">
-        <a href="https://bankauctiondeals.com/properties/state/rajasthan/jaipur" target="_blank" rel="noopener" data-no-frame="1">BankAuctionDeals Jaipur</a>
-        <a href="https://www.eauctionsindia.com/city/jaipur" target="_blank" rel="noopener" data-no-frame="1">eAuctionsIndia Jaipur</a>
-        <a href="https://banksauctions.com/properties?district=Jaipur" target="_blank" rel="noopener" data-no-frame="1">BanksAuctions Jaipur</a>
-        <a href="https://eauctionindia.co.in/locations/rajasthan/jaipur/" target="_blank" rel="noopener" data-no-frame="1">eAuctionIndia Jaipur</a>
-        <a href="https://auctionkhoj.com/city/jaipur" target="_blank" rel="noopener" data-no-frame="1">AuctionKhoj Jaipur</a>
-        <a href="https://eauctionhunt.com/bank-auction-property-in/jaipur" target="_blank" rel="noopener" data-no-frame="1">eAuctionHunt Jaipur</a>
-        <a href="https://www.auctionhubindia.com/en/bank-auctions/jaipur" target="_blank" rel="noopener" data-no-frame="1">AuctionHubIndia Jaipur</a>
-        <a href="https://banksauctions.com/blog" target="_blank" rel="noopener" data-no-frame="1">BanksAuctions Blog</a>
-      </div>
+    <div class="auc-hero-strip" aria-label="Auction desk coverage">
+      <div class="auc-hero-chip"><b id="aucHeroLinks">36</b><span>Official, state &amp; discovery links</span></div>
+      <div class="auc-hero-chip"><b id="aucHeroNational">8</b><span>National auction platforms</span></div>
+      <div class="auc-hero-chip"><b id="aucHeroStates">11</b><span>State authority portals</span></div>
+      <div class="auc-hero-chip"><b>0</b><span>Auto-bids or invented prices</span></div>
     </div>
 
-    <div class="panel" style="margin-bottom:14px;padding:14px">
-      <div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
-        <div>
-          <b style="font-size:14px">Reference snapshot (checked 24 Nov 2026 — verify live)</b>
-          <div class="mut" style="font-size:12px;margin-top:4px">Use these portals for discovery, then confirm the actual auction notice before sharing with clients.</div>
+    <div class="auc-sources panel">
+      <div class="auc-source-head">
+        <div><b>All-India auction source map</b><div class="mut">Start with the official notice, then verify reserve, EMD, possession and documents on the originating bank/authority site. Aggregators are for discovery only.</div></div>
+        <span class="pill" id="aucSourceCount">36 sources</span>
+      </div>
+      <div class="auc-source-group">
+        <div class="auc-source-label">National official &amp; statutory</div>
+        <div class="page-jump">
+          <a href="https://ibapi.in/" data-embed="https://ibapi.in/">IBAPI</a>
+          <a href="https://eauction.gov.in/" data-embed="https://eauction.gov.in/">eAuction India</a>
+          <a href="https://baanknet.com/" data-embed="https://baanknet.com/">BAANKNET</a>
+          <a href="https://www.mstcecommerce.com/" data-embed="https://www.mstcecommerce.com/">MSTC</a>
+          <a href="https://bankdrt.com/" data-embed="https://bankdrt.com/">BankDRT</a>
+          <a href="https://auction.arcil.co.in/" data-embed="https://auction.arcil.co.in/">Arcil</a>
+          <a href="https://bankeauctions.com/" data-embed="https://bankeauctions.com/">C1 Bank e-Auctions</a>
+          <a href="https://foreclosureindia.com/" data-embed="https://foreclosureindia.com/">Foreclosure India</a>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">
-        <div style="padding:10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)"><b>IBAPI</b><div class="mut" style="font-size:12px">IBA/Ministry of Finance portal for PSB auction properties. Good official starting point for bank auctions.</div></div>
-        <div style="padding:10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)"><b>BankDRT / C1 / MSTC / Arcil</b><div class="mut" style="font-size:12px">Statutory/platform sources for DRT/SARFAESI, bank e-auctions, PSU/ARC listings. Verify each notice on the originating bank/authority.</div></div>
-        <div style="padding:10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)"><b>JDA / UDH / LSG / RIICO</b><div class="mut" style="font-size:12px">Primary government auction sources for Jaipur plots/properties. Use official notice for dates, EMD, BSP/reserve, terms.</div></div>
-        <div style="padding:10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)"><b>Newspapers & aggregators</b><div class="mut" style="font-size:12px">Dainik Bhaskar/Rajasthan Patrika for statutory notices; aggregators for discovery. Always confirm with official source before sharing.</div></div>
+      <div class="auc-source-group">
+        <div class="auc-source-label">Rajasthan &amp; Jaipur</div>
+        <div class="page-jump">
+          <a href="https://udhonline.rajasthan.gov.in/Portal/PortalAuctionList" data-embed="https://udhonline.rajasthan.gov.in/Portal/PortalAuctionList">UDH / JDA auctions</a>
+          <a href="https://jdaauction.databanks.in/" data-embed="https://jdaauction.databanks.in/">JDA auction (Databanks)</a>
+          <a href="https://lsgeauction.rajasthan.gov.in/" data-embed="https://lsgeauction.rajasthan.gov.in/">LSG e-Auction</a>
+          <a href="https://riico.rajasthan.gov.in/eAuction.aspx?menu_id=25" data-embed="https://riico.rajasthan.gov.in/eAuction.aspx?menu_id=25">RIICO e-Auction</a>
+          <a href="https://www.bhaskar.com/" data-embed="https://www.bhaskar.com/">Dainik Bhaskar notices</a>
+          <a href="https://www.patrika.com/" data-embed="https://www.patrika.com/">Rajasthan Patrika notices</a>
+        </div>
+      </div>
+      <div class="auc-source-group">
+        <div class="auc-source-label">State authority portals — open the auction / e-auction section</div>
+        <div class="page-jump">
+          <a href="https://www.dda.gov.in/" data-embed="https://www.dda.gov.in/">DDA Delhi</a>
+          <a href="https://mhada.gov.in/" data-embed="https://mhada.gov.in/">MHADA Maharashtra</a>
+          <a href="https://hsiidc.org.in/" data-embed="https://hsiidc.org.in/">HSIIDC Haryana</a>
+          <a href="https://puda.nic.in/" data-embed="https://puda.nic.in/">PUDA Punjab</a>
+          <a href="https://gmada.gov.in/" data-embed="https://gmada.gov.in/">GMADA</a>
+          <a href="https://upavp.in/" data-embed="https://upavp.in/">UP Awas Vikas</a>
+          <a href="https://gidc.gujarat.gov.in/" data-embed="https://gidc.gujarat.gov.in/">GIDC Gujarat</a>
+          <a href="https://bdabangalore.org/" data-embed="https://bdabangalore.org/">BDA Bengaluru</a>
+          <a href="https://hmda.gov.in/" data-embed="https://hmda.gov.in/">HMDA Hyderabad</a>
+          <a href="https://www.cmdachennai.gov.in/" data-embed="https://www.cmdachennai.gov.in/">CMDA Chennai</a>
+          <a href="https://www.wbhidco.com/" data-embed="https://www.wbhidco.com/">WBHIDCO Kolkata</a>
+        </div>
+      </div>
+      <div class="auc-source-group">
+        <div class="auc-source-label">Discovery aggregators — then verify the notice</div>
+        <div class="page-jump">
+          <a href="https://bankauctiondeals.com/" data-embed="https://bankauctiondeals.com/">BankAuctionDeals</a>
+          <a href="https://www.eauctionsindia.com/" data-embed="https://www.eauctionsindia.com/">eAuctionsIndia</a>
+          <a href="https://banksauctions.com/" data-embed="https://banksauctions.com/">BanksAuctions</a>
+          <a href="https://eauctionindia.co.in/" data-embed="https://eauctionindia.co.in/">eAuctionIndia</a>
+          <a href="https://auctionkhoj.com/" data-embed="https://auctionkhoj.com/">AuctionKhoj</a>
+          <a href="https://eauctionhunt.com/" data-embed="https://eauctionhunt.com/">eAuctionHunt</a>
+          <a href="https://www.auctionhubindia.com/" data-embed="https://www.auctionhubindia.com/">AuctionHubIndia</a>
+        </div>
+      </div>
+      <div class="auc-source-group">
+        <div class="auc-source-label">Auction news &amp; market context</div>
+        <div class="page-jump">
+          <a href="https://news.google.com/search?q=bank%20auction%20property%20india&hl=en-IN&gl=IN&ceid=IN:en" data-embed="https://news.google.com/search?q=bank%20auction%20property%20india&hl=en-IN&gl=IN&ceid=IN:en">Google News — India auctions</a>
+          <a href="https://realty.economictimes.indiatimes.com/" data-embed="https://realty.economictimes.indiatimes.com/">ET Realty</a>
+          <a href="https://www.business-standard.com/" data-embed="https://www.business-standard.com/">Business Standard</a>
+          <a href="https://www.livemint.com/" data-embed="https://www.livemint.com/">Mint</a>
+        </div>
+      </div>
+      <p class="auc-source-note">State portals change their auction URLs. If a link opens a homepage, use that site's “Auctions / e-Auction / Tender” section and save the exact notice URL in the record. Never share a figure without the notice behind it.</p>
+    </div>
+
+    <div class="panel auc-snapshot">
+      <div class="auc-snapshot-head"><b>How this desk works</b><span class="mut">Four checks before you share anything</span></div>
+      <div class="auc-snapshot-grid">
+        <div><b>1 · Source</b><span>Open the originating bank, court, authority or municipal notice — not just the aggregator card.</span></div>
+        <div><b>2 · Money</b><span>Match reserve price, EMD, bid increment and payment terms exactly as written.</span></div>
+        <div><b>3 · Dates</b><span>Check auction date, EMD cut-off, inspection and postponement/cancellation notices.</span></div>
+        <div><b>4 · Property</b><span>Verify area, possession, encumbrances and documents before advising a client.</span></div>
       </div>
     </div>
 
-    <div class="pipeline-stats" id="aucStats"></div>
+    <div class="pipeline-stats auc-stats" id="aucStats"></div>
 
-    <div class="toolbar" style="gap:10px;flex-wrap:wrap;margin:14px 0">
+    <div class="toolbar auc-toolbar">
       <div class="adv-search" style="flex:1;min-width:220px">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="aucSearch" placeholder="Search property, bank, location, borrower, source…">
+        <input id="aucSearch" placeholder="Search property, bank, city, borrower, source…">
       </div>
-      <select id="aucSourceFilter"><option value="">All sources</option><option>Bank</option><option>JDA</option><option>UDH</option><option>LSG</option><option>RIICO</option><option>RHB</option><option>Court/DRT</option><option>Other</option></select>
-      <select id="aucStatusFilter"><option value="">All statuses</option><option value="upcoming">Upcoming</option><option value="today">Today</option><option value="live">Live</option><option value="closed">Closed</option><option value="postponed">Postponed</option><option value="cancelled">Cancelled</option><option value="unknown">Unknown</option></select>
-      <select id="aucSort"><option value="date-asc">Auction date: soonest</option><option value="date-desc">Auction date: latest</option><option value="updated">Recently updated</option><option value="reserve-desc">Reserve: high to low</option></select>
+      <select id="aucCityFilter" aria-label="Filter by city"><option value="">All India</option><option>Jaipur</option><option>Delhi NCR</option><option>Mumbai</option><option>Pune</option><option>Bengaluru</option><option>Hyderabad</option><option>Chennai</option><option>Kolkata</option><option>Ahmedabad</option><option>Lucknow</option><option>Chandigarh</option><option>Other</option></select>
+      <select id="aucSourceFilter" aria-label="Filter by source"><option value="">All sources</option><option>Bank</option><option>JDA</option><option>UDH</option><option>LSG</option><option>RIICO</option><option>RHB</option><option>Court/DRT</option><option>Municipal</option><option>Other</option></select>
+      <select id="aucStatusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="upcoming">Upcoming</option><option value="today">Today</option><option value="live">Live</option><option value="closed">Closed</option><option value="postponed">Postponed</option><option value="cancelled">Cancelled</option><option value="unknown">Unknown</option></select>
+      <select id="aucSort" aria-label="Sort auctions"><option value="date-asc">Auction date: soonest</option><option value="date-desc">Auction date: latest</option><option value="updated">Recently updated</option><option value="reserve-desc">Reserve: high to low</option></select>
       <label class="news-pin-filter"><input type="checkbox" id="aucVerifiedOnly"> Verified only</label>
     </div>
 
-    <div id="aucList"></div>
+    <div class="auc-workspace">
+      <div class="auc-list-wrap" id="aucList"></div>
+      <aside class="panel auc-news" aria-label="Live auction news">
+        <div class="auc-news-head">
+          <div><b>Live auction news</b><span id="aucNewsMeta">Checking headlines…</span></div>
+          <button type="button" class="btn ghost sm" id="aucNewsRefreshBtn" title="Refresh live auction news">↻</button>
+        </div>
+        <div class="auc-news-tabs" id="aucNewsFilters">
+          <button type="button" data-auc-news="all" class="on">All India</button>
+          <button type="button" data-auc-news="jaipur">Jaipur</button>
+          <button type="button" data-auc-news="banks">Banks</button>
+          <button type="button" data-auc-news="courts">Courts</button>
+        </div>
+        <div class="auc-news-list" id="aucNewsList"></div>
+        <div class="auc-news-foot">
+          <span>Headlines from Google News RSS. Open the publisher before relying on a detail.</span>
+          <a href="https://news.google.com/search?q=bank%20auction%20property%20india&hl=en-IN&gl=IN&ceid=IN:en" target="_blank" rel="noopener" data-no-frame="1">Open all ↗</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+
+  <!-- ============ REEL DM DESK ============ -->
+  <section class="view" id="view-reeldm">
+    <div class="adv-head rd-head">
+      <div>
+        <div class="eyebrow">BCS · Instagram reel DM desk</div>
+        <h2 class="adv-title">Reel comments in,<br><em>personal replies out.</em></h2>
+        <p class="adv-sub">A free, local-first reply desk for your own reels. Import comments from Meta's official export or paste them manually, match each person to your own reply rules, approve the wording, then copy it or open the official Instagram DM. No scraping, no password automation, no auto-send.</p>
+      </div>
+      <div class="adv-head-actions rd-hero-actions">
+        <button type="button" class="btn ghost" data-rd-act="import">⤓ Import comments</button>
+        <a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Open Instagram in a new tab">Open Instagram ↗</a>
+        <button type="button" class="btn primary" data-rd-act="rule-new">＋ New reply rule</button>
+      </div>
+    </div>
+
+    <div class="rd-status" id="rdStatus" aria-label="Reel DM desk status"></div>
+
+    <div class="rd-grid">
+      <div class="rd-main">
+        <section class="panel rd-panel">
+          <div class="rd-panel-head">
+            <div><h3><span>1</span> Reel inbox</h3><p>Comments and DMs you choose to import. Nothing leaves this device.</p></div>
+            <span class="rd-chip" id="rdInboxCount">0</span>
+          </div>
+
+          <div class="rd-import" id="rdImportBox">
+            <div class="rd-import-row">
+              <button type="button" class="btn ghost sm" data-rd-act="choose-file">Choose CSV / JSON</button>
+              <button type="button" class="btn ghost sm" data-rd-act="toggle-paste">Paste lines</button>
+              <button type="button" class="btn ghost sm" data-rd-act="toggle-manual">Add one</button>
+              <input type="file" id="rdFile" accept=".csv,.json,.txt,text/csv,application/json,text/plain" hidden>
+            </div>
+            <div class="rd-mini" id="rdPasteWrap" hidden>
+              <label class="rd-field"><span>One comment per line · <code>name | username | comment | reel</code> (username and reel optional)</span><textarea id="rdPasteInput" rows="5" placeholder="Riya | riya.jaipur | Rate kya hai? | Ajmer Road plot reel&#10;Amit |  | 100 sq yd ka option?"></textarea></label>
+              <button type="button" class="btn primary sm" data-rd-act="paste-add">Add pasted comments</button>
+            </div>
+            <div class="rd-mini" id="rdManualWrap" hidden>
+              <div class="rd-form-grid">
+                <label class="rd-field"><span>Name</span><input id="rdManualName" type="text" autocomplete="off" placeholder="Client name"></label>
+                <label class="rd-field"><span>Instagram username (optional)</span><input id="rdManualUser" type="text" autocomplete="off" placeholder="@username"></label>
+                <label class="rd-field rd-span-2"><span>Comment / message</span><textarea id="rdManualComment" rows="3" placeholder="What did they say on the reel?"></textarea></label>
+                <label class="rd-field rd-span-2"><span>Reel / post (optional)</span><input id="rdManualReel" type="text" autocomplete="off" placeholder="e.g. Ajmer Road plot walkthrough"></label>
+              </div>
+              <button type="button" class="btn primary sm" data-rd-act="manual-add">Add comment</button>
+            </div>
+            <p class="rd-hint">Import the comments you are authorised to use. Official Meta data export is the cleanest source; no Instagram password is requested or stored.</p>
+          </div>
+
+          <div class="rd-toolbar">
+            <div class="adv-search" style="flex:1;min-width:180px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="rdInboxSearch" placeholder="Search name, username, comment…">
+            </div>
+            <select id="rdInboxStatus" aria-label="Filter imported comments">
+              <option value="">All comments</option>
+              <option value="new">New</option>
+              <option value="pending">In queue</option>
+              <option value="replied">Replied</option>
+              <option value="skipped">Skipped</option>
+            </select>
+            <button type="button" class="btn ghost sm" data-rd-act="draft-all">⚡ Draft all new</button>
+            <button type="button" class="btn ghost sm" data-rd-act="export-inbox">⤓ Export inbox</button>
+          </div>
+          <div id="rdInboxList" class="rd-list"></div>
+        </section>
+
+        <section class="panel rd-panel">
+          <div class="rd-panel-head">
+            <div><h3><span>2</span> Reply rules</h3><p>Your own keywords and wording. The first matching active rule wins.</p></div>
+            <span class="rd-chip" id="rdRuleCount">0</span>
+          </div>
+          <div id="rdRuleList" class="rd-rules"></div>
+          <div class="rd-panel-foot">
+            <button type="button" class="rd-textbtn" data-rd-act="reset-rules">Restore starter rules</button>
+            <span class="rd-hint">Tokens: <code>{name}</code> <code>{reel}</code> <code>{advisor}</code> <code>{company}</code> <code>{city}</code> <code>{area}</code></span>
+          </div>
+        </section>
+
+        <section class="panel rd-panel">
+          <div class="rd-panel-head">
+            <div><h3><span>3</span> Approval queue</h3><p>Drafted replies wait here. Approve the text, then copy it or open the official DM.</p></div>
+            <span class="rd-chip" id="rdQueueCount">0</span>
+          </div>
+          <div id="rdQueueList" class="rd-list rd-queue"></div>
+          <div class="rd-panel-foot">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="rd-textbtn" data-rd-act="export-queue">⤓ Export queue</button>
+              <button type="button" class="rd-textbtn" data-rd-act="clear-approved">Clear sent replies</button>
+            </div>
+            <span class="rd-hint">Approval is local only. This page never sends a message by itself.</span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="rd-side">
+        <section class="panel rd-panel">
+          <div class="rd-panel-head"><div><h3>Reply voice</h3><p>Used for every token in your templates.</p></div></div>
+          <label class="rd-field"><span>Advisor name</span><input id="rdAdvisor" type="text" autocomplete="off"></label>
+          <label class="rd-field"><span>Company</span><input id="rdCompany" type="text" autocomplete="off"></label>
+          <div class="rd-form-grid">
+            <label class="rd-field"><span>City</span><input id="rdCity" type="text" autocomplete="off"></label>
+            <label class="rd-field"><span>Default area</span><input id="rdArea" type="text" autocomplete="off"></label>
+          </div>
+          <button type="button" class="btn primary sm" data-rd-act="save-voice">Save reply voice</button>
+          <div class="rd-note-admin" id="rdAdminNote"></div>
+        </section>
+
+        <section class="panel rd-panel">
+          <div class="rd-panel-head"><div><h3>Official API route</h3><p>For hands-off sending, connect your own Meta app. This desk never holds the token.</p></div></div>
+          <p class="rd-side-copy">Free and unlimited on this device for importing, matching, drafting and approving. Automatic delivery is only possible through Meta's authorised Instagram Messaging API and remains subject to its messaging windows and rate limits.</p>
+          <div class="rd-api-checks">
+            <label class="rd-check"><input type="checkbox" data-rd-api="app"> Meta app created</label>
+            <label class="rd-check"><input type="checkbox" data-rd-api="account"> Instagram professional account connected</label>
+            <label class="rd-check"><input type="checkbox" data-rd-api="webhook"> Webhook verified</label>
+            <label class="rd-check"><input type="checkbox" data-rd-api="window"> 24-hour messaging window understood</label>
+          </div>
+          <div class="rd-api-actions">
+            <button type="button" class="btn ghost sm" data-rd-act="copy-handler">Copy webhook starter</button>
+            <button type="button" class="btn ghost sm" data-rd-act="download-handler">Download starter</button>
+          </div>
+          <details class="rd-details">
+            <summary>Official endpoints &amp; limits</summary>
+            <ul>
+              <li>Send: <code>POST /&#123;ig-user-id&#125;/messages</code> with the Instagram Messaging API.</li>
+              <li>Standard reply window: 24 hours from the person's last message. Some click-to-DM ad conversations can extend to 7 days.</li>
+              <li>Send rate limit: up to 300 calls per second per Instagram professional account for text, links, reactions and stickers.</li>
+              <li>Webhooks must be verified with your own verify token; access tokens belong in environment variables, never in this file.</li>
+            </ul>
+            <div class="rd-doc-links">
+              <a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api" data-embed="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api">Instagram Messaging API docs</a>
+              <a href="https://developers.facebook.com/docs/messenger-platform/webhooks" data-embed="https://developers.facebook.com/docs/messenger-platform/webhooks">Webhooks docs</a>
+              <a href="https://developers.facebook.com/docs/messenger-platform/policy/policy-overview" data-embed="https://developers.facebook.com/docs/messenger-platform/policy/policy-overview">Messaging policy</a>
+            </div>
+          </details>
+          <pre class="rd-code" id="rdHandlerPreview" aria-label="Webhook starter code"></pre>
+        </section>
+
+        <section class="panel rd-panel rd-compliance">
+          <div class="rd-panel-head"><div><h3>Compliance guardrails</h3><p>Built for an authorised, human-approved workflow.</p></div></div>
+          <ul class="rd-guardrails">
+            <li>No Instagram password collection, scraping or browser-session hijacking.</li>
+            <li>No bulk DM to people who did not message or comment first.</li>
+            <li>No auto-send from this page. Every reply is drafted and approved locally.</li>
+            <li>Client comments stay in this browser unless you export them yourself.</li>
+            <li>Official API use must follow Meta's terms, messaging windows and rate limits.</li>
+          </ul>
+          <div class="rd-source-note">Built independently for BCS. Not affiliated with Zorcha or Instagram. The workflow is original and uses official interfaces only.</div>
+        </section>
+      </aside>
+    </div>
   </section>
 
   <!-- ============ IMPORTANT LINKS ============ -->
@@ -23368,7 +23575,7 @@ try{
   </div>
 </div>
 
-<!-- ============ NEWS / LINK EDITOR ============ -->
+<!-- ============ AUCTION EDITOR ============ -->
 <div class="overlay" id="auctionModal">
   <div class="modal" style="max-width:920px;width:min(920px,96vw)">
     <div class="modal-head">
@@ -23386,6 +23593,7 @@ try{
         <label class="fg"><span>Property type</span><input id="aucFType" placeholder="Plot / Flat / Commercial / Land"></label>
         <label class="fg"><span>Reserve price</span><input id="aucFReserve" placeholder="₹45,00,000"></label>
         <label class="fg"><span>EMD amount</span><input id="aucFEmd" placeholder="₹4,50,000"></label>
+        <label class="fg"><span>Bid increment</span><input id="aucFBid" placeholder="₹25,000"></label>
         <label class="fg"><span>EMD last date</span><input id="aucFEmdDate" type="date"></label>
         <label class="fg"><span>Inspection date</span><input id="aucFInspect" type="date"></label>
         <label class="fg"><span>Area / Size</span><input id="aucFArea" placeholder="200 sq yd"></label>
@@ -23401,6 +23609,30 @@ try{
       <button class="btn danger ghost" id="aucFDelete" style="margin-right:auto;display:none">Delete</button>
       <button class="btn ghost" data-close="auctionModal">Cancel</button>
       <button class="btn primary" id="aucFSave">Save auction</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REEL DM RULE EDITOR ============ -->
+<div class="overlay" id="reelRuleModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rdRuleModalTitle" style="width:min(680px,96vw)">
+    <div class="modal-head">
+      <h3 id="rdRuleModalTitle">New reply rule</h3>
+      <button class="xbtn" data-close="reelRuleModal" aria-label="Close reply rule editor">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="rd-form-grid">
+        <label class="rd-field rd-span-2"><span>Rule name</span><input id="rdRuleName" type="text" autocomplete="off" placeholder="e.g. Price or rate enquiry"></label>
+        <label class="rd-field rd-span-2"><span>Keywords (comma separated)</span><input id="rdRuleKeywords" type="text" autocomplete="off" placeholder="price, rate, cost, budget, kitna"></label>
+        <label class="rd-field rd-span-2"><span>Reply template</span><textarea id="rdRuleReply" rows="7" placeholder="Namaste {name} ji, ..."></textarea></label>
+        <label class="rd-check rd-span-2"><input id="rdRuleActive" type="checkbox" checked> Active rule</label>
+      </div>
+      <p class="rd-hint">Tokens: <code>{name}</code> <code>{reel}</code> <code>{advisor}</code> <code>{company}</code> <code>{city}</code> <code>{area}</code>. No message is sent automatically.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn danger ghost" id="rdRuleDelete" style="margin-right:auto;display:none">Delete rule</button>
+      <button type="button" class="btn ghost" data-close="reelRuleModal">Cancel</button>
+      <button type="button" class="btn primary" id="rdRuleSave">Save rule</button>
     </div>
   </div>
 </div>
@@ -25165,6 +25397,29 @@ const DEFAULT_PRO_REPLIES = [
     dm:'Namaste {name} ji,\n\nFirst-home PDF bhej diya. Isme budget sheet, documents list aur site visit ke 5 sawal hain. Rates indicative hain — final developer se confirm hote hain.\n\nAapka budget {budget} aur preferred {area} likh dijiye, main 2 simple options shortlist kar deta hoon.\n\n— {advisor} · {company}' }
 ];
 
+/* ---------- Reel DM desk starter data (local only) ---------- */
+const DEFAULT_REELDM_RULES = [
+  { name:'Price / rate enquiry', keywords:'price, rate, cost, budget, kitna, how much, charges', active:true,
+    reply:'Namaste {name} ji,\n\n{reel} ke liye indicative rate share kar raha hoon — final rate developer/owner se confirm hota hai. Aapka budget aur preferred area bata dijiye, main 2 matching options shortlist kar deta hoon.\n\n— {advisor} · {company}' },
+  { name:'Site visit request', keywords:'visit, site visit, dekhna, location, map, kab', active:true,
+    reply:'Namaste {name} ji,\n\nSite visit bilkul ho sakta hai. Aap {city} me kab free hain — weekday ya weekend? Main timing confirm karke location pin bhej deta hoon. Visit se pehle documents aur current availability check kar lenge.\n\n— {advisor} · {company}' },
+  { name:'Brochure / PDF request', keywords:'pdf, brochure, details, layout, floor plan, document, send', active:true,
+    reply:'Namaste {name} ji,\n\n{reel} ka PDF/layout bhej raha hoon. Isme sizes, amenities aur indicative terms hain. Final availability aur price developer se confirm karna zaroori hai.\n\nAapka budget aur preferred area likh dijiye — main usi hisaab se shortlist bhejta hoon.\n\n— {advisor} · {company}' },
+  { name:'NRI / remote buyer', keywords:'nri, abroad, overseas, remote, video, usa, uk, canada, dubai', active:true,
+    reply:'Namaste {name} ji,\n\n{reel} dekhkar reply kar raha hoon. Remote buyers ke liye video walkthrough, locality notes aur document checklist share kar sakta hoon. Main payment link nahi bhejta — sab kuch aap verify karke decide karein.\n\nAapka timezone aur budget bata dijiye, main call schedule kar deta hoon.\n\n— {advisor} · {company}' },
+  { name:'General enquiry', keywords:'', active:true,
+    reply:'Namaste {name} ji,\n\n{reel} par comment ke liye dhanyavaad. Aap kis area, budget aur configuration me dekh rahe hain? Main usi hisaab se 2-3 verified options shortlist kar deta hoon.\n\n— {advisor} · {company}' }
+];
+function defaultReelDm(){
+  const now = Date.now();
+  return {
+    voice:{ advisor:'Ajay Sharma', company:'Business City Square', city:'Jaipur', area:'' },
+    rules: DEFAULT_REELDM_RULES.map((r,i)=>({ ...r, id:'rdr_' + uid().slice(0,10) + '_' + i, createdAt:now+i, updatedAt:now+i })),
+    inbox:[],
+    queue:[],
+    apiChecks:{ app:false, account:false, webhook:false, window:false }
+  };
+}
 function seed(){
   return {
     version: 11,
@@ -25180,6 +25435,7 @@ function seed(){
     bookings: [],
     news: [],
     auctions: [],
+    reeldm: defaultReelDm(),
     linkCategories: DEFAULT_LINK_CATEGORIES.map((c, i) => ({ ...c, order:i, createdAt:Date.now() })),
     links: STARTER_LINKS.map((l, i) => ({ ...l, order:i, createdAt:Date.now(), updatedAt:Date.now() })),
     media: {
@@ -25787,6 +26043,46 @@ function normalizeDb(d){
     tags: Array.isArray(a.tags) ? a.tags.filter(Boolean).map(x=>String(x).slice(0,40)).slice(0,20) : [],
     createdAt: +a.createdAt || Date.now(),
     updatedAt: +a.updatedAt || Date.now()
+  }));
+  /* ---- Reel DM desk: local rules, imported comments, approval queue ---- */
+  d.reeldm = (d.reeldm && typeof d.reeldm === 'object' && !Array.isArray(d.reeldm)) ? d.reeldm : defaultReelDm();
+  const rd = d.reeldm;
+  const rdDefaults = defaultReelDm();
+  rd.voice = (rd.voice && typeof rd.voice === 'object' && !Array.isArray(rd.voice)) ? { ...rdDefaults.voice, ...rd.voice } : rdDefaults.voice;
+  rd.apiChecks = (rd.apiChecks && typeof rd.apiChecks === 'object' && !Array.isArray(rd.apiChecks)) ? { ...rdDefaults.apiChecks, ...rd.apiChecks } : rdDefaults.apiChecks;
+  if(!Array.isArray(rd.rules) || !rd.rules.length) rd.rules = rdDefaults.rules;
+  rd.rules = rd.rules.filter(r => r && typeof r === 'object').map((r,i) => ({
+    id: String(r.id || ('rdr_' + (i+1))),
+    name: String(r.name || 'Reply rule').slice(0,120),
+    keywords: String(r.keywords || '').slice(0,300),
+    reply: String(r.reply || '').slice(0,2000),
+    active: r.active !== false,
+    createdAt: +r.createdAt || Date.now(),
+    updatedAt: +r.updatedAt || Date.now()
+  }));
+  if(!Array.isArray(rd.inbox)) rd.inbox = [];
+  rd.inbox = rd.inbox.filter(x => x && typeof x === 'object').map((x,i) => ({
+    id: String(x.id || ('rdi_' + (i+1))),
+    name: String(x.name || '').slice(0,120),
+    username: String(x.username || '').replace(/^@+/,'').slice(0,80),
+    comment: String(x.comment || x.message || '').slice(0,1200),
+    reel: String(x.reel || x.post || '').slice(0,180),
+    status: ['new','pending','replied','skipped'].includes(x.status) ? x.status : 'new',
+    createdAt: +x.createdAt || Date.now(),
+    updatedAt: +x.updatedAt || Date.now()
+  }));
+  if(!Array.isArray(rd.queue)) rd.queue = [];
+  rd.queue = rd.queue.filter(x => x && typeof x === 'object').map((x,i) => ({
+    id: String(x.id || ('rdq_' + (i+1))),
+    inboxId: String(x.inboxId || ''),
+    name: String(x.name || '').slice(0,120),
+    username: String(x.username || '').replace(/^@+/,'').slice(0,80),
+    comment: String(x.comment || '').slice(0,1200),
+    reel: String(x.reel || '').slice(0,180),
+    text: String(x.text || '').slice(0,2000),
+    status: ['pending','approved','sent','skipped'].includes(x.status) ? x.status : 'pending',
+    createdAt: +x.createdAt || Date.now(),
+    updatedAt: +x.updatedAt || Date.now()
   }));
   /* ---- BCS OPS III: operations workspace ---------------------------------
      backups · activity/undo · deal documents · receivables + reminders ·
@@ -28363,11 +28659,17 @@ const BCS_PAGE_FLOW = {
     {n:'2', t:'Filter/source', d:'Narrow by topic or source.', target:'#view-news input, #view-news select'},
     {n:'3', t:'Act', d:'Share, save, or turn into client insight.', target:'#newsGrid, #view-news .panel', next:true}
   ], jumps:[['Filters','#view-news input, #view-news select'],['News list','#newsGrid, #view-news .panel'],['Social','[data-goto="social"]']]},
-  auctions: {title:'Track auction properties', steps:[
-    {n:'1', t:'Check sources', d:'Open official JDA/UDH/LSG/RIICO/bank portals and verify notices.', target:'#view-auctions .auc-sources'},
-    {n:'2', t:'Add auction', d:'Record property, date, reserve/EMD, and right source link.', target:'#aucAddBtn'},
-    {n:'3', t:'Share weekly', d:'Review date-wise upcoming auctions and copy weekly brief.', target:'#aucList', next:true}
-  ], jumps:[['Sources','#view-auctions .auc-sources'],['Add auction','#aucAddBtn'],['Auction list','#aucList']]},
+  auctions: {title:'Track India auctions', steps:[
+    {n:'1', t:'Check the source', d:'Open national, state, bank and tribunal portals — verify the actual notice.', target:'#view-auctions .auc-sources'},
+    {n:'2', t:'Add what you verified', d:'Record city, date, reserve/EMD, bid increment and the exact notice link.', target:'#aucAddBtn'},
+    {n:'3', t:'Read live news', d:'Scan auction headlines, then track only the relevant ones.', target:'#aucNewsList'},
+    {n:'4', t:'Share weekly', d:'Review date-wise auctions and copy a clean weekly brief.', target:'#aucList', next:true}
+  ], jumps:[['Sources','#view-auctions .auc-sources'],['Live news','#aucNewsList'],['Add auction','#aucAddBtn'],['Auction list','#aucList']]},
+  reeldm: {title:'Reply to reel comments', steps:[
+    {n:'1', t:'Import comments', d:'Paste or import only the comments you are authorised to use.', target:'#rdImportBox'},
+    {n:'2', t:'Match a rule', d:'Your keywords and template create a personal draft.', target:'#rdRuleList'},
+    {n:'3', t:'Approve', d:'Edit the reply and approve it locally — nothing auto-sends.', target:'#rdQueueList', next:true}
+  ], jumps:[['Import','#rdImportBox'],['Reply rules','#rdRuleList'],['Approval queue','#rdQueueList']]},
   calc: {title:'Calculate quickly', steps:[
     {n:'1', t:'Pick calculator', d:'Choose EMI, ROI, stamp duty, area, etc.', target:'#view-calc .adv-head, #view-calc .calc-tabs, #view-calc button'},
     {n:'2', t:'Enter values', d:'Fill inputs with client/project numbers.', target:'#view-calc input, #view-calc select'},
@@ -41053,13 +41355,15 @@ function aucFiltered(){
   const src=(($('#aucSourceFilter')||{}).value||'').trim();
   const st=(($('#aucStatusFilter')||{}).value||'').trim();
   const ver=!!(($('#aucVerifiedOnly')||{}).checked);
+  const city=(($('#aucCityFilter')||{}).value||'').trim();
   const sort=(($('#aucSort')||{}).value||'date-asc');
   let arr=(db.auctions||[]).filter(a=>{
     if(src && a.source!==src) return false;
+    if(city && a.city!==city) return false;
     if(st && aucAutoStatus(a)!==st) return false;
     if(ver && !a.verified) return false;
     if(q){
-      const hay=[a.title,a.source,a.location,a.city,a.propertyType,a.reservePrice,a.emdAmount,a.borrower,a.bankBranch,a.notes,a.contact,a.sourceUrl,(a.tags||[]).join(' ')].join(' ').toLowerCase();
+      const hay=[a.title,a.source,a.location,a.city,a.propertyType,a.reservePrice,a.emdAmount,a.bidIncrement,a.borrower,a.bankBranch,a.notes,a.contact,a.sourceUrl,(a.tags||[]).join(' ')].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -41080,6 +41384,10 @@ function aucSourceLink(a){
 function aucCard(a){
   const st=aucStatusMeta(aucAutoStatus(a));
   const docs=(a.documents||[]).filter(Boolean);
+  const d=aucParseDate(a.auctionDate);
+  let days=null;
+  if(d){ const now=new Date(); const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); days=Math.round((d.getTime()-t0.getTime())/86400000); }
+  const daysPill=days===null?'':(days===0?'<span class="pill" style="background:#d9770618;color:#b45309;border:1px solid #d9770633">Today</span>':(days>0?`<span class="pill">in ${days} day${days===1?'':'s'}</span>`:'<span class="pill">Past</span>'));
   return `<article class="panel auc-card" style="padding:14px;border-left:4px solid ${st.color}">
     <div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap">
       <div style="min-width:0;flex:1">
@@ -41088,11 +41396,12 @@ function aucCard(a){
           <span class="pill">${esc(a.source||'Other')}</span>
           ${a.verified?'<span class="pill" style="background:#16a34a18;color:#16a34a;border:1px solid #16a34a33">Verified</span>':'<span class="pill" style="background:#f59e0b18;color:#b45309;border:1px solid #f59e0b33">Unverified</span>'}
           <span class="mut" style="font-size:12px">${esc(aucDateLabel(a.auctionDate))}</span>
+          ${daysPill}
         </div>
         <h4 style="margin:0 0 6px;font-size:18px;line-height:1.3">${esc(a.title||'Untitled auction property')}</h4>
         <div class="mut" style="font-size:13px">${esc([a.propertyType,a.location,a.city].filter(Boolean).join(' · ')||'Location not set')}</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${aucSourceLink(a)}<button class="btn ghost sm" data-auc-edit="${esc(a.id)}">Edit</button><button class="btn ghost sm" data-auc-del="${esc(a.id)}" style="color:var(--danger)">Delete</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${aucSourceLink(a)}${isAdmin()?`<button class="btn ghost sm" data-auc-edit="${esc(a.id)}">Edit</button><button class="btn ghost sm" data-auc-del="${esc(a.id)}" style="color:var(--danger)">Delete</button>`:'<span class="mut" style="font-size:10px">Read-only · admin edits</span>'}</div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px">
       <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">Reserve</div><div style="font-weight:700">${aucMoney(a.reservePrice)}</div></div>
@@ -41100,7 +41409,12 @@ function aucCard(a){
       <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">EMD last date</div><div>${esc(a.emdLastDate||'—')}</div></div>
       <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">Inspection</div><div>${esc(a.inspectionDate||'—')}</div></div>
       <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">Area/Size</div><div>${esc(a.areaSize||'—')}</div></div>
+      <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">Bid increment</div><div>${aucMoney(a.bidIncrement)}</div></div>
       <div><div class="mut" style="font-size:11px;font-weight:700;text-transform:uppercase">Borrower/Owner</div><div>${esc(a.borrower||'—')}</div></div>
+    </div>
+    <div class="auc-tagline">
+      ${a.city?`<span>📍 ${esc(a.city)}</span>`:''}
+      ${a.verified?'<span>✓ Official source checked</span>':'<span>⚠ Verify before sharing</span>'}
     </div>
     ${a.notes?`<div style="margin-top:10px;font-size:13px;color:var(--ink2);white-space:pre-wrap">${esc(a.notes)}</div>`:''}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mut)">
@@ -41113,7 +41427,11 @@ function aucCard(a){
 }
 function renderAuctions(){
   const host=$('#aucList'), stats=$('#aucStats'); if(!host) return;
+  const addEl=$('#aucAddBtn'); if(addEl) addEl.hidden=!isAdmin();
   aucNormalizeAll(false);
+  try{ aucNewsEnsure(); }catch(e){}
+  try{ renderAucNews(); }catch(e){}
+
   const arr=aucFiltered();
   const all=db.auctions||[];
   const todayKey=new Date().toISOString().slice(0,10);
@@ -41140,34 +41458,38 @@ function renderAuctions(){
   host.querySelectorAll('[data-auc-del]').forEach(btn=>btn.addEventListener('click',()=>deleteAuction(btn.getAttribute('data-auc-del'))));
 }
 let editingAuctionId=null;
-function openAuctionForm(id){
+function openAuctionForm(id, prefill){
+  if(!isAdmin()) return toast('Read-only — sirf admin auction records edit kar sakta hai', true);
   const a=(db.auctions||[]).find(x=>x.id===id)||null;
   editingAuctionId=a?a.id:null;
   const isEdit=!!a;
+  const base=a||prefill||{};
   $('#aucModalTitle').textContent=isEdit?'Edit auction property':'Add auction property';
-  $('#aucFTitle').value=a?.title||'';
-  $('#aucFSource').value=a?.source||'Bank';
-  $('#aucFDate').value=String(a?.auctionDate||'').slice(0,10);
-  $('#aucFStatus').value=aucAutoStatus(a||{status:'upcoming'});
-  $('#aucFLoc').value=a?.location||'';
-  $('#aucFCity').value=a?.city||'Jaipur';
-  $('#aucFType').value=a?.propertyType||'';
-  $('#aucFReserve').value=a?.reservePrice||'';
-  $('#aucFEmd').value=a?.emdAmount||'';
-  $('#aucFEmdDate').value=String(a?.emdLastDate||'').slice(0,10);
-  $('#aucFInspect').value=String(a?.inspectionDate||'').slice(0,10);
-  $('#aucFArea').value=a?.areaSize||'';
-  $('#aucFBorrower').value=a?.borrower||'';
-  $('#aucFBranch').value=a?.bankBranch||'';
-  $('#aucFContact').value=a?.contact||'';
-  $('#aucFUrl').value=a?.sourceUrl||'';
-  $('#aucFNotes').value=a?.notes||'';
-  $('#aucFVerified').checked=!!a?.verified;
+  $('#aucFTitle').value=base.title||'';
+  $('#aucFSource').value=base.source||'Bank';
+  $('#aucFDate').value=String(base.auctionDate||(prefill?todayISO():'')).slice(0,10);
+  $('#aucFStatus').value=aucAutoStatus(base.status?base:{status:'upcoming'});
+  $('#aucFLoc').value=base.location||'';
+  $('#aucFCity').value=base.city||'Jaipur';
+  $('#aucFType').value=base.propertyType||'';
+  $('#aucFReserve').value=base.reservePrice||'';
+  $('#aucFEmd').value=base.emdAmount||'';
+  $('#aucFBid').value=base.bidIncrement||'';
+  $('#aucFEmdDate').value=String(base.emdLastDate||'').slice(0,10);
+  $('#aucFInspect').value=String(base.inspectionDate||'').slice(0,10);
+  $('#aucFArea').value=base.areaSize||'';
+  $('#aucFBorrower').value=base.borrower||'';
+  $('#aucFBranch').value=base.bankBranch||'';
+  $('#aucFContact').value=base.contact||'';
+  $('#aucFUrl').value=base.sourceUrl||'';
+  $('#aucFNotes').value=base.notes||'';
+  $('#aucFVerified').checked=!!base.verified;
   $('#aucFDelete').style.display=isEdit?'inline-flex':'none';
   showOverlay('auctionModal');
   setTimeout(()=>$('#aucFTitle')?.focus(),80);
 }
 function saveAuctionForm(){
+  if(!isAdmin()) return toast('Read-only — sirf admin save kar sakta hai', true);
   const prev=(db.auctions||[]).find(x=>x.id===editingAuctionId)||{};
   const rec={
     id: prev.id || uid(),
@@ -41180,6 +41502,7 @@ function saveAuctionForm(){
     propertyType:($('#aucFType').value||'').trim(),
     reservePrice:($('#aucFReserve').value||'').trim(),
     emdAmount:($('#aucFEmd').value||'').trim(),
+    bidIncrement:($('#aucFBid').value||'').trim(),
     emdLastDate:($('#aucFEmdDate').value||'').trim(),
     inspectionDate:($('#aucFInspect').value||'').trim(),
     areaSize:($('#aucFArea').value||'').trim(),
@@ -41203,6 +41526,7 @@ function saveAuctionForm(){
   save(); closeModal('auctionModal'); renderAuctions(); render(); toast(prev.id?'Auction updated':'Auction added');
 }
 function deleteAuction(id){
+  if(!isAdmin()) return toast('Read-only — sirf admin delete kar sakta hai', true);
   const a=(db.auctions||[]).find(x=>x.id===id); if(!a) return;
   if(!confirm(`Delete auction "${a.title||'this record'}"?`)) return;
   db.auctions=db.auctions.filter(x=>x.id!==id); save(); renderAuctions(); render(); toast('Auction deleted');
@@ -41216,12 +41540,13 @@ function aucCopyWeeklyBrief(){
     const s=aucAutoStatus(a);
     return d>=today && d<=in7 && !['cancelled'].includes(s);
   }).sort((a,b)=>aucDateKey(a.auctionDate).localeCompare(aucDateKey(b.auctionDate)));
-  const lines=[`BCS Jaipur Auction Watch — ${today.toLocaleDateString('en-IN')} to ${in7.toLocaleDateString('en-IN')}`, ''];
+  const lines=[`BCS India Auction Watch — ${today.toLocaleDateString('en-IN')} to ${in7.toLocaleDateString('en-IN')}`, ''];
   if(!items.length) lines.push('No upcoming auctions in the next 7 days. Verify official portals for new notices.');
   items.forEach((a,i)=>{
     lines.push(`${i+1}. ${a.title||'Auction property'}`);
     lines.push(`   Date: ${aucDateLabel(a.auctionDate)} | Source: ${a.source||'Other'} | Status: ${aucStatusMeta(aucAutoStatus(a)).label}`);
     lines.push(`   Location: ${[a.location,a.city].filter(Boolean).join(', ')||'—'}`);
+    if(a.bidIncrement) lines.push(`   Bid increment: ${a.bidIncrement}`);
     lines.push(`   Reserve: ${a.reservePrice||'—'} | EMD: ${a.emdAmount||'—'}${a.emdLastDate?` | EMD last date: ${a.emdLastDate}`:''}`);
     if(a.sourceUrl) lines.push(`   Source: ${a.sourceUrl}`);
     if(a.notes) lines.push(`   Note: ${a.notes}`);
@@ -41231,16 +41556,149 @@ function aucCopyWeeklyBrief(){
   const text=lines.join('\n');
   navigator.clipboard?.writeText(text).then(()=>toast('Weekly auction brief copied')).catch(()=>{ prompt('Copy weekly brief', text); });
 }
+/* ---------- live auction news (free Google News RSS, on demand) ---------- */
+const AUC_NEWS_QUERIES = {
+  all: 'bank auction property India OR e-auction property India',
+  jaipur: 'Jaipur auction property OR JDA auction Jaipur',
+  banks: 'SARFAESI auction bank property India',
+  courts: 'DRT auction property India OR NCLT auction property'
+};
+let aucNewsState = { filter:'all', items:[], loading:false, error:'', fetchedAt:0, started:false, cache:Object.create(null) };
+function aucNewsFeedUrl(filter){
+  const q = AUC_NEWS_QUERIES[filter] || AUC_NEWS_QUERIES.all;
+  return 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=en-IN&gl=IN&ceid=IN:en';
+}
+function aucGuessSource(title){
+  const t = String(title || '').toLowerCase();
+  if(/drt|nclt|tribunal|court|recovery officer/.test(t)) return 'Court/DRT';
+  if(/jda|uda|lsg|riico|municipal|nagar nigam|authority/.test(t)) return 'JDA';
+  if(/bank|sarfaesi|loan|mortgage|rbi/.test(t)) return 'Bank';
+  return 'Other';
+}
+function renderAucNews(){
+  const host = $('#aucNewsList');
+  const meta = $('#aucNewsMeta');
+  const st = aucNewsState;
+  if(meta){
+    meta.textContent = st.loading ? 'Refreshing headlines…'
+      : st.error ? 'Offline / rate-limited — retry'
+      : st.items.length ? st.items.length + ' headlines · ' + bcsTimeAgo(st.fetchedAt)
+      : 'No headlines right now';
+  }
+  $$('#aucNewsFilters [data-auc-news]').forEach(b => b.classList.toggle('on', b.dataset.aucNews === st.filter));
+  if(!host) return;
+  if(st.loading && !st.items.length){
+    host.innerHTML = `<div class="auc-news-empty"><b>Loading auction headlines…</b><div>Free Google News RSS. No account, no API key.</div></div>`;
+    return;
+  }
+  if(st.error && !st.items.length){
+    host.innerHTML = `<div class="auc-news-empty"><b>Live news load nahi hua</b><div>${esc(st.error)}</div><button type="button" class="btn ghost sm" data-auc-news-retry>Retry</button><div style="margin-top:7px"><a href="${esc(aucNewsFeedUrl(st.filter).replace('/rss/search','/search'))}" target="_blank" rel="noopener" data-no-frame="1" style="color:var(--gold)">Open Google News ↗</a></div></div>`;
+    return;
+  }
+  if(!st.items.length){
+    host.innerHTML = `<div class="auc-news-empty"><b>No headlines in this filter</b><div>Try All India, or refresh after a few minutes.</div><button type="button" class="btn ghost sm" data-auc-news-retry>Refresh</button></div>`;
+    return;
+  }
+  host.innerHTML = st.items.map((it, i) => `<article class="auc-news-card">
+    <a href="${esc(it.link)}" data-embed="${esc(it.link)}" data-embed-title="${esc(it.title)}">${esc(it.title)}</a>
+    <div class="auc-news-meta"><span class="auc-news-src">${esc(it.source || 'Google News')}</span><span>·</span><span>${esc(it.dateLabel || 'Recent')}</span></div>
+    <div class="auc-news-act"><button type="button" data-embed="${esc(it.link)}" data-embed-title="${esc(it.title)}">Read in app</button><button type="button" data-auc-track="${i}">＋ Track</button></div>
+  </article>`).join('');
+}
+async function aucNewsLoad(filter, force){
+  const f = AUC_NEWS_QUERIES[filter] ? filter : 'all';
+  aucNewsState.filter = f;
+  const cached = aucNewsState.cache[f];
+  if(!force && cached && Date.now() - cached.at < 10 * 60000){
+    aucNewsState.items = cached.items;
+    aucNewsState.fetchedAt = cached.at;
+    aucNewsState.error = '';
+    renderAucNews();
+    return;
+  }
+  if(aucNewsState.loading) return;
+  aucNewsState.loading = true;
+  aucNewsState.error = '';
+  renderAucNews();
+  try{
+    const items = await fetchLiveFeedRss(aucNewsFeedUrl(f));
+    const clean = (items || []).filter(x => x && x.title && x.link).slice(0, 16);
+    aucNewsState.items = clean;
+    aucNewsState.fetchedAt = Date.now();
+    aucNewsState.cache[f] = { at: aucNewsState.fetchedAt, items: clean };
+  }catch(err){
+    aucNewsState.error = 'Headlines abhi available nahi hain. Google News rate-limit kar sakta hai — thodi der baad retry karein.';
+  }finally{
+    aucNewsState.loading = false;
+    renderAucNews();
+  }
+}
+function aucNewsEnsure(){
+  if(aucNewsState.loading) return;
+  const stale = aucNewsState.fetchedAt && Date.now() - aucNewsState.fetchedAt > 15 * 60000;
+  if(!aucNewsState.started || stale){
+    aucNewsState.started = true;
+    aucNewsLoad(aucNewsState.filter, false);
+  }
+}
+function aucTrackNews(i){
+  const it = aucNewsState.items[i]; if(!it) return;
+  openAuctionForm(null, {
+    title: it.title,
+    source: aucGuessSource(it.title),
+    city: '',
+    sourceUrl: it.link,
+    notes: 'Live auction news: ' + (it.source || 'Google News') + ' · ' + (it.dateLabel || 'Recent') + '\n' + it.link + '\n\nVerify the actual notice and figures before sharing.'
+  });
+}
+function aucExportCsv(){
+  const all = db.auctions || [];
+  if(!all.length) return toast('Export ke liye koi auction record nahi', true);
+  const rows = [['Title','Source','Auction date','Status','City','Location','Property type','Reserve','EMD','Bid increment','EMD last date','Inspection','Area / size','Borrower / owner','Bank / branch','Contact','Verified','Source URL','Notes']];
+  all.slice().sort((a,b) => aucDateKey(a.auctionDate).localeCompare(aucDateKey(b.auctionDate))).forEach(a => {
+    rows.push([a.title || '', a.source || '', a.auctionDate || '', aucStatusMeta(aucAutoStatus(a)).label, a.city || '', a.location || '', a.propertyType || '', a.reservePrice || '', a.emdAmount || '', a.bidIncrement || '', a.emdLastDate || '', a.inspectionDate || '', a.areaSize || '', a.borrower || '', a.bankBranch || '', a.contact || '', a.verified ? 'Verified' : 'Unverified', a.sourceUrl || '', a.notes || '']);
+  });
+  csvDownload(rows, 'BCS-auctions-' + todayISO() + '.csv');
+  toast('Auction CSV downloaded');
+}
+
 function initAuctions(){
-  $('#aucAddBtn')?.addEventListener('click',()=>openAuctionForm());
+  const srcRoot=document.querySelector('#view-auctions .auc-sources');
+  if(srcRoot){
+    const groups=[...srcRoot.querySelectorAll('.auc-source-group')];
+    const total=srcRoot.querySelectorAll('.auc-source-group a').length;
+    const national=groups[0]?groups[0].querySelectorAll('a').length:0;
+    const states=groups[2]?groups[2].querySelectorAll('a').length:0;
+    const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=String(v); };
+    set('aucHeroLinks',total); set('aucHeroNational',national); set('aucHeroStates',states);
+    const pill=document.getElementById('aucSourceCount'); if(pill) pill.textContent=total+' sources';
+  }
+  const addBtn=$('#aucAddBtn');
+  if(addBtn){
+    if(!isAdmin()){ addBtn.hidden=true; addBtn.setAttribute('aria-hidden','true'); }
+    addBtn.addEventListener('click',()=>openAuctionForm());
+  }
   $('#aucFSave')?.addEventListener('click',saveAuctionForm);
   $('#aucFDelete')?.addEventListener('click',()=>{ if(editingAuctionId) deleteAuction(editingAuctionId); closeModal('auctionModal'); });
   $('#aucRefreshStatusBtn')?.addEventListener('click',()=>{ aucNormalizeAll(true); renderAuctions(); toast('Auction statuses refreshed'); });
   $('#aucCopyWeeklyBtn')?.addEventListener('click',aucCopyWeeklyBrief);
-  ['aucSearch','aucSourceFilter','aucStatusFilter','aucSort','aucVerifiedOnly'].forEach(id=>{
+  $('#aucExportBtn')?.addEventListener('click',aucExportCsv);
+  const refreshNews=()=>aucNewsLoad(aucNewsState.filter,true);
+  $('#aucRefreshNewsBtn')?.addEventListener('click',refreshNews);
+  $('#aucNewsRefreshBtn')?.addEventListener('click',refreshNews);
+  $('#aucNewsFilters')?.addEventListener('click',e=>{
+    const b=e.target.closest('[data-auc-news]'); if(!b) return;
+    aucNewsLoad(b.dataset.aucNews,false);
+  });
+  $('#aucNewsList')?.addEventListener('click',e=>{
+    const tr=e.target.closest('[data-auc-track]');
+    if(tr){ aucTrackNews(+tr.dataset.aucTrack); return; }
+    if(e.target.closest('[data-auc-news-retry]')) refreshNews();
+  });
+  ['aucSearch','aucSourceFilter','aucCityFilter','aucStatusFilter','aucSort','aucVerifiedOnly'].forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
-    el.addEventListener(el.type==='checkbox'?'change':'input', renderAuctions);
-    if(el.tagName==='SELECT') el.addEventListener('change', renderAuctions);
+    const ev=el.type==='checkbox'?'change':(el.tagName==='SELECT'?'change':'input');
+    el.addEventListener(ev, renderAuctions);
   });
 }
 
@@ -45154,6 +45612,7 @@ bcsRegisterDelegated('bookings','Bookings & payments','bookings','🧾','#view-c
 bcsRegisterDelegated('pipeline','Sales / pipeline','pipeline','💼','#view-pipeline',()=>openDeal(),item=>openDeal(item),item=>deleteDeal(item.id));
 bcsRegisterDelegated('news','Saved news','news','📰','#view-news',()=>openNews(),id=>openNews(id),item=>deleteNews(item.id));
 bcsRegisterDelegated('auctions','Auction properties','auctions','🔨','#view-auctions',()=>openAuctionForm(),id=>openAuctionForm(id),item=>deleteAuction(item.id));
+bcsRegisterDelegated('reeldmRules','Reel DM reply rules','reeldm.rules','💬','#view-reeldm',()=>window.BCS_REELDM&&window.BCS_REELDM.openRule(),id=>window.BCS_REELDM&&window.BCS_REELDM.openRule(id),item=>window.BCS_REELDM&&window.BCS_REELDM.deleteRule(item&&item.id));
 bcsRegisterDelegated('links','Website directory','links','🔗','#view-links',()=>openLink(),id=>openLink(id),item=>deleteLink(item.id));
 bcsRegisterDelegated('linkCats','Link categories','linkCategories','🗂','#view-links',()=>openLinkCategory(),id=>openLinkCategory(id),item=>deleteLinkCategory(item.id));
 bcsRegisterDelegated('templates','Message templates','templates','✉','#view-templates',()=>openTemplate(),id=>openTemplate(id));
@@ -51961,6 +52420,7 @@ function render(){
   if(currentView === 'sheets'){ try{ paintSheetsInputs(); }catch(e){} }
   if(currentView === 'applications'){ try{ window.BCS_APPS_VIEW.render(); }catch(e){ console.warn('[BCS applications]', e); } }
   if(currentView === 'auctions'){ try{ renderAuctions(); }catch(e){ console.warn('[BCS auctions]', e); } }
+  if(currentView === 'reeldm'){ try{ window.BCS_REELDM && window.BCS_REELDM.render(); }catch(e){} }
   if(currentView === 'tts'){ try{ window.BCS_TTS && window.BCS_TTS.render(); }catch(e){} }
   if(currentView === 'whiteboard'){ try{ window.BCS_EZWRITE.render(); }catch(e){} }
   if(currentView === 'videostudio'){ try{ window.BCS_VIDEOSTUDIO && window.BCS_VIDEOSTUDIO.render(); }catch(e){} }
@@ -73002,6 +73462,166 @@ body.bcs-native .bcs-ask-btn,body.bcs-native .bcs-l2-gate button,body.bcs-native
  #nav button.on::after,.bcs-ask-btn,.bcs-l2-score,#bcsDeckBody .bcs-deck-card{animation:none!important}
 }
 </style>
+<style id="bcsDeskExtrasCss">
+/* ===== v236 · All-India auction desk + local Reel DM desk ===== */
+.auc-head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.auc-hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.auc-hero-chip{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in oklab,var(--panel) 94%,var(--gold) 6%);min-width:0}
+.auc-hero-chip b{font:800 20px/1 'DM Sans',sans-serif;color:var(--gold);letter-spacing:-.02em;flex:none}
+.auc-hero-chip span{font-size:11px;line-height:1.35;color:var(--mut);min-width:0;overflow-wrap:anywhere}
+.auc-sources{padding:16px}
+.auc-source-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.auc-source-head b{font-size:15px}
+.auc-source-head .mut{font-size:12px;margin-top:4px;max-width:70ch}
+.auc-source-group{padding:10px 0;border-top:1px dashed var(--line)}
+.auc-source-group:first-of-type{border-top:0}
+.auc-source-label{font:800 10.5px/1.2 'DM Sans',sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;margin:0 0 7px}
+.auc-source-group .page-jump{margin:0}
+.auc-source-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--mut);border-left:2px solid color-mix(in oklab,var(--gold) 45%,var(--line));padding-left:10px}
+.auc-snapshot{padding:14px 16px;margin-bottom:14px}
+.auc-snapshot-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.auc-snapshot-head b{font-size:14px}
+.auc-snapshot-head .mut{font-size:11px}
+.auc-snapshot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.auc-snapshot-grid>div{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in oklab,var(--panel) 94%,var(--bg) 6%);min-width:0}
+.auc-snapshot-grid b{display:block;font-size:11.5px;margin-bottom:3px}
+.auc-snapshot-grid span{display:block;font-size:11px;line-height:1.45;color:var(--mut)}
+.auc-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.auc-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:14px;align-items:start}
+.auc-list-wrap{min-width:0}
+.auc-news{padding:0;overflow:hidden;position:sticky;top:92px;max-height:calc(100vh - 112px);display:flex;flex-direction:column}
+.auc-news-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.auc-news-head b{display:block;font-size:13.5px}
+.auc-news-head span{display:block;font-size:10.5px;color:var(--mut);margin-top:2px}
+.auc-news-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line)}
+.auc-news-tabs button{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:700 10.5px/1 'DM Sans',sans-serif;cursor:pointer}
+.auc-news-tabs button.on{background:color-mix(in oklab,var(--gold) 14%,transparent);border-color:color-mix(in oklab,var(--gold) 45%,var(--line));color:var(--gold)}
+.auc-news-list{overflow:auto;padding:0 12px;flex:1;min-height:120px}
+.auc-news-card{padding:11px 0;border-bottom:1px solid var(--line);min-width:0}
+.auc-news-card:last-child{border-bottom:0}
+.auc-news-card a{display:block;font-size:12.5px;line-height:1.4;font-weight:700;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.auc-news-card a:hover{color:var(--gold)}
+.auc-news-card .auc-news-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px;font-size:10px;color:var(--mut)}
+.auc-news-card .auc-news-src{color:var(--gold)}
+.auc-news-card .auc-news-act{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.auc-news-card .auc-news-act button{min-height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:700 10px/1 'DM Sans',sans-serif;cursor:pointer}
+.auc-news-card .auc-news-act button:hover{color:var(--ink);border-color:color-mix(in oklab,var(--gold) 40%,var(--line))}
+.auc-news-foot{padding:10px 12px;border-top:1px solid var(--line);font-size:10px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.auc-news-foot a{color:var(--gold);text-decoration:none;font-weight:700}
+.auc-news-empty{padding:16px 4px;font-size:12px;color:var(--mut);line-height:1.5}
+.auc-news-empty button{margin-top:8px}
+.auc-tagline{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.auc-tagline span{font:700 10px/1 'DM Sans',sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 8px;background:color-mix(in oklab,var(--panel) 92%,var(--bg) 8%)}
+
+.rd-head .adv-sub{max-width:78ch}
+.rd-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.rd-stat{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in oklab,var(--panel) 94%,var(--gold) 6%);min-width:0}
+.rd-stat b{font:800 19px/1 'DM Sans',sans-serif;color:var(--gold);flex:none}
+.rd-stat span{font-size:10.5px;line-height:1.3;color:var(--mut);min-width:0;overflow-wrap:anywhere}
+.rd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:14px;align-items:start}
+.rd-main{display:grid;gap:14px;min-width:0}
+.rd-side{display:grid;gap:14px;min-width:0;position:sticky;top:92px}
+.rd-panel{padding:0;overflow:hidden;min-width:0}
+.rd-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.rd-panel-head h3{display:flex;align-items:center;gap:8px;margin:0;font-size:14.5px;line-height:1.25}
+.rd-panel-head h3>span{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:color-mix(in oklab,var(--gold) 16%,transparent);color:var(--gold);font:800 11px/1 'DM Sans',sans-serif;flex:none}
+.rd-panel-head p{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--mut);max-width:70ch}
+.rd-chip{flex:none;min-width:28px;height:26px;padding:0 9px;border-radius:999px;display:inline-grid;place-items:center;border:1px solid var(--line);background:color-mix(in oklab,var(--panel) 90%,var(--gold) 10%);color:var(--gold);font:800 11px/1 'DM Sans',sans-serif}
+.rd-toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:10px 15px;border-bottom:1px solid var(--line)}
+.rd-toolbar select{min-height:34px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink2);font:700 11px/1 'DM Sans',sans-serif}
+.rd-import{padding:12px 15px;border-bottom:1px solid var(--line)}
+.rd-import-row{display:flex;gap:7px;flex-wrap:wrap}
+.rd-mini{padding-top:10px}
+.rd-hint{font-size:10.5px;line-height:1.5;color:var(--mut);margin:8px 0 0}
+.rd-hint code,.rd-field code{font:600 10.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in oklab,var(--panel) 86%,var(--bg) 14%);border:1px solid var(--line);border-radius:5px;padding:1px 4px;color:var(--ink2)}
+.rd-field{display:grid;gap:4px;margin:0 0 9px;min-width:0}
+.rd-field>span{font:700 10.5px/1.3 'DM Sans',sans-serif;color:var(--mut)}
+.rd-field input,.rd-field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 10px;font:13px/1.45 'DM Sans',sans-serif;outline:none}
+.rd-field textarea{resize:vertical}
+.rd-field input:focus,.rd-field textarea:focus{border-color:color-mix(in oklab,var(--gold) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in oklab,var(--gold) 13%,transparent)}
+.rd-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.rd-span-2{grid-column:1/-1}
+.rd-list{padding:8px 10px 12px;display:grid;gap:9px;max-height:460px;overflow:auto;min-width:0}
+.rd-queue{max-height:560px}
+.rd-item{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:color-mix(in oklab,var(--panel) 96%,var(--bg) 4%);min-width:0}
+.rd-item-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.rd-who{display:flex;gap:8px;align-items:center;min-width:0}
+.rd-avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--olive));color:#fff;font:800 12px/1 'DM Sans',sans-serif;flex:none}
+.rd-who b{display:block;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
+.rd-who small{display:block;font-size:10px;color:var(--mut);overflow-wrap:anywhere}
+.rd-item-comment{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}
+.rd-item-reel{margin-top:5px;font-size:10.5px;color:var(--mut);overflow-wrap:anywhere}
+.rd-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.rd-item-actions button{min-height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font:700 10.5px/1 'DM Sans',sans-serif;cursor:pointer}
+.rd-item-actions button.primary{background:var(--gold);border-color:var(--gold);color:#fff}
+.rd-item-actions button.ghost{background:transparent}
+.rd-item-actions button.danger{color:var(--danger)}
+.rd-item-actions button:disabled{opacity:.45;cursor:not-allowed}
+.rd-status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font:700 9.5px/1 'DM Sans',sans-serif;border:1px solid var(--line);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.rd-status-pill.new{background:#3b82f618;color:#3b82f6;border-color:#3b82f633}
+.rd-status-pill.pending{background:#f59e0b18;color:#b45309;border-color:#f59e0b33}
+.rd-status-pill.approved{background:#16a34a18;color:#16a34a;border-color:#16a34a33}
+.rd-status-pill.sent{background:#0ea5e918;color:#0284c7;border-color:#0ea5e933}
+.rd-status-pill.skipped{background:#64748b18;color:#64748b;border-color:#64748b33}
+.rd-rules{padding:9px 10px;display:grid;gap:8px}
+.rd-rule{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:color-mix(in oklab,var(--panel) 96%,var(--bg) 4%);min-width:0}
+.rd-rule.off{opacity:.6}
+.rd-rule-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.rd-rule-top b{font-size:12.5px}
+.rd-rule-kw{font-size:10.5px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}
+.rd-rule-reply{font-size:11.5px;line-height:1.5;color:var(--ink2);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:96px;overflow:hidden}
+.rd-rule-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.rd-rule-acts button{min-height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font:700 10px/1 'DM Sans',sans-serif;cursor:pointer}
+.rd-panel-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mut)}
+.rd-textbtn{border:0;background:transparent;color:var(--gold);font:700 10.5px/1 'DM Sans',sans-serif;cursor:pointer;padding:4px 0}
+.rd-side .rd-panel{padding:14px}
+.rd-side .rd-panel-head{padding:0 0 9px;border-bottom:0}
+.rd-side .rd-panel-head+*{margin-top:2px}
+.rd-check{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.45;color:var(--ink2);margin:7px 0;cursor:pointer}
+.rd-check input{margin-top:1px;accent-color:var(--gold);flex:none}
+.rd-side-copy{font-size:11px;line-height:1.55;color:var(--mut);margin:0 0 10px}
+.rd-api-checks{margin:8px 0}
+.rd-api-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rd-details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.rd-details summary{cursor:pointer;font:700 11px/1.4 'DM Sans',sans-serif;color:var(--ink2)}
+.rd-details ul{margin:7px 0;padding-left:16px;font-size:10.5px;line-height:1.5;color:var(--mut)}
+.rd-details li{margin:4px 0;overflow-wrap:anywhere}
+.rd-details code{font:600 10px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);overflow-wrap:anywhere}
+.rd-doc-links{display:grid;gap:4px;margin-top:6px}
+.rd-doc-links a{font-size:10.5px;color:var(--gold);text-decoration:none;overflow-wrap:anywhere}
+.rd-code{display:none;margin:10px 0 0;max-height:180px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;font:10px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2);white-space:pre}
+.rd-guardrails{margin:0;padding-left:16px;font-size:10.5px;line-height:1.55;color:var(--mut)}
+.rd-guardrails li{margin:5px 0}
+.rd-source-note{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:9.5px;line-height:1.45;color:var(--mut)}
+.rd-empty{padding:16px 6px;font-size:11.5px;line-height:1.55;color:var(--mut);text-align:center}
+.rd-empty b{display:block;color:var(--ink2);font-size:12.5px;margin-bottom:3px}
+.rd-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.rd-queue-text{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 10px;font:12.5px/1.5 'DM Sans',sans-serif;resize:vertical;margin-top:8px}
+.rd-queue-text:focus{border-color:color-mix(in oklab,var(--gold) 55%,var(--line));outline:none}
+.rd-note-admin{font-size:10px;color:var(--mut);margin-top:6px}
+@media(max-width:1180px){
+ .auc-workspace,.rd-grid{grid-template-columns:minmax(0,1fr)}
+ .auc-news,.rd-side{position:static;max-height:none}
+ .auc-news-list{max-height:380px}
+ .auc-snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .auc-hero-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .auc-snapshot-grid{grid-template-columns:1fr}
+ .rd-status{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rd-form-grid{grid-template-columns:1fr}
+ .rd-span-2{grid-column:auto}
+ .auc-head-actions{justify-content:flex-start}
+ .auc-toolbar>*{flex:1 1 150px}
+}
+@media(max-width:520px){
+ .auc-hero-strip{grid-template-columns:1fr}
+ .auc-news-tabs button{flex:1 1 auto}
+ .rd-panel-head{padding:12px 13px}
+ .rd-import,.rd-list,.rd-rules{padding-left:11px;padding-right:11px}
+ .rd-side .rd-panel{padding:12px}
+}
+</style>
 <script id="bcsLevel2Js">
 (function(){
 'use strict';
@@ -74758,5 +75378,747 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }, false);
 })();
 </script>
+<script id="bcsReelDmJs">
+/* =====================================================================
+   BCS REEL DM DESK v236 — local-first Instagram comment reply workflow.
+   · Import comments you are authorised to use (CSV / JSON / paste / manual)
+   · Match your own keyword rules and generate a personal draft
+   · Human approval queue; copy or open the official Instagram DM
+   · No password, no scraping, no browser-session hijack, no auto-send
+   · Optional hands-off delivery only via Meta's official Messaging API
+   ===================================================================== */
+(function(){
+'use strict';
+if(window.BCS_REELDM) return;
+
+var editingRuleId = null;
+
+function data(){
+  if(!db.reeldm || typeof db.reeldm !== 'object' || Array.isArray(db.reeldm)) db.reeldm = defaultReelDm();
+  var d = db.reeldm;
+  if(!d.voice || typeof d.voice !== 'object') d.voice = defaultReelDm().voice;
+  if(!Array.isArray(d.rules)) d.rules = defaultReelDm().rules;
+  if(!Array.isArray(d.inbox)) d.inbox = [];
+  if(!Array.isArray(d.queue)) d.queue = [];
+  if(!d.apiChecks || typeof d.apiChecks !== 'object') d.apiChecks = { app:false, account:false, webhook:false, window:false };
+  return d;
+}
+function canEdit(){
+  try{ return typeof isAdmin === 'function' ? isAdmin() : true; }catch(e){ return true; }
+}
+function persist(){ try{ save(); }catch(e){} }
+function normUser(v){
+  return String(v || '').trim()
+    .replace(/^@+/, '')
+    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+    .replace(/[?#].*$/, '')
+    .replace(/\/.*$/, '')
+    .replace(/[^A-Za-z0-9._]/g, '')
+    .slice(0, 40);
+}
+function displayName(x){ return String((x && x.name) || '').trim() || normUser(x && x.username) || 'Instagram commenter'; }
+function inboxKey(x){
+  return [normUser(x && x.username).toLowerCase(), String((x && x.comment) || '').trim().toLowerCase(), String((x && x.reel) || '').trim().toLowerCase()].join('|');
+}
+function fillTokens(tpl, item){
+  var d = data(), v = d.voice || {};
+  var map = {
+    name: displayName(item),
+    reel: String((item && item.reel) || '').trim() || 'your recent reel',
+    advisor: String(v.advisor || '').trim(),
+    company: String(v.company || '').trim(),
+    city: String(v.city || '').trim(),
+    area: String(v.area || '').trim()
+  };
+  var out = String(tpl || '');
+  Object.keys(map).forEach(function(k){ out = out.split('{' + k + '}').join(map[k]); });
+  out = out.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([,.;:!?])/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
+  return out;
+}
+function pickRule(text){
+  var d = data(), s = String(text || '').toLowerCase();
+  var active = d.rules.filter(function(r){ return r && r.active !== false && String(r.reply || '').trim(); });
+  for(var i = 0; i < active.length; i++){
+    var kws = String(active[i].keywords || '').split(',').map(function(x){ return x.trim().toLowerCase(); }).filter(Boolean);
+    if(kws.length && kws.some(function(k){ return s.indexOf(k) !== -1; })) return active[i];
+  }
+  return active.find(function(r){ return !String(r.keywords || '').trim(); }) || active[0] || null;
+}
+function draftFor(item){
+  var r = pickRule(item && item.comment);
+  return r ? fillTokens(r.reply, item) : '';
+}
+function blankDraft(item, text){
+  return {
+    id: uid(),
+    inboxId: String(item.id || ''),
+    name: displayName(item),
+    username: normUser(item.username),
+    comment: String(item.comment || '').slice(0, 1200),
+    reel: String(item.reel || '').slice(0, 180),
+    text: String(text || '').slice(0, 2000),
+    status: 'pending',
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  };
+}
+function copyText(text, okMessage){
+  var t = String(text || '');
+  if(!t) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ toast(okMessage || 'Copied'); }, function(){ fallbackCopy(t); });
+  } else fallbackCopy(t);
+}
+function fallbackCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('Copied');
+  }catch(e){ prompt('Copy text', text); }
+}
+function openOfficialDm(username, fallbackText){
+  var u = normUser(username);
+  if(/^[A-Za-z0-9._]{1,40}$/.test(u)){
+    window.open('https://ig.me/m/' + encodeURIComponent(u), '_blank', 'noopener');
+    return true;
+  }
+  if(fallbackText) copyText(fallbackText, 'Reply copied — Instagram me username search karke paste karein');
+  window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener');
+  return false;
+}
+function openProfile(username){
+  var u = normUser(username);
+  if(!u) return toast('Username available nahi hai', true);
+  window.open('https://www.instagram.com/' + encodeURIComponent(u) + '/', '_blank', 'noopener');
+}
+
+/* ---------- import parsing ---------- */
+function parseCsvLine(line){
+  var out = [], cur = '', quoted = false;
+  for(var i = 0; i < line.length; i++){
+    var c = line[i];
+    if(quoted){
+      if(c === '"'){
+        if(line[i+1] === '"'){ cur += '"'; i++; }
+        else quoted = false;
+      } else cur += c;
+    } else {
+      if(c === '"') quoted = true;
+      else if(c === ','){ out.push(cur); cur = ''; }
+      else cur += c;
+    }
+  }
+  out.push(cur);
+  return out.map(function(x){ return x.trim(); });
+}
+function rowToRecord(x){
+  if(!x) return null;
+  if(typeof x === 'string') return { name:'', username:'', comment:x, reel:'' };
+  if(typeof x !== 'object') return null;
+  var sm = x.string_map_data || {};
+  function sv(){
+    for(var i = 0; i < arguments.length; i++){
+      var k = arguments[i];
+      if(x[k] != null && x[k] !== '') return x[k];
+      if(sm[k] && sm[k].value != null) return sm[k].value;
+    }
+    return '';
+  }
+  var owner = x.owner || x.from || {};
+  return {
+    name: String(sv('name','full_name','author','from_name') || owner.name || owner.username || '').trim(),
+    username: normUser(sv('username','user_name','handle','instagram_username') || owner.username || ''),
+    comment: String(sv('comment','message','text','body','dm') || x.title || '').trim(),
+    reel: String(sv('reel','post','media','video','url') || '').trim()
+  };
+}
+function parseImport(text, filename){
+  var t = String(text || '').trim();
+  if(!t) return [];
+  var arr = [];
+  if(/^[\[{]/.test(t)){
+    try{
+      var j = JSON.parse(t);
+      arr = Array.isArray(j) ? j : (j.comments || j.items || j.inbox || j.data || j.comments_media_comments || j.media_comments || []);
+    }catch(e){ return []; }
+  } else {
+    var lines = t.split(/\r?\n/).filter(function(l){ return l.trim(); });
+    if(!lines.length) return [];
+    var rows = lines.map(parseCsvLine);
+    var head = rows[0].map(function(x){ return x.toLowerCase(); });
+    function find(){
+      for(var i = 0; i < arguments.length; i++){
+        for(var j = 0; j < head.length; j++){
+          if(head[j] === arguments[i] || head[j].indexOf(arguments[i]) !== -1) return j;
+        }
+      }
+      return -1;
+    }
+    var iName = find('name','author','from');
+    var iUser = find('username','user name','handle','instagram');
+    var iCom = find('comment','message','text','body','dm');
+    var iReel = find('reel','post','media','video','url');
+    var hasHeader = iCom >= 0 || iUser >= 0 || (iName >= 0 && rows.length > 1);
+    var dataRows = hasHeader ? rows.slice(1) : rows;
+    arr = dataRows.map(function(r){
+      return {
+        name: iName >= 0 ? r[iName] : '',
+        username: iUser >= 0 ? r[iUser] : '',
+        comment: iCom >= 0 ? r[iCom] : (r[2] || r[0] || ''),
+        reel: iReel >= 0 ? r[iReel] : ''
+      };
+    });
+  }
+  return arr.map(rowToRecord).filter(function(x){ return x && String(x.comment || '').trim(); });
+}
+function addInbox(rows){
+  if(!canEdit()) return toast('Import admin-only hai', true);
+  var d = data(), added = 0, dup = 0;
+  (rows || []).forEach(function(r){
+    var comment = String(r.comment || '').trim();
+    if(!comment) return;
+    var rec = {
+      id: uid(),
+      name: String(r.name || '').trim().slice(0, 120) || normUser(r.username) || 'Instagram commenter',
+      username: normUser(r.username).slice(0, 80),
+      comment: comment.slice(0, 1200),
+      reel: String(r.reel || '').trim().slice(0, 180),
+      status: 'new',
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+    if(d.inbox.some(function(x){ return inboxKey(x) === inboxKey(rec); })){ dup++; return; }
+    d.inbox.unshift(rec);
+    added++;
+  });
+  if(added) persist();
+  render();
+  if(!added) toast(dup ? 'Sab comments already imported hain' : 'Koi valid comment nahi mila', true);
+  else toast(added + ' comment' + (added === 1 ? '' : 's') + ' imported' + (dup ? ' · ' + dup + ' duplicate skipped' : ''));
+  return added;
+}
+function parsePasteLines(text){
+  return String(text || '').split(/\r?\n/).filter(function(l){ return l.trim(); }).map(function(line){
+    var parts = line.split(/\s*[|\t]\s*/);
+    if(parts.length >= 4) return { name:parts[0], username:parts[1], comment:parts[2], reel:parts[3] };
+    if(parts.length === 3) return { name:parts[0], username:parts[1], comment:parts[2], reel:'' };
+    if(parts.length === 2) return { name:parts[0], username:'', comment:parts[1], reel:'' };
+    return { name:'', username:'', comment:line.trim(), reel:'' };
+  });
+}
+
+/* ---------- actions ---------- */
+function ensureDraft(item, force){
+  var d = data();
+  var q = d.queue.find(function(x){ return x.inboxId === item.id && x.status !== 'skipped'; });
+  if(q && q.status !== 'pending'){ if(!force) return q; }
+  var text = draftFor(item);
+  if(!text){ toast('Pehle ek active reply rule add karein', true); return null; }
+  if(q){
+    if(!force && q.text) return q;
+    q.text = text;
+    q.updatedAt = Date.now();
+  } else {
+    q = blankDraft(item, text);
+    d.queue.unshift(q);
+  }
+  item.status = 'pending';
+  item.updatedAt = Date.now();
+  persist();
+  return q;
+}
+function draftOne(id){
+  if(!canEdit()) return toast('Drafting admin-only hai', true);
+  var d = data(), item = d.inbox.find(function(x){ return x.id === id; });
+  if(!item) return;
+  var q = ensureDraft(item, false);
+  if(!q) return;
+  render();
+  toast('Draft approval queue me hai');
+}
+function draftAll(){
+  if(!canEdit()) return toast('Drafting admin-only hai', true);
+  var d = data(), n = 0;
+  d.inbox.filter(function(x){ return x.status === 'new'; }).forEach(function(item){
+    if(ensureDraft(item, false)) n++;
+  });
+  if(n){ persist(); render(); toast(n + ' draft' + (n === 1 ? '' : 's') + ' ready for approval'); }
+  else toast('Koi new comment nahi hai', true);
+}
+function skipInbox(id){
+  if(!canEdit()) return toast('Ye action admin-only hai', true);
+  var d = data(), item = d.inbox.find(function(x){ return x.id === id; });
+  if(!item) return;
+  item.status = 'skipped';
+  item.updatedAt = Date.now();
+  d.queue = d.queue.filter(function(q){ return !(q.inboxId === id && q.status === 'pending'); });
+  persist(); render(); toast('Comment skipped');
+}
+function deleteInbox(id){
+  if(!canEdit()) return toast('Delete admin-only hai', true);
+  var d = data(), item = d.inbox.find(function(x){ return x.id === id; });
+  if(!item) return;
+  if(!confirm('Delete this comment and its drafts?')) return;
+  d.inbox = d.inbox.filter(function(x){ return x.id !== id; });
+  d.queue = d.queue.filter(function(q){ return q.inboxId !== id; });
+  persist(); render(); toast('Comment deleted');
+}
+function approveQueue(id){
+  if(!canEdit()) return toast('Approval admin-only hai', true);
+  var d = data(), q = d.queue.find(function(x){ return x.id === id; });
+  if(!q) return;
+  if(!String(q.text || '').trim()) return toast('Reply text khali hai', true);
+  q.status = 'approved';
+  q.updatedAt = Date.now();
+  persist(); render(); toast('Reply approved — copy karein ya official DM kholen');
+}
+function markSent(id){
+  if(!canEdit()) return toast('Ye action admin-only hai', true);
+  var d = data(), q = d.queue.find(function(x){ return x.id === id; });
+  if(!q) return;
+  q.status = 'sent';
+  q.updatedAt = Date.now();
+  var item = d.inbox.find(function(x){ return x.id === q.inboxId; });
+  if(item){ item.status = 'replied'; item.updatedAt = Date.now(); }
+  persist(); render(); toast('Marked as replied');
+}
+function removeQueue(id){
+  if(!canEdit()) return toast('Delete admin-only hai', true);
+  var d = data(), q = d.queue.find(function(x){ return x.id === id; });
+  if(!q) return;
+  if(!confirm('Remove this reply from the queue?')) return;
+  d.queue = d.queue.filter(function(x){ return x.id !== id; });
+  var item = d.inbox.find(function(x){ return x.id === q.inboxId; });
+  if(item && item.status === 'pending') item.status = 'new';
+  persist(); render(); toast('Removed from queue');
+}
+function clearSent(){
+  if(!canEdit()) return toast('Clear admin-only hai', true);
+  var d = data();
+  var n = d.queue.filter(function(q){ return q.status === 'sent' || q.status === 'skipped'; }).length;
+  if(!n) return toast('Koi sent reply nahi hai', true);
+  if(!confirm('Clear ' + n + ' sent/skipped replies from the queue?')) return;
+  d.queue = d.queue.filter(function(q){ return q.status !== 'sent' && q.status !== 'skipped'; });
+  persist(); render(); toast('Sent replies cleared');
+}
+
+/* ---------- rules ---------- */
+function openRule(id){
+  if(!canEdit()) return toast('Rules admin-only hain', true);
+  var d = data();
+  var r = id ? d.rules.find(function(x){ return x.id === id; }) : null;
+  editingRuleId = r ? r.id : null;
+  var el;
+  if((el = document.getElementById('rdRuleModalTitle'))) el.textContent = r ? 'Edit reply rule' : 'New reply rule';
+  if((el = document.getElementById('rdRuleName'))) el.value = r ? r.name : '';
+  if((el = document.getElementById('rdRuleKeywords'))) el.value = r ? r.keywords : '';
+  if((el = document.getElementById('rdRuleReply'))) el.value = r ? r.reply : '';
+  if((el = document.getElementById('rdRuleActive'))) el.checked = r ? r.active !== false : true;
+  if((el = document.getElementById('rdRuleDelete'))) el.style.display = r ? 'inline-flex' : 'none';
+  showOverlay('reelRuleModal');
+  setTimeout(function(){ var n = document.getElementById('rdRuleName'); if(n) n.focus(); }, 80);
+}
+function saveRule(){
+  if(!canEdit()) return toast('Rules admin-only hain', true);
+  var name = String((document.getElementById('rdRuleName') || {}).value || '').trim();
+  var reply = String((document.getElementById('rdRuleReply') || {}).value || '').trim();
+  if(!name) return toast('Rule name likhein', true);
+  if(!reply) return toast('Reply template likhein', true);
+  var d = data();
+  var payload = {
+    name: name.slice(0, 120),
+    keywords: String((document.getElementById('rdRuleKeywords') || {}).value || '').trim().slice(0, 300),
+    reply: reply.slice(0, 2000),
+    active: !!(document.getElementById('rdRuleActive') || {}).checked,
+    updatedAt: Date.now()
+  };
+  var r = editingRuleId ? d.rules.find(function(x){ return x.id === editingRuleId; }) : null;
+  if(r) Object.assign(r, payload);
+  else d.rules.unshift(Object.assign({ id:uid(), createdAt:Date.now() }, payload));
+  persist();
+  closeModal('reelRuleModal');
+  editingRuleId = null;
+  render();
+  toast('Reply rule saved');
+}
+function deleteRule(id){
+  if(!canEdit()) return toast('Rules admin-only hain', true);
+  var d = data();
+  var r = d.rules.find(function(x){ return x.id === id; });
+  if(!r) return;
+  if(!confirm('Delete reply rule "' + r.name + '"?')) return;
+  d.rules = d.rules.filter(function(x){ return x.id !== id; });
+  if(editingRuleId === id) editingRuleId = null;
+  persist(); closeModal('reelRuleModal'); render(); toast('Reply rule deleted');
+}
+function toggleRule(id){
+  if(!canEdit()) return toast('Rules admin-only hain', true);
+  var d = data(), r = d.rules.find(function(x){ return x.id === id; });
+  if(!r) return;
+  r.active = r.active === false;
+  r.updatedAt = Date.now();
+  persist(); render(); toast(r.active ? 'Rule active' : 'Rule paused');
+}
+function resetRules(){
+  if(!canEdit()) return toast('Rules admin-only hain', true);
+  if(!confirm('Restore the starter reply rules? Your current rules will be replaced.')) return;
+  var d = data();
+  d.rules = defaultReelDm().rules;
+  persist(); render(); toast('Starter rules restored');
+}
+
+/* ---------- voice / API setup ---------- */
+function saveVoice(){
+  if(!canEdit()) return toast('Voice settings admin-only hain', true);
+  var d = data();
+  d.voice = {
+    advisor: String((document.getElementById('rdAdvisor') || {}).value || '').trim().slice(0, 100),
+    company: String((document.getElementById('rdCompany') || {}).value || '').trim().slice(0, 100),
+    city: String((document.getElementById('rdCity') || {}).value || '').trim().slice(0, 80),
+    area: String((document.getElementById('rdArea') || {}).value || '').trim().slice(0, 120)
+  };
+  persist(); render(); toast('Reply voice saved');
+}
+function handlerCode(){
+  return [
+    '/* BCS Reel DM — official Instagram Messaging API webhook starter.',
+    '   Keep this on your own server. Never put the access token in the browser app.',
+    '   Env: IG_USER_ID, IG_ACCESS_TOKEN, IG_VERIFY_TOKEN, PORT (optional).',
+    '   Official API only: no scraping, no password, no bulk unsolicited DMs. */',
+    'const express = require("express");',
+    'const app = express();',
+    'app.use(express.json({ limit: "1mb" }));',
+    '',
+    'const IG_USER_ID = process.env.IG_USER_ID;',
+    'const TOKEN = process.env.IG_ACCESS_TOKEN;',
+    'const VERIFY = process.env.IG_VERIFY_TOKEN;',
+    'const API = "https://graph.instagram.com/v23.0";',
+    'const lastByUser = new Map();',
+    '',
+    'app.get("/webhook", (req, res) => {',
+    '  if (req.query["hub.mode"] === "subscribe" && req.query["hub.verify_token"] === VERIFY)',
+    '    return res.status(200).send(req.query["hub.challenge"]);',
+    '  res.sendStatus(403);',
+    '});',
+    '',
+    'app.post("/webhook", async (req, res) => {',
+    '  res.sendStatus(200);',
+    '  const entries = req.body && req.body.entry ? req.body.entry : [];',
+    '  for (const entry of entries) {',
+    '    for (const event of (entry.messaging || [])) {',
+    '      if (event.message && event.message.is_echo) continue;',
+    '      const sender = event.sender && event.sender.id;',
+    '      const text = event.message && event.message.text;',
+    '      if (!sender || !text) continue;',
+    '      const now = Date.now();',
+    '      if (now - (lastByUser.get(sender) || 0) < 2000) continue; // simple pacing',
+    '      lastByUser.set(sender, now);',
+    '      await fetch(`${API}/${IG_USER_ID}/messages`, {',
+    '        method: "POST",',
+    '        headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },',
+    '        body: JSON.stringify({ recipient: { id: sender }, message: { text: "Namaste! BCS desk se reply kar raha hoon. Aapka area aur budget bata dijiye." } })',
+    '      });',
+    '    }',
+    '  }',
+    '});',
+    '',
+    'app.listen(process.env.PORT || 3000, () => console.log("BCS IG webhook on"));'
+  ].join('\n');
+}
+function copyHandler(){ copyText(handlerCode(), 'Webhook starter copied'); }
+function downloadHandler(){
+  try{
+    var blob = new Blob([handlerCode()], { type:'text/javascript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'bcs-ig-webhook-starter.js';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    toast('Webhook starter downloaded');
+  }catch(e){ copyHandler(); }
+}
+
+/* ---------- exports ---------- */
+function exportInbox(){
+  var rows = [['Name','Username','Comment','Reel / post','Status','Imported at']];
+  data().inbox.forEach(function(x){
+    rows.push([x.name, x.username ? '@' + x.username : '', x.comment, x.reel, x.status, new Date(x.createdAt || Date.now()).toISOString()]);
+  });
+  if(rows.length === 1) return toast('Inbox khali hai', true);
+  csvDownload(rows, 'BCS-reel-inbox-' + todayISO() + '.csv');
+  toast('Inbox CSV downloaded');
+}
+function exportQueue(){
+  var rows = [['Name','Username','Original comment','Reply draft','Status','Reel / post','Updated at']];
+  data().queue.forEach(function(q){
+    rows.push([q.name, q.username ? '@' + q.username : '', q.comment, q.text, q.status, q.reel, new Date(q.updatedAt || Date.now()).toISOString()]);
+  });
+  if(rows.length === 1) return toast('Queue khali hai', true);
+  csvDownload(rows, 'BCS-reel-queue-' + todayISO() + '.csv');
+  toast('Queue CSV downloaded');
+}
+
+/* ---------- render ---------- */
+function statusLabel(s){
+  return ({ new:'New', pending:'In queue', replied:'Replied', skipped:'Skipped', approved:'Approved', sent:'Sent' })[s] || s;
+}
+function render(){
+  var root = document.getElementById('view-reeldm');
+  if(!root || typeof db === 'undefined' || !db) return;
+  var d = data();
+  var inbox = d.inbox, queue = d.queue, rules = d.rules;
+  var newCount = inbox.filter(function(x){ return x.status === 'new'; }).length;
+  var queueOpen = queue.filter(function(x){ return x.status === 'pending' || x.status === 'approved'; }).length;
+  var sentCount = queue.filter(function(x){ return x.status === 'sent'; }).length;
+
+  var status = document.getElementById('rdStatus');
+  if(status){
+    status.innerHTML = [
+      ['Inbox', inbox.length, 'imported comments'],
+      ['New', newCount, 'waiting for a draft'],
+      ['Queue', queueOpen, 'awaiting approval'],
+      ['Replied', sentCount, 'marked sent']
+    ].map(function(x){
+      return '<div class="rd-stat"><b>' + x[1] + '</b><span>' + x[0] + '<br>' + x[2] + '</span></div>';
+    }).join('');
+  }
+  function setText(id, v){ var el = document.getElementById(id); if(el) el.textContent = String(v); }
+  setText('rdInboxCount', inbox.length);
+  setText('rdRuleCount', rules.length);
+  setText('rdQueueCount', queueOpen);
+
+  var note = document.getElementById('rdAdminNote');
+  if(note) note.textContent = canEdit() ? 'Admin mode · import, rules and approval are enabled on this device.' : 'Advisor mode · you can copy approved replies and open official DMs. Import, rules and approval are admin-only.';
+
+  /* voice (never overwrite the field the person is typing in) */
+  [['rdAdvisor','advisor'],['rdCompany','company'],['rdCity','city'],['rdArea','area']].forEach(function(pair){
+    var el = document.getElementById(pair[0]);
+    if(el && document.activeElement !== el) el.value = d.voice[pair[1]] || '';
+  });
+
+  /* API checklist */
+  root.querySelectorAll('[data-rd-api]').forEach(function(el){
+    el.checked = !!(d.apiChecks && d.apiChecks[el.dataset.rdApi]);
+  });
+  var pre = document.getElementById('rdHandlerPreview');
+  if(pre && !pre.textContent) pre.textContent = handlerCode();
+
+  /* admin-only controls */
+  var locked = !canEdit();
+  root.querySelectorAll('[data-rd-act="import"],[data-rd-act="choose-file"],[data-rd-act="toggle-paste"],[data-rd-act="toggle-manual"],[data-rd-act="draft-all"],[data-rd-act="reset-rules"],[data-rd-act="save-voice"],[data-rd-act="rule-new"],[data-rd-act="clear-approved"]').forEach(function(b){ b.disabled = locked; });
+
+  /* inbox */
+  var host = document.getElementById('rdInboxList');
+  if(host){
+    var q = String((document.getElementById('rdInboxSearch') || {}).value || '').trim().toLowerCase();
+    var sf = String((document.getElementById('rdInboxStatus') || {}).value || '');
+    var list = inbox.slice().sort(function(a,b){ return (b.createdAt || 0) - (a.createdAt || 0); }).filter(function(x){
+      if(sf && x.status !== sf) return false;
+      if(!q) return true;
+      return [x.name, x.username, x.comment, x.reel].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    if(!list.length){
+      host.innerHTML = '<div class="rd-empty"><b>' + (inbox.length ? 'No comments match this filter' : 'Import your first reel comments') + '</b>' + (inbox.length ? 'Change the status filter or search text.' : 'Use the official Meta export, a CSV/JSON file, or paste a few comments. Nothing is uploaded anywhere.') + '</div>';
+    } else {
+      host.innerHTML = list.map(function(x){
+        var queued = queue.find(function(z){ return z.inboxId === x.id && z.status !== 'skipped'; });
+        var initial = (displayName(x) || '?').slice(0, 1).toUpperCase();
+        return '<article class="rd-item">' +
+          '<div class="rd-item-top"><div class="rd-who"><span class="rd-avatar">' + esc(initial) + '</span><div><b>' + esc(displayName(x)) + '</b><small>' + (x.username ? '@' + esc(x.username) : 'no username') + '</small></div></div>' +
+          '<span class="rd-status-pill ' + esc(x.status) + '">' + esc(statusLabel(x.status)) + '</span></div>' +
+          '<div class="rd-item-comment">' + esc(x.comment) + '</div>' +
+          (x.reel ? '<div class="rd-item-reel">🎬 ' + esc(x.reel) + '</div>' : '') +
+          '<div class="rd-item-actions">' +
+            (queued
+              ? '<button type="button" disabled>✓ In queue</button><button type="button" data-rd-edit-queue="' + esc(queued.id) + '">Review draft</button>'
+              : '<button type="button" class="primary" data-rd-draft="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>⚡ Draft reply</button>') +
+            '<button type="button" data-rd-open-dm="' + esc(x.id) + '">Open official DM ↗</button>' +
+            (x.username ? '<button type="button" data-rd-profile="' + esc(x.username) + '">Profile</button>' : '') +
+            '<button type="button" data-rd-copy-comment="' + esc(x.id) + '">Copy comment</button>' +
+            (x.status !== 'skipped' ? '<button type="button" data-rd-skip="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>Skip</button>' : '') +
+            '<button type="button" class="danger" data-rd-del-inbox="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>Delete</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+  }
+
+  /* rules */
+  var rHost = document.getElementById('rdRuleList');
+  if(rHost){
+    if(!rules.length){
+      rHost.innerHTML = '<div class="rd-empty"><b>No reply rules yet</b>Add a keyword rule and a template. The first matching active rule wins.</div>';
+    } else {
+      rHost.innerHTML = rules.map(function(r){
+        var kws = String(r.keywords || '').trim();
+        return '<article class="rd-rule ' + (r.active === false ? 'off' : '') + '">' +
+          '<div class="rd-rule-top"><b>' + esc(r.name || 'Reply rule') + '</b><span class="rd-status-pill ' + (r.active === false ? 'skipped' : 'approved') + '">' + (r.active === false ? 'Off' : 'Active') + '</span></div>' +
+          '<div class="rd-rule-kw">' + (kws ? 'Keywords: ' + esc(kws) : 'Fallback rule — matches when nothing else does') + '</div>' +
+          '<div class="rd-rule-reply">' + esc(String(r.reply || '').slice(0, 220)) + (String(r.reply || '').length > 220 ? '…' : '') + '</div>' +
+          '<div class="rd-rule-acts">' +
+            '<button type="button" data-rd-rule-edit="' + esc(r.id) + '"' + (locked ? ' disabled' : '') + '>Edit</button>' +
+            '<button type="button" data-rd-rule-toggle="' + esc(r.id) + '"' + (locked ? ' disabled' : '') + '>' + (r.active === false ? 'Turn on' : 'Pause') + '</button>' +
+            '<button type="button" data-rd-rule-del="' + esc(r.id) + '"' + (locked ? ' disabled' : '') + '>Delete</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+  }
+
+  /* queue */
+  var qHost = document.getElementById('rdQueueList');
+  if(qHost){
+    var qList = queue.slice().sort(function(a,b){
+      var rank = { pending:0, approved:1, sent:2, skipped:3 };
+      return (rank[a.status] == null ? 9 : rank[a.status]) - (rank[b.status] == null ? 9 : rank[b.status]) || (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    if(!qList.length){
+      qHost.innerHTML = '<div class="rd-empty"><b>No drafts yet</b>Use “Draft reply” on a comment, or “Draft all new”, then approve the wording here.</div>';
+    } else {
+      qHost.innerHTML = qList.map(function(x){
+        var approved = x.status === 'approved';
+        var sent = x.status === 'sent';
+        return '<article class="rd-item">' +
+          '<div class="rd-item-top"><div class="rd-who"><span class="rd-avatar">' + esc((x.name || '?').slice(0,1).toUpperCase()) + '</span><div><b>' + esc(x.name || 'Instagram commenter') + '</b><small>' + (x.username ? '@' + esc(x.username) : 'no username') + (x.reel ? ' · ' + esc(x.reel) : '') + '</small></div></div>' +
+          '<span class="rd-status-pill ' + esc(x.status) + '">' + esc(statusLabel(x.status)) + '</span></div>' +
+          '<div class="rd-item-comment">' + esc(x.comment) + '</div>' +
+          '<textarea class="rd-queue-text" rows="5" data-rd-qtext="' + esc(x.id) + '"' + (sent ? ' readonly' : '') + ' aria-label="Reply draft for ' + esc(x.name) + '">' + esc(x.text) + '</textarea>' +
+          '<div class="rd-item-actions">' +
+            (!sent && !approved ? '<button type="button" class="primary" data-rd-approve="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>✓ Approve</button>' : '') +
+            '<button type="button" data-rd-copy-reply="' + esc(x.id) + '">⧉ Copy reply</button>' +
+            '<button type="button" data-rd-open-dm="' + esc(x.id) + '">Open official DM ↗</button>' +
+            (!sent ? '<button type="button" data-rd-sent="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>Mark replied</button>' : '') +
+            '<button type="button" class="danger" data-rd-remove-q="' + esc(x.id) + '"' + (locked ? ' disabled' : '') + '>Remove</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+  }
+}
+
+/* ---------- events ---------- */
+function rootEl(){ return document.getElementById('view-reeldm'); }
+function onAct(act){
+  var d = data();
+  switch(act){
+    case 'import':
+    case 'choose-file':
+      var f = document.getElementById('rdFile'); if(f) f.click(); break;
+    case 'toggle-paste':
+      var pw = document.getElementById('rdPasteWrap'); if(pw){ pw.hidden = !pw.hidden; if(!pw.hidden){ var pi = document.getElementById('rdPasteInput'); if(pi) pi.focus(); } } break;
+    case 'toggle-manual':
+      var mw = document.getElementById('rdManualWrap'); if(mw){ mw.hidden = !mw.hidden; if(!mw.hidden){ var mn = document.getElementById('rdManualName'); if(mn) mn.focus(); } } break;
+    case 'paste-add':
+      var paste = document.getElementById('rdPasteInput');
+      var n = addInbox(parsePasteLines(paste ? paste.value : ''));
+      if(n && paste) paste.value = '';
+      break;
+    case 'manual-add':
+      var name = String((document.getElementById('rdManualName') || {}).value || '').trim();
+      var user = String((document.getElementById('rdManualUser') || {}).value || '').trim();
+      var comment = String((document.getElementById('rdManualComment') || {}).value || '').trim();
+      var reel = String((document.getElementById('rdManualReel') || {}).value || '').trim();
+      if(!comment) return toast('Comment likhein', true);
+      addInbox([{ name:name, username:user, comment:comment, reel:reel }]);
+      ['rdManualName','rdManualUser','rdManualComment','rdManualReel'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
+      break;
+    case 'rule-new': openRule(null); break;
+    case 'reset-rules': resetRules(); break;
+    case 'save-voice': saveVoice(); break;
+    case 'copy-handler': copyHandler(); break;
+    case 'download-handler': downloadHandler(); break;
+    case 'clear-approved': clearSent(); break;
+    case 'draft-all': draftAll(); break;
+    case 'export-inbox': exportInbox(); break;
+    case 'export-queue': exportQueue(); break;
+  }
+}
+function bind(){
+  var root = rootEl();
+  if(!root || root.dataset.rdBound === '1') return;
+  root.dataset.rdBound = '1';
+  root.addEventListener('click', function(e){
+    var act = e.target.closest('[data-rd-act]');
+    if(act){ e.preventDefault(); return onAct(act.dataset.rdAct); }
+    var b;
+    if((b = e.target.closest('[data-rd-draft]'))){ e.preventDefault(); return draftOne(b.dataset.rdDraft); }
+    if((b = e.target.closest('[data-rd-edit-queue]'))){ e.preventDefault(); var qh = document.getElementById('rdQueueList'); if(qh) qh.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+    if((b = e.target.closest('[data-rd-open-dm]'))){
+      e.preventDefault();
+      var id = b.dataset.rdOpenDm;
+      var d = data();
+      var item = d.inbox.find(function(x){ return x.id === id; }) || d.queue.find(function(x){ return x.id === id; });
+      if(!item) return;
+      return openOfficialDm(item.username, item.text || '');
+    }
+    if((b = e.target.closest('[data-rd-profile]'))){ e.preventDefault(); return openProfile(b.dataset.rdProfile); }
+    if((b = e.target.closest('[data-rd-copy-comment]'))){
+      e.preventDefault(); var it = data().inbox.find(function(x){ return x.id === b.dataset.rdCopyComment; });
+      if(it) copyText(String(it.comment || ''), 'Comment copied'); return;
+    }
+    if((b = e.target.closest('[data-rd-skip]'))){ e.preventDefault(); return skipInbox(b.dataset.rdSkip); }
+    if((b = e.target.closest('[data-rd-del-inbox]'))){ e.preventDefault(); return deleteInbox(b.dataset.rdDelInbox); }
+    if((b = e.target.closest('[data-rd-approve]'))){ e.preventDefault(); return approveQueue(b.dataset.rdApprove); }
+    if((b = e.target.closest('[data-rd-copy-reply]'))){
+      e.preventDefault(); var qr = data().queue.find(function(x){ return x.id === b.dataset.rdCopyReply; });
+      if(qr) copyText(String(qr.text || ''), 'Reply copied'); return;
+    }
+    if((b = e.target.closest('[data-rd-sent]'))){ e.preventDefault(); return markSent(b.dataset.rdSent); }
+    if((b = e.target.closest('[data-rd-remove-q]'))){ e.preventDefault(); return removeQueue(b.dataset.rdRemoveQ); }
+    if((b = e.target.closest('[data-rd-rule-edit]'))){ e.preventDefault(); return openRule(b.dataset.rdRuleEdit); }
+    if((b = e.target.closest('[data-rd-rule-toggle]'))){ e.preventDefault(); return toggleRule(b.dataset.rdRuleToggle); }
+    if((b = e.target.closest('[data-rd-rule-del]'))){ e.preventDefault(); return deleteRule(b.dataset.rdRuleDel); }
+  });
+  root.addEventListener('input', function(e){
+    if(e.target && (e.target.id === 'rdInboxSearch')) render();
+  });
+  root.addEventListener('change', function(e){
+    var t = e.target;
+    if(!t) return;
+    if(t.id === 'rdInboxStatus') return render();
+    if(t.id === 'rdFile'){
+      var file = t.files && t.files[0]; if(!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev){ addInbox(parseImport(String(ev.target.result || ''), file.name)); t.value = ''; };
+      reader.onerror = function(){ toast('File read nahi hui', true); t.value = ''; };
+      reader.readAsText(file);
+      return;
+    }
+    if(t.matches && t.matches('[data-rd-api]')){
+      var d = data(); d.apiChecks[t.dataset.rdApi] = !!t.checked; persist(); return;
+    }
+    if(t.matches && t.matches('[data-rd-qtext]')){
+      var q = data().queue.find(function(x){ return x.id === t.dataset.rdQtext; });
+      if(q){ q.text = String(t.value || '').slice(0, 2000); q.updatedAt = Date.now(); persist(); }
+      return;
+    }
+  });
+  var file = document.getElementById('rdFile');
+  if(file) file.addEventListener('change', function(){});
+  var save = document.getElementById('rdRuleSave');
+  if(save) save.addEventListener('click', function(e){ e.preventDefault(); saveRule(); });
+  var del = document.getElementById('rdRuleDelete');
+  if(del) del.addEventListener('click', function(e){ e.preventDefault(); if(editingRuleId) deleteRule(editingRuleId); });
+  render();
+}
+
+window.BCS_REELDM = {
+  render: render,
+  init: bind,
+  openRule: openRule,
+  deleteRule: deleteRule,
+  rules: function(){ return data().rules; }
+};
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once:true });
+else bind();
+})();
+</script>
+
 </body>
 </html>
