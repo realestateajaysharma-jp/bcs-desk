@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v237">
-<!-- BCS DESK BUILD bcs-desk-v237 · advisory-led consultancy design + iPhone 15 Pro app shell · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v238">
+<!-- BCS DESK BUILD bcs-desk-v238 · advisory-led consultancy design + iPhone 15 Pro app shell · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -57273,6 +57273,18 @@ try{ xchEnsure(db); }catch(e){ console.warn('[BCS exchange]', e); }
         var any = $$('#navMorePanel .nav-more-group [data-view]:not([hidden])').some(function(b){ return g.contains(b); });
         g.hidden = !any;
       });
+      var empty = morePanel.querySelector('.nav-empty');
+      var anyPage = $$('#navMorePanel [data-view]').filter(function(b){ return !b.hidden; }).length;
+      if(q && !anyPage){
+        if(!empty){
+          empty = document.createElement('div');
+          empty.className = 'nav-empty';
+          morePanel.appendChild(empty);
+        }
+        empty.textContent = 'No pages match “' + pageSearch.value.trim() + '”';
+      } else if(empty){
+        empty.remove();
+      }
     }
     if(pageSearch){
       pageSearch.addEventListener('input', filterPages);
@@ -73391,7 +73403,7 @@ function rupee(v){v=n(v);if(!v)return '—';if(v>=10000000)return '₹'+(v/10000
 function uid2(){return 'sp_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
 function arr(v){return Array.isArray(v)?v:[];}
 function findById(list,id){return arr(list).find(function(x){return x&&x.id===id;})||null;}
-function buzz(){try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+function buzz(){try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(8);}catch(e){}}
 function toast2(m,err){try{if(typeof toast==='function')toast(m,err);}catch(e){}}
 function saveDb(){try{if(typeof save==='function')save();}catch(e){}}
 function renderAll(){try{if(typeof render==='function')render();}catch(e){}}
@@ -75034,6 +75046,629 @@ body.bcs-native .digi-panel{padding:14px!important}
   body.bcs-native .hwrap-top .brand p::before{content:none!important}
   body.bcs-native .hwrap-quick{align-items:center!important}
 </style>
+<style id="bcsMobileV238Css">
+/* ============================================================
+   BCS MOBILE V238 — iPhone 15 Pro app-shell refinement
+   · one row app bar: contextual title + Search / Ask / Lock
+   · one obvious Tools dock button; Add · Music · AI live in its sheet
+   · calm five-slot tab bar, full-height More navigator, native sheets
+   · 393×852: no sideways bleed, no clipped control, 38px+ tap targets
+   ============================================================ */
+@media (max-width:430px){
+  :root{--bcs-safe-t:env(safe-area-inset-top,0px);--bcs-safe-b:env(safe-area-inset-bottom,0px);--bcs-app-bar-h:56px;--bcs-tabbar-h:56px}
+
+  html{scroll-padding-top:calc(var(--bcs-app-bar-h) + 14px)}
+  body.bcs-native{-webkit-tap-highlight-color:transparent}
+  body.bcs-native :is(button,a,[role="button"],input,select,textarea){touch-action:manipulation}
+
+  /* ---------- 1 · one-row contextual app bar ---------- */
+  body.bcs-native header{
+    position:sticky!important;top:0!important;z-index:120!important;
+    padding:calc(6px + var(--bcs-safe-t)) 0 6px!important;
+    border-bottom:1px solid var(--line)!important;
+    box-shadow:0 12px 28px -26px rgba(0,0,0,.65)!important;
+    background:color-mix(in oklab,var(--panel) 94%,transparent)!important;
+    -webkit-backdrop-filter:blur(20px) saturate(1.5)!important;backdrop-filter:blur(20px) saturate(1.5)!important;
+  }
+  body.bcs-native header .hwrap-top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:40px!important;
+    align-items:center!important;gap:8px!important;
+    padding:0 10px!important;min-height:0!important;
+  }
+  body.bcs-native .hwrap-top .brand{
+    grid-area:1/1!important;display:flex!important;align-items:center!important;
+    gap:8px!important;min-width:0!important;max-width:100%!important;
+    height:40px!important;padding:0 10px 0 6px!important;margin:0!important;
+    border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 28%,var(--line))!important;
+    border-radius:14px!important;
+    background:linear-gradient(135deg,
+      color-mix(in oklab,var(--gold,#C79A2E) 13%,var(--panel)) 0%,
+      color-mix(in oklab,var(--olive) 7%,var(--panel)) 100%)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28)!important;
+    overflow:hidden!important;
+  }
+  body.bcs-native .hwrap-top .brand .logo{
+    width:30px!important;height:30px!important;min-width:30px!important;
+    border-radius:9px!important;font:800 10px/1 'Fraunces',Georgia,serif!important;
+    letter-spacing:.04em!important;
+    background:linear-gradient(135deg,#8A6A2E 0%,#D8B463 52%,#6E5526 100%)!important;
+    color:#17190F!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -6px rgba(0,0,0,.65)!important;
+  }
+  body.bcs-native .hwrap-top .brand>div:last-child{
+    flex:1 1 auto!important;min-width:0!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;
+  }
+  body.bcs-native .hwrap-top .brand h1{
+    font-size:13.5px!important;line-height:1.08!important;font-weight:800!important;
+    letter-spacing:-.02em!important;max-width:100%!important;margin:0!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.bcs-native .hwrap-top .brand p{
+    display:block!important;max-width:100%!important;margin:0!important;
+    font:800 8px/1.15 'DM Sans',sans-serif!important;
+    letter-spacing:.1em!important;text-transform:uppercase!important;
+    color:color-mix(in oklab,var(--gold,#C79A2E) 70%,var(--mut))!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.bcs-native .hwrap-top .brand p::before{content:none!important}
+
+  body.bcs-native .hwrap-quick{
+    grid-area:1/2!important;display:flex!important;flex-wrap:nowrap!important;
+    align-items:center!important;gap:6px!important;width:auto!important;max-width:none!important;
+    overflow:visible!important;
+  }
+  body.bcs-native .hwrap-quick>*,
+  body.bcs-native #searchEngineBtn,
+  body.bcs-native #bcsAskBtn,
+  body.bcs-native #lockBtn{
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    padding:0!important;display:grid!important;place-items:center!important;
+    border-radius:13px!important;font-size:0!important;
+    border:1px solid color-mix(in oklab,var(--line) 82%,var(--ink))!important;
+    background:color-mix(in oklab,var(--panel) 90%,var(--ink))!important;
+    color:var(--ink)!important;box-shadow:none!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.bcs-native .hwrap-quick>#bcsAskBtn{
+    border-color:color-mix(in oklab,var(--gold,#C79A2E) 46%,var(--line))!important;
+    background:linear-gradient(145deg,color-mix(in oklab,var(--gold,#C79A2E) 24%,var(--panel)),color-mix(in oklab,var(--gold,#C79A2E) 9%,var(--panel)))!important;
+    color:color-mix(in oklab,var(--gold,#C79A2E) 55%,var(--ink))!important;
+  }
+  body.bcs-native .hwrap-quick>#lockBtn{
+    border-color:color-mix(in oklab,var(--gold,#C79A2E) 34%,var(--line))!important;
+  }
+  body.bcs-native .hwrap-quick>* :is(svg){width:18px!important;height:18px!important}
+  body.bcs-native .hwrap-quick #bcsAskBtn::after{content:'✦';font-size:15px!important;line-height:1!important}
+  body.bcs-native .hwrap-quick>#searchEngineBtn{order:0!important}
+  body.bcs-native .hwrap-quick>#bcsAskBtn{order:1!important}
+  body.bcs-native .hwrap-quick>#lockBtn{order:2!important}
+
+  /* ---------- 2 · page area ---------- */
+  body.bcs-native #bcsMobilePageNav{display:none!important}
+  body.bcs-native main{
+    padding-top:10px!important;
+    padding-bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 84px)!important;
+  }
+  body.bcs-native .view{padding-bottom:0!important;-webkit-overflow-scrolling:touch!important}
+  body.bcs-native .view.on{animation:bcsV238Page .22s cubic-bezier(.22,1,.36,1) both}
+  @keyframes bcsV238Page{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  body.bcs-native .view.on>*{max-width:100%!important;min-width:0!important}
+  body.bcs-native :is(.panel,.card,.pcard,.adv-card,.dev-card,.client-card,.cor-card,.live-card,.show-card,.calc-card,.tile,.kpi,.auc-card,.rd-card,.ops-card,.pod-card,.resale-card,.partner-card,.sheet-card){border-radius:17px!important}
+
+  /* ---------- 3 · tab bar ---------- */
+  body.bcs-native #bcsTabBar{
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+    height:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b))!important;
+    padding:0 6px var(--bcs-safe-b)!important;margin:0!important;
+    display:block!important;z-index:92!important;
+    background:color-mix(in oklab,var(--panel) 92%,transparent)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important;
+    border-top:1px solid var(--line)!important;
+    box-shadow:0 -18px 42px -34px rgba(0,0,0,.7)!important;
+  }
+  body.bcs-native #bcsTabBar #nav{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:2px!important;height:var(--bcs-tabbar-h)!important;
+    padding:4px 0 4px!important;margin:0!important;overflow:visible!important;
+  }
+  body.bcs-native #nav>.bcs-tab,
+  body.bcs-native #nav>.nav-more-wrap{
+    width:100%!important;min-width:0!important;height:auto!important;min-height:48px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:2px!important;padding:3px 2px!important;margin:0!important;border-radius:14px!important;
+    border:1px solid transparent!important;background:transparent!important;
+    font-size:9.5px!important;font-weight:750!important;line-height:1.1!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+    transition:transform .12s ease,background .16s ease,color .16s ease!important;
+  }
+  body.bcs-native #nav>.bcs-tab:active,
+  body.bcs-native #nav>.nav-more-wrap:active{transform:scale(.94)}
+  body.bcs-native #nav>.bcs-tab .nav-ic,
+  body.bcs-native #nav>.nav-more-wrap #navMoreBtn .nav-ic{
+    width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;
+    display:grid!important;place-items:center!important;border-radius:9px!important;
+    font-size:17px!important;line-height:1!important;
+    background:transparent!important;color:inherit!important;
+    transition:background .16s ease,box-shadow .16s ease!important;
+  }
+  body.bcs-native #nav>.bcs-tab .nav-lbl,
+  body.bcs-native #nav>.nav-more-wrap #navMoreBtn .nav-lbl{
+    max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;font-size:9.5px!important;letter-spacing:-.01em!important;
+  }
+  body.bcs-native #nav>.bcs-tab.on .nav-ic,
+  body.bcs-native #nav>.nav-more-wrap #navMoreBtn.on .nav-ic{
+    background:color-mix(in oklab,var(--pg,var(--gold,#C79A2E)) 20%,transparent)!important;
+    box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--pg,var(--gold,#C79A2E)) 34%,transparent)!important;
+    color:var(--pg,var(--gold,#C79A2E))!important;
+  }
+  body.bcs-native #nav>.bcs-tab.on,
+  body.bcs-native #nav>.nav-more-wrap #navMoreBtn.on{
+    background:color-mix(in oklab,var(--pg,var(--gold,#C79A2E)) 9%,transparent)!important;
+    border-color:color-mix(in oklab,var(--pg,var(--gold,#C79A2E)) 20%,transparent)!important;
+    color:var(--pg,var(--gold,#C79A2E))!important;
+  }
+  body.bcs-native #nav>.bcs-tab.on .nav-lbl,
+  body.bcs-native #nav>.nav-more-wrap #navMoreBtn.on .nav-lbl{font-weight:850!important}
+  body.bcs-native #navMoreBtn{height:100%!important;width:100%!important;border:0!important;background:transparent!important;gap:2px!important}
+  body.bcs-native #navMoreBtn .nav-chev{display:none!important}
+
+  /* ---------- 4 · one floating Tools dock ---------- */
+  body.bcs-native #bcsMobileActions{
+    position:fixed!important;left:auto!important;right:14px!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 14px)!important;
+    width:58px!important;height:58px!important;padding:0!important;
+    display:block!important;background:transparent!important;border:0!important;
+    box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    z-index:96!important;overflow:visible!important;border-radius:18px!important;
+  }
+  body.bcs-native #bcsMobileActions .bcs-app-slot{
+    display:block!important;width:100%!important;height:100%!important;padding:0!important;
+    grid-template-rows:none!important;overflow:visible!important;
+  }
+  body.bcs-native #bcsMobileActions .bcs-app-slot::after{display:none!important}
+  body.bcs-native #bcsMobileActions #toolDock{
+    width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+    padding:0!important;margin:0!important;display:grid!important;
+    grid-template-columns:1fr!important;grid-template-rows:1fr!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock.collapsed #dockToggle{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    display:grid!important;place-items:center!important;padding:0 0 9px!important;
+    border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 44%,var(--line))!important;
+    border-radius:18px!important;
+    background:linear-gradient(145deg,color-mix(in oklab,var(--gold,#C79A2E) 22%,var(--panel)),color-mix(in oklab,var(--gold,#C79A2E) 8%,var(--panel)))!important;
+    color:var(--ink)!important;
+    box-shadow:0 16px 34px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock.collapsed #dockToggle span{display:none!important}
+  body.bcs-native #bcsMobileActions #toolDock.collapsed #dockToggle::before{
+    content:'▦';font:800 20px/1 'DM Sans',sans-serif!important;
+    color:color-mix(in oklab,var(--gold,#C79A2E) 55%,var(--ink))!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock.collapsed #dockToggle::after{
+    content:'Tools';position:absolute;left:0;right:0;bottom:6px;text-align:center;
+    font:800 8px/1 'DM Sans',sans-serif;letter-spacing:.04em;
+    color:color-mix(in oklab,var(--ink) 62%,transparent);
+  }
+
+  /* the opened tools sheet */
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed){
+    position:fixed!important;left:8px!important;right:8px!important;top:auto!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 10px)!important;
+    transform:none!important;width:auto!important;height:auto!important;max-width:none!important;
+    max-height:min(80dvh,calc(100dvh - var(--bcs-safe-t) - var(--bcs-tabbar-h) - var(--bcs-safe-b) - 28px))!important;
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-content:start!important;
+    gap:8px!important;padding:12px!important;border-radius:26px!important;overflow:auto!important;
+    overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+    background:color-mix(in oklab,var(--panel) 97%,transparent)!important;
+    border:1px solid var(--line)!important;
+    box-shadow:0 34px 80px -28px rgba(0,0,0,.7)!important;
+    z-index:150!important;
+  }
+  /* the desktop rail offsets each dock button; inside the sheet every tile
+     must sit in the grid, not float over it */
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed)>.dock-btn{
+    position:static!important;inset:auto!important;top:auto!important;left:auto!important;
+    right:auto!important;bottom:auto!important;transform:none!important;margin:0!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) #dockToggle{
+    order:-1!important;grid-column:1/-1!important;width:100%!important;height:44px!important;min-height:44px!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    border-radius:14px!important;margin:0 0 2px!important;
+    background:color-mix(in oklab,var(--gold,#C79A2E) 14%,var(--panel))!important;
+    border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 34%,var(--line))!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) #dockToggle span{display:none!important}
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) #dockToggle::after{
+    content:'✕  Close tools';font:800 12px/1 'DM Sans',sans-serif;color:var(--ink)!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) .dock-btn{
+    width:100%!important;min-width:0!important;height:58px!important;min-height:58px!important;flex:none!important;
+    border-radius:16px!important;flex-direction:column!important;gap:3px!important;
+    border:1px solid var(--line)!important;background:color-mix(in oklab,var(--panel) 93%,var(--ink))!important;
+  }
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) .dock-btn i{font-size:9px!important;font-style:normal!important;font-weight:750!important}
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) .dock-btn .dock-ic{font-size:17px!important}
+  body.bcs-native #bcsMobileActions #toolDock:not(.collapsed) .dock-sep{display:none!important}
+
+  /* quick actions row: Project / Search / Deck / Quick add / Music / AI */
+  body.bcs-native #toolDock .bcs-quick-tools{display:none!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools{
+    grid-column:1/-1!important;display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+    padding:2px 0 12px!important;margin:0!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools-title{
+    grid-column:1/-1!important;text-align:left!important;margin:0 0 1px!important;
+    font:800 9px/1 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--mut)!important;padding:0 2px!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools button{
+    width:100%!important;min-width:0!important;height:62px!important;min-height:62px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:4px!important;padding:4px!important;margin:0!important;position:static!important;transform:none!important;
+    border:1px solid color-mix(in oklab,var(--gold,#C79A2E) 22%,var(--line))!important;
+    border-radius:16px!important;
+    background:color-mix(in oklab,var(--gold,#C79A2E) 8%,var(--panel))!important;
+    color:var(--ink)!important;visibility:visible!important;opacity:1!important;
+    font-size:0!important;box-sizing:border-box!important;overflow:hidden!important;
+    box-shadow:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools button :is(svg){width:18px!important;height:18px!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools button::after{
+    content:attr(data-label);font:800 9px/1 'DM Sans',sans-serif;
+    color:var(--ink)!important;white-space:nowrap!important;letter-spacing:.01em;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools #mobAdd{font-size:0!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools #mobAdd::before{
+    content:'＋';font:800 20px/1 'DM Sans',sans-serif;color:color-mix(in oklab,var(--gold,#C79A2E) 55%,var(--ink));
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools #geminiFab{font-size:0!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools #geminiFab::before{
+    content:'✦';font:800 18px/1 'DM Sans',sans-serif;color:color-mix(in oklab,var(--gold,#C79A2E) 55%,var(--ink));
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-quick-tools #mediaFab .mf-dot{display:none!important}
+
+  /* desk controls */
+  body.bcs-native #toolDock .bcs-desk-controls{display:none!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls{
+    grid-column:1/-1!important;display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;
+    padding:12px 0 2px!important;margin:0!important;border-top:1px solid var(--line)!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls-title{
+    grid-column:1/-1!important;text-align:left!important;margin:0 0 1px!important;
+    font:800 9px/1 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--mut)!important;padding:0 2px!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls button{
+    width:100%!important;min-width:0!important;height:52px!important;min-height:52px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;padding:4px!important;margin:0!important;
+    border:1px solid var(--line)!important;border-radius:14px!important;
+    background:color-mix(in oklab,var(--panel) 92%,var(--ink))!important;
+    color:var(--ink)!important;visibility:visible!important;opacity:1!important;
+    font-size:0!important;box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls button :is(svg){width:16px!important;height:16px!important}
+  body.bcs-native #toolDock:not(.collapsed) .bcs-desk-controls button::after{
+    content:attr(data-label);font:750 9px/1 'DM Sans',sans-serif;
+    color:var(--ink)!important;white-space:nowrap!important;
+  }
+
+  /* ---------- 5 · More: full-height app navigator ---------- */
+  body.bcs-native #navMorePanel{
+    position:fixed!important;
+    inset:calc(var(--bcs-safe-t) + var(--bcs-app-bar-h) + 8px) 8px calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 8px)!important;
+    width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;
+    display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+    z-index:480!important;padding:12px 12px calc(16px + var(--bcs-safe-b))!important;
+    border-radius:26px!important;
+    background:color-mix(in oklab,var(--panel) 98%,transparent)!important;
+    border:1px solid var(--line)!important;
+    box-shadow:0 36px 90px -26px rgba(0,0,0,.75)!important;
+    overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  }
+  body.bcs-native #navMorePanel[hidden]{display:none!important}
+  /* open instantly: the legacy entrance animation can stall at opacity 0
+     in throttled webviews, leaving an invisible panel */
+  body.bcs-native #navMorePanel:not([hidden]){
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-head{
+    position:sticky!important;top:-12px!important;z-index:5!important;
+    display:flex!important;align-items:center!important;gap:8px!important;
+    margin:-12px -12px 8px!important;padding:14px 14px 10px!important;
+    background:inherit!important;border-bottom:1px solid var(--line)!important;
+    -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-head b{flex:1 1 auto!important;font-size:17px!important;letter-spacing:-.02em!important}
+  body.bcs-native #navMorePanel .nav-more-head span{display:none!important}
+  body.bcs-native #navMorePanel .bcs-pages-close{
+    flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;
+    margin:0!important;padding:0!important;border-radius:13px!important;
+    border:1px solid var(--line)!important;display:grid!important;place-items:center!important;
+    background:color-mix(in oklab,var(--gold,#C79A2E) 12%,var(--panel))!important;
+    color:var(--ink)!important;font-size:16px!important;font-weight:800!important;
+  }
+  body.bcs-native #navMorePanel .nav-page-search{
+    position:sticky!important;top:58px!important;z-index:4!important;
+    width:100%!important;min-height:46px!important;margin:0 0 10px!important;
+    border-radius:14px!important;font-size:16px!important;
+    background:color-mix(in oklab,var(--panel) 94%,var(--ink))!important;
+    box-shadow:0 6px 16px -14px rgba(0,0,0,.5)!important;
+  }
+  .nav-empty{
+    padding:26px 14px!important;text-align:center!important;
+    font:700 13px/1.4 'DM Sans',system-ui,sans-serif!important;color:var(--mut)!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-group{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;padding:10px 0!important;margin:0!important;
+    border-top:1px solid var(--line)!important;
+  }
+  body.bcs-native #navMorePanel .nav-more-group[data-more-group="1. Start here"]{border-top:0!important;padding-top:2px!important}
+  body.bcs-native #navMorePanel .nav-more-group-title{
+    grid-column:1/-1!important;margin:0 0 1px!important;padding:2px 6px!important;
+    font:800 9.5px/1 'DM Sans',sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase!important;
+    color:var(--gold)!important;
+  }
+  body.bcs-native #navMorePanel [data-view]{
+    min-height:52px!important;height:auto!important;font-size:12.5px!important;
+    gap:8px!important;padding:8px 9px!important;overflow:hidden!important;
+    border:1px solid var(--line)!important;border-radius:15px!important;
+    background:color-mix(in oklab,var(--panel) 92%,var(--ink))!important;
+    color:var(--ink)!important;text-align:left!important;
+  }
+  body.bcs-native #navMorePanel [data-view].on{
+    border-color:color-mix(in oklab,var(--gold,#C79A2E) 52%,var(--line))!important;
+    background:color-mix(in oklab,var(--gold,#C79A2E) 14%,var(--panel))!important;
+  }
+  body.bcs-native #navMorePanel [data-view] .nav-ic{
+    width:24px!important;min-width:24px!important;height:24px!important;display:grid!important;place-items:center!important;
+    border-radius:8px!important;background:color-mix(in oklab,var(--gold,#C79A2E) 9%,transparent)!important;
+    font-size:14px!important;
+  }
+  body.bcs-native #navMorePanel [data-view] .nav-lbl,
+  body.bcs-native #navMorePanel [data-view] .nav-pin-txt{
+    min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+    font-weight:750!important;
+  }
+  body.bcs-native #navMorePanel .nav-pin-toggle{
+    flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+    margin-left:auto!important;padding:0!important;border-radius:9px!important;
+    display:grid!important;place-items:center!important;font-size:15px!important;line-height:1!important;
+  }
+  body.bcs-native #navMorePanel .nav-urls{
+    grid-template-columns:1fr!important;gap:6px!important;margin:10px 0 0!important;
+    padding:12px 0 0!important;border-top:1px solid var(--line)!important;
+  }
+
+  /* recently opened pages */
+  .bcs-more-recents-wrap{
+    display:flex;flex-direction:column;gap:6px;
+    padding:0 0 10px;margin:0 0 2px;border-bottom:1px solid var(--line);
+  }
+  .bcs-more-recents-wrap[hidden]{display:none!important}
+  .bcs-more-recents-lbl{
+    font:800 9px/1 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+    padding:0 4px;
+  }
+  .bcs-more-recents{
+    display:flex;gap:6px;overflow-x:auto;padding:1px 1px 2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  }
+  .bcs-more-recents::-webkit-scrollbar{display:none}
+  .bcs-more-recents button{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    min-height:38px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line);background:color-mix(in oklab,var(--gold,#C79A2E) 8%,var(--panel));
+    color:var(--ink);font:750 11px/1 'DM Sans',sans-serif;white-space:nowrap;
+  }
+  .bcs-more-recents button:active{transform:scale(.96)}
+
+  /* ---------- 6 · search engines + sheets ---------- */
+  body.bcs-native #searchEnginePanel{
+    top:calc(var(--bcs-safe-t) + var(--bcs-app-bar-h) + 8px)!important;
+    left:8px!important;right:8px!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 8px)!important;
+    width:auto!important;max-width:none!important;max-height:none!important;
+    transform:none!important;animation:none!important;
+    border-radius:26px!important;padding:14px!important;z-index:460!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    background:color-mix(in oklab,var(--panel) 97%,transparent)!important;
+    border:1px solid var(--line)!important;
+    box-shadow:0 36px 90px -26px rgba(0,0,0,.75)!important;
+  }
+  body.bcs-native #searchEnginePanel .sep-head b{font-size:16px!important}
+  body.bcs-native #searchEnginePanel .sep-search-input{min-height:46px!important;border-radius:13px!important}
+  body.bcs-native #searchEnginePanel .sep-search-input input{font-size:16px!important}
+  body.bcs-native #searchEnginePanel :is(.sep-engine,.sep-recent,.sep-go,.sep-add,.sep-engine-select){min-height:42px!important}
+
+  body.bcs-native .toolpop{
+    left:8px!important;right:8px!important;top:auto!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 10px)!important;
+    width:auto!important;max-width:none!important;
+    max-height:min(80dvh,calc(100dvh - var(--bcs-safe-t) - var(--bcs-tabbar-h) - var(--bcs-safe-b) - 28px))!important;
+    transform:none!important;z-index:155!important;padding:12px!important;
+    border-radius:24px!important;overscroll-behavior:contain!important;
+  }
+  body.bcs-native #mediaPop{
+    left:8px!important;right:8px!important;top:auto!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 10px)!important;
+    width:auto!important;max-width:none!important;max-height:min(86dvh,calc(100dvh - var(--bcs-safe-t) - 18px))!important;
+    transform:none!important;z-index:170!important;border-radius:24px!important;
+  }
+  body.bcs-native #mediaPop.cinema{inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;width:auto!important;max-height:none!important;border-radius:0!important}
+  body.bcs-native .media-mini{
+    left:8px!important;right:78px!important;max-width:none!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 12px)!important;z-index:106!important;
+  }
+  body.bcs-native .webmusic{
+    padding:calc(var(--bcs-safe-t) + 8px) 8px calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 10px)!important;
+    z-index:180!important;
+  }
+  body.bcs-native #geminiPanel{
+    width:min(430px,100vw)!important;z-index:175!important;
+    padding-top:calc(var(--bcs-safe-t) + 8px)!important;
+    padding-bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 10px)!important;
+  }
+  body.bcs-native #geminiPanel[hidden]{display:none!important}
+  body.bcs-native .qa-layer{
+    padding:calc(var(--bcs-safe-t) + 10px) 10px calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 12px)!important;
+    z-index:180!important;
+  }
+
+  /* ---------- 7 · native bottom-sheet modals ---------- */
+  body.bcs-native .overlay{
+    padding:calc(var(--bcs-safe-t) + 8px) 0 0!important;
+    align-items:flex-end!important;overscroll-behavior:contain!important;
+    background:color-mix(in oklab,#000 54%,transparent)!important;
+  }
+  body.bcs-native .overlay .modal{
+    width:100%!important;max-width:none!important;margin:0!important;align-self:flex-end!important;
+    max-height:calc(100dvh - var(--bcs-safe-t) - 8px)!important;
+    border-radius:24px 24px 0 0!important;border-bottom:0!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  }
+  body.bcs-native .modal-head{
+    position:sticky!important;top:0!important;z-index:4!important;
+    padding:14px 16px 11px!important;
+    background:var(--panel)!important;border-bottom:1px solid var(--line)!important;
+  }
+  body.bcs-native .modal-body{padding:14px 16px!important;overscroll-behavior:contain!important}
+  body.bcs-native .modal-foot{padding:10px 16px calc(12px + var(--bcs-safe-b))!important}
+  body.bcs-native .modal-head .xbtn{
+    position:static!important;right:auto!important;top:auto!important;
+    margin-left:auto!important;flex:0 0 40px!important;width:40px!important;height:40px!important;
+  }
+  body.bcs-native #presentModal.overlay,body.bcs-native #embedDeckModal.overlay{padding:0!important;align-items:stretch!important}
+  body.bcs-native #presentModal .modal,body.bcs-native #embedDeckModal .embed-modal{
+    max-height:100dvh!important;height:100dvh!important;border-radius:0!important;align-self:stretch!important;
+  }
+  body.bcs-native #embedDeckModal .modal-head{padding-top:calc(12px + var(--bcs-safe-t))!important}
+  body.bcs-native #embedDeckModal .embed-body{padding-bottom:calc(10px + var(--bcs-safe-b))!important}
+  body.bcs-native #detailModal .detail-foot{
+    flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;
+    padding:10px 12px calc(10px + var(--bcs-safe-b))!important;scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+  }
+  body.bcs-native #detailModal .detail-foot::-webkit-scrollbar{display:none!important}
+  body.bcs-native #detailModal .detail-foot>*{flex:0 0 auto!important;white-space:nowrap!important;height:42px!important;min-height:42px!important}
+  body.bcs-native #detailModal .detail-foot .sp{display:none!important}
+  body.bcs-native #detailModal .detail-foot #detailEdit{order:-2}
+  body.bcs-native #detailModal .detail-foot>button:not([id]){order:-1}
+  body.bcs-native #detailModal .detail-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+  body.bcs-native #detailModal .detail-tabs::-webkit-scrollbar{display:none!important}
+
+  body.bcs-native .lock{
+    position:fixed!important;inset:0!important;z-index:500!important;display:none;
+    flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+    overflow:auto!important;min-height:100dvh!important;overscroll-behavior:contain!important;
+    padding-top:calc(18px + var(--bcs-safe-t))!important;padding-bottom:calc(18px + var(--bcs-safe-b))!important;
+  }
+  body.bcs-native .lock.on{display:flex!important}
+  body.bcs-native .lock .lock-card{margin-block:auto!important;width:100%!important;max-width:520px!important}
+  body.locked .bcs-tabbar,body.locked #bcsMobileActions,body.locked .tooldock,
+  body.locked .mob-add,body.locked .media-dock,body.locked .media-pop,body.locked .media-mini,
+  body.locked .gemini-fab,body.locked .gemini-panel,body.locked #backToTop,body.locked .storage{display:none!important}
+
+  /* ---------- 8 · floating controls ---------- */
+  body.bcs-native #backToTop{display:none!important}
+  body.bcs-native .storage{
+    left:12px!important;right:auto!important;top:auto!important;
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 12px)!important;
+    z-index:94!important;max-width:58vw!important;
+  }
+  body.bcs-native .toast,body.bcs-native #toast{
+    bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 82px)!important;
+    left:12px!important;right:12px!important;
+  }
+  body.bcs-native .bcs-brief-bar{bottom:calc(var(--bcs-tabbar-h) + var(--bcs-safe-b) + 82px)!important}
+
+  /* ---------- 9 · touch + legibility floor across every page ---------- */
+  body.bcs-native .view.on :is(button,[role="button"]):not(.bcs-tab):not(.nav-pin-toggle):not(.vd-cell){
+    min-height:38px;
+  }
+  /* dashboard hero controls were shrunk to 28px by the earlier compact pass */
+  body.bcs-native #view-dashboard .intro-cta .btn{
+    height:40px!important;min-height:40px!important;padding:0 12px!important;font-size:11px!important;
+  }
+  /* the hero CTA strip used to be a single horizontal scroller of full-width
+     buttons, so only the first was reachable. Wrap them into a tidy grid. */
+  body.bcs-native #view-dashboard .intro-cta{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    flex-wrap:wrap!important;overflow:visible!important;gap:7px!important;
+  }
+  body.bcs-native #view-dashboard .intro-cta .btn.primary{grid-column:1/-1!important;height:42px!important;min-height:42px!important}
+  body.bcs-native #view-dashboard .intro-cta .btn{
+    width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;
+    padding:0 10px!important;font-size:10.5px!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.bcs-native #view-dashboard .intro-cta .hero-cta-note{
+    grid-column:1/-1!important;font-size:10px!important;text-align:left!important;
+  }
+  body.bcs-native #view-dashboard .hero-focus{min-height:38px!important;padding:6px 9px!important;font-size:10.5px!important}
+  body.bcs-native #view-dashboard .intro-stats .istat{height:46px!important;flex:0 0 76px!important;width:76px!important}
+  body.bcs-native #view-dashboard .intro-stats .istat span{font-size:9px!important}
+  /* shared small button + icon-button floor */
+  body.bcs-native .view.on :is(.bw-btn,.bw-btn.sm,.btn.sm){min-height:38px!important;height:38px!important;padding:0 12px!important;font-size:11.5px!important}
+  body.bcs-native .view.on :is(.col-hub,#board .add,#board .fav){width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+  body.bcs-native .view.on :is(.del,.li-edit,button.del){min-width:34px!important;min-height:34px!important}
+  body.bcs-native .view.on :is(.ezb-dot){min-width:30px!important}
+  body.bcs-native .view.on :is(#addAdvisorBtn){min-width:40px!important;padding:0 10px!important}
+  body.bcs-native .view.on :is(.vd-chip){min-height:38px!important}
+  /* segmented + chip controls in the site log, page jumps and links list */
+  body.bcs-native .view.on :is(.sitelog-tabs button,.sitelog-filters button,.page-jump button,.page-jump a){
+    min-height:38px!important;padding:8px 12px!important;
+  }
+  body.bcs-native #view-links :is(button[data-linkedit],.li-edit,button.del){
+    width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+    padding:0!important;display:grid!important;place-items:center!important;font-size:12px!important;
+  }
+  body.bcs-native .view.on :is(button,[role="button"]) :is(svg){flex:none}
+  body.bcs-native .view.on :is(.btn.sm,.btn.xs){min-height:36px!important;padding:0 12px!important;font-size:11.5px!important}
+  body.bcs-native .view.on :is(.chip,.fun-chip,.tts-pill,.proj-type-chip,.proj-corr-chip,.news-pin,.vd-chip,.seg button,.viewbtn,.dtab,.tax-chip,.auc-source-btn){
+    min-height:34px!important;
+  }
+  body.bcs-native .view.on :is(input,select,textarea){max-width:100%!important}
+  body.bcs-native .view.on :is(h1,h2,h3,h4){letter-spacing:-.02em}
+  body.bcs-native .view.on :is(.sec-head,.adv-head,.panel-head){gap:8px!important}
+
+  /* fix Video Studio number inputs that sat outside 393px */
+  body.bcs-native #view-videostudio .vs-kv{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.bcs-native #view-videostudio .vs-kv>div{min-width:0!important}
+  body.bcs-native #view-videostudio .vs-kv :is(input,select,textarea),
+  body.bcs-native #view-videostudio .vs-row :is(input,select,textarea){
+    min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  }
+
+  /* ---------- 10 · keyboard open: hide chrome so inputs stay visible ---------- */
+  body.bcs-native.bcs-kbd #bcsTabBar,
+  body.bcs-native.bcs-kbd #bcsMobileActions{
+    transform:translateY(140%)!important;opacity:0!important;pointer-events:none!important;
+    transition:transform .18s ease,opacity .18s ease!important;
+  }
+  body.bcs-native.bcs-kbd main{padding-bottom:24px!important}
+  body.bcs-native.bcs-kbd .toast,body.bcs-native.bcs-kbd #toast,
+  body.bcs-native.bcs-kbd .storage,body.bcs-native.bcs-kbd .bcs-brief-bar{bottom:16px!important}
+
+  body.bcs-native.bcs-more-open,body.bcs-native.bcs-tools-open{overflow:hidden!important}
+
+  :focus-visible{outline:2px solid color-mix(in oklab,var(--gold,#C79A2E) 70%,var(--ink));outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+    body.bcs-native .view.on{animation:none!important}
+    body.bcs-native #bcsTabBar,body.bcs-native #bcsMobileActions{transition:none!important}
+  }
+}
+</style>
 <script id="bcsDigiPinJs">
 (function(){
 'use strict';
@@ -75443,11 +76078,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   'use strict';
   var MQ = window.matchMedia('(max-width:430px)');
   var HEADER_IDS = ['searchEngineBtn','bcsAskBtn','lockBtn'];
+  /* v238 — one obvious dock button. Add / Music / AI live inside the tools
+     sheet so the phone keeps a single, uncluttered floating action. */
   var BAR_ITEMS = [
-    { id:'toolDock', label:'Tools', cls:'' },
-    { id:'mobAdd', label:'Add', cls:'bcs-app-btn' },
-    { id:'mediaDock', label:'Music', cls:'' },
-    { id:'geminiFab', label:'AI', cls:'bcs-app-btn' }
+    { id:'toolDock', label:'Tools', cls:'' }
   ];
   var SECONDARY = [
     { id:'exportBtn', label:'Backup' },
@@ -75460,9 +76094,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     { id:'reminderBellBtn', label:'Alerts' }
   ];
   var QUICK_EXTRA = [
-    { id:'addProjectTop', label:'Add' },
-    { id:'qaTrigger', label:'Quick' },
-    { id:'bcsDeckBtn', label:'Deck' }
+    { id:'addProjectTop', label:'Project' },
+    { id:'qaTrigger', label:'Search' },
+    { id:'bcsDeckBtn', label:'Deck' },
+    { id:'mobAdd', label:'Quick add' },
+    { id:'mediaFab', label:'Music' },
+    { id:'geminiFab', label:'AI' }
   ];
   var quick = null, bar = null, moved = [], secondaryMoved = [], quickExtraMoved = [], deskWrap = null, quickWrap = null, appliedPhone = false;
   var pagesPanel = null, pagesClose = null, pagesParent = null, pagesNext = null;
@@ -75735,7 +76372,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       mountBar();
       mountQuickTools();
       mountPagesSheet();
-      mountPageNav();
       mountDeskControls();
       collapseDockForPhone();
       forceHbtnsVisible();
@@ -75765,6 +76401,256 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var d = document.getElementById('toolDock');
     if(d && !d.classList.contains('collapsed')) d.classList.add('collapsed');
   }, false);
+})();
+</script>
+<script id="bcsMobileV238Js">
+/* =====================================================================
+   BCS MOBILE V238 — app-shell behaviour
+   · contextual app-bar title for the page you are on
+   · recently opened pages inside the More navigator
+   · keyboard-aware chrome, haptic tab feedback, tap-active-tab to top
+   · body scroll lock while More / Tools sheets are open
+   · tap outside (or Esc) dismisses the tools sheet
+   Nothing here touches data, sync, auth, links or embed behaviour.
+   ===================================================================== */
+(function(){
+  'use strict';
+  if(window.__bcsMobileV238) return;
+  var MQ = window.matchMedia('(max-width:430px)');
+  var RECENT_KEY = 'bcs_mobile_recents_v1';
+  var MAX_RECENT = 6;
+  var goHooked = false, moreWasOpen = false;
+  var recentsEl = null;
+
+  function q(sel, root){ try{ return (root || document).querySelector(sel); }catch(e){ return null; } }
+  function qa(sel, root){ try{ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }catch(e){ return []; } }
+  function phone(){ return MQ.matches; }
+  function currentView(){
+    var v = q('.view.on');
+    var id = v && v.id ? v.id.replace(/^view-/, '') : '';
+    return id || (document.body.dataset.page || 'dashboard');
+  }
+  function labels(){
+    var map = {};
+    qa('#navMorePanel button[data-view], #nav > button[data-view]').forEach(function(b){
+      var v = b.getAttribute('data-view'); if(!v || map[v]) return;
+      var lbl = b.querySelector('.nav-pin-txt, .nav-lbl');
+      var text = lbl ? lbl.textContent.trim() : (b.getAttribute('aria-label') || '').trim();
+      if(text) map[v] = text;
+    });
+    return map;
+  }
+
+  /* ---------- contextual app-bar title ---------- */
+  function syncTitle(){
+    if(!phone()) return;
+    var brand = q('.hwrap-top .brand');
+    if(!brand) return;
+    var h1 = brand.querySelector('h1'), p = brand.querySelector('p');
+    if(!h1 || !p) return;
+    if(!h1.dataset.bcsOrig) h1.dataset.bcsOrig = h1.textContent;
+    if(!p.dataset.bcsOrig) p.dataset.bcsOrig = p.textContent;
+    var v = currentView();
+    var map = labels();
+    var title = map[v] || (v ? v.charAt(0).toUpperCase() + v.slice(1) : 'BCS Desk');
+    if(h1.textContent !== title){ h1.textContent = title; h1.title = title; }
+    if(p.textContent !== 'BCS Desk · Jaipur') p.textContent = 'BCS Desk · Jaipur';
+  }
+  function restoreTitle(){
+    var brand = q('.hwrap-top .brand');
+    if(!brand) return;
+    var h1 = brand.querySelector('h1'), p = brand.querySelector('p');
+    if(h1 && h1.dataset.bcsOrig){ h1.textContent = h1.dataset.bcsOrig; h1.removeAttribute('title'); }
+    if(p && p.dataset.bcsOrig) p.textContent = p.dataset.bcsOrig;
+  }
+
+  /* ---------- recently opened pages ---------- */
+  function readRecents(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(function(x){ return typeof x === 'string' && x; }).slice(0, MAX_RECENT) : [];
+    }catch(e){ return []; }
+  }
+  function writeRecents(list){
+    try{ localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, MAX_RECENT))); }catch(e){}
+  }
+  function recordRecent(v){
+    if(!v || v === 'dashboard') return;
+    var list = readRecents().filter(function(x){ return x !== v; });
+    list.unshift(v);
+    writeRecents(list);
+    renderRecents();
+  }
+  function renderRecents(){
+    var panel = q('#navMorePanel');
+    if(!panel) return;
+    if(!recentsEl || !recentsEl.parentNode){
+      recentsEl = document.createElement('div');
+      recentsEl.className = 'bcs-more-recents-wrap';
+      recentsEl.id = 'bcsMoreRecents';
+      recentsEl.hidden = true;
+      var search = q('#navPageSearch', panel);
+      if(search && search.parentNode === panel) panel.insertBefore(recentsEl, search.nextSibling);
+      else panel.insertBefore(recentsEl, panel.firstChild);
+    }
+    var map = labels();
+    var views = readRecents().filter(function(v){ return map[v] || q('#navMorePanel [data-view="' + v + '"]'); });
+    recentsEl.innerHTML = '';
+    if(!views.length){ recentsEl.hidden = true; return; }
+    var lbl = document.createElement('div');
+    lbl.className = 'bcs-more-recents-lbl';
+    lbl.textContent = 'Recently opened';
+    recentsEl.appendChild(lbl);
+    var row = document.createElement('div');
+    row.className = 'bcs-more-recents';
+    views.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-recent-view', v);
+      b.textContent = map[v] || v;
+      row.appendChild(b);
+    });
+    recentsEl.appendChild(row);
+    recentsEl.hidden = false;
+  }
+
+  /* ---------- sheet state + body scroll lock ---------- */
+  function syncSheetState(){
+    var panel = q('#navMorePanel');
+    var moreOpen = !!(panel && !panel.hidden);
+    if(moreOpen && !moreWasOpen) renderRecents();
+    moreWasOpen = moreOpen;
+    document.body.classList.toggle('bcs-more-open', moreOpen && phone());
+    var dock = q('#toolDock');
+    var toolsOpen = !!(dock && !dock.classList.contains('collapsed'));
+    document.body.classList.toggle('bcs-tools-open', toolsOpen && phone());
+    var t = q('#dockToggle');
+    if(t && phone()) t.setAttribute('aria-label', toolsOpen ? 'Close tools' : 'Tools — quick actions');
+  }
+  function collapseDock(){
+    var d = q('#toolDock');
+    if(d && !d.classList.contains('collapsed')) d.classList.add('collapsed');
+    syncSheetState();
+  }
+
+  /* ---------- keyboard-aware chrome ---------- */
+  function isField(el){
+    if(!el || !el.tagName) return false;
+    var t = el.tagName;
+    return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || el.isContentEditable === true;
+  }
+  document.addEventListener('focusin', function(e){
+    if(phone() && isField(e.target)) document.body.classList.add('bcs-kbd');
+  }, true);
+  document.addEventListener('focusout', function(){
+    setTimeout(function(){
+      if(phone() && !isField(document.activeElement)) document.body.classList.remove('bcs-kbd');
+    }, 90);
+  }, true);
+
+  /* ---------- navigation hook ---------- */
+  function hookGo(){
+    if(goHooked || typeof window.go !== 'function') return;
+    var original = window.go;
+    window.go = function(view){
+      var result;
+      try{ result = original.apply(this, arguments); }
+      finally{
+        var active = currentView();
+        syncTitle();
+        if(view && active === view) recordRecent(active);
+        syncSheetState();
+      }
+      return result;
+    };
+    goHooked = true;
+  }
+
+  /* ---------- interactions ---------- */
+  function haptic(){ try{ if(navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(8); }catch(e){} }
+
+  document.addEventListener('click', function(e){
+    if(!phone() || !e.target || !e.target.closest) return;
+
+    var recent = e.target.closest('[data-recent-view]');
+    if(recent){
+      e.preventDefault();
+      haptic();
+      var v = recent.getAttribute('data-recent-view');
+      try{ go(v); }catch(err){}
+      try{ bcsNavMoreClose(); }catch(err){}
+      return;
+    }
+
+    var tab = e.target.closest('#nav > .bcs-tab[data-view]');
+    if(tab){
+      haptic();
+      if(tab.getAttribute('data-view') === currentView()){
+        try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(err){ window.scrollTo(0,0); }
+        var main = document.getElementById('mainContent');
+        if(main) main.scrollTop = 0;
+      }
+      return;
+    }
+
+    if(e.target.closest('#navMoreBtn, #dockToggle')) haptic();
+
+    var dock = q('#toolDock');
+    if(dock && !dock.classList.contains('collapsed')){
+      if(!e.target.closest('#toolDock')) collapseDock();
+      else if(e.target.closest('.bcs-quick-tools button, .bcs-desk-controls button')){
+        setTimeout(collapseDock, 120);
+      }
+    }
+  }, false);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' || !phone()) return;
+    var dock = q('#toolDock');
+    if(dock && !dock.classList.contains('collapsed')) collapseDock();
+  });
+
+  var pageSearch = document.getElementById('navPageSearch');
+  if(pageSearch) pageSearch.addEventListener('input', function(){
+    if(recentsEl) recentsEl.hidden = !!(pageSearch.value || '').trim();
+  });
+
+  /* ---------- observers ---------- */
+  try{
+    var panel = q('#navMorePanel');
+    if(panel) new MutationObserver(function(){ syncSheetState(); }).observe(panel, { attributes:true, attributeFilter:['hidden'] });
+    var dockEl = q('#toolDock');
+    if(dockEl) new MutationObserver(function(){ syncSheetState(); }).observe(dockEl, { attributes:true, attributeFilter:['class'] });
+    new MutationObserver(function(){
+      if(phone()){ syncTitle(); syncSheetState(); }
+    }).observe(document.body, { attributes:true, attributeFilter:['data-page','class'] });
+  }catch(e){}
+
+  function apply(){
+    if(phone()){
+      hookGo();
+      syncTitle();
+      renderRecents();
+      syncSheetState();
+    }else{
+      document.body.classList.remove('bcs-more-open', 'bcs-tools-open', 'bcs-kbd');
+      restoreTitle();
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once:true });
+  else apply();
+  if(MQ.addEventListener) MQ.addEventListener('change', apply);
+  else if(MQ.addListener) MQ.addListener(apply);
+  window.addEventListener('resize', function(){
+    clearTimeout(window.__bcsV238T);
+    window.__bcsV238T = setTimeout(apply, 150);
+  }, { passive:true });
+
+  setTimeout(apply, 320);
+  setTimeout(hookGo, 900);
+
+  window.__bcsMobileV238 = { apply:apply, syncTitle:syncTitle, renderRecents:renderRecents };
 })();
 </script>
 <script id="bcsReelDmJs">
