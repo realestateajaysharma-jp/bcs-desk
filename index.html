@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v240">
-<!-- BCS DESK BUILD bcs-desk-v240 · advisory-led consultancy design + iPhone 15 Pro app shell · v240 usable desk: live desk report card with real KPIs + attention queue + brief/CSV export, universal ⌘K launcher across every page/project/client/lead/plot/link/news, quick-action FAB sheet with current-page actions, mobile dashboard jump bar, tap-target + density polish · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v241">
+<!-- BCS DESK BUILD bcs-desk-v241 · page-wise desk tools: every one of 35 pages gets an injected action bar + tools sheet with 5+ real actions (CSV export, copy summary, saved views, reminders, search jump plus page-specific match/funnel/scan/convert/generator tools), local-first saved views + page notes, real record browser with live search, zero dead buttons · v240 advisory-led consultancy design + iPhone 15 Pro app shell · v240 usable desk: live desk report card with real KPIs + attention queue + brief/CSV export, universal ⌘K launcher across every page/project/client/lead/plot/link/news, quick-action FAB sheet with current-page actions, mobile dashboard jump bar, tap-target + density polish · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78311,7 +78311,7 @@ body.bcs-native:has(.overlay.on) #bcsFab240{opacity:0;pointer-events:none;transf
     if(items.length)items.forEach(function(it,i){L.push((i+1)+'. ['+it.kind+'] '+it.title+' — '+it.sub);});
     else L.push('· Queue clear.');
     L.push('');
-    L.push('Generated on-device by BCS Desk · bcs-desk-v240');
+    L.push('Generated on-device by BCS Desk · bcs-desk-v241');
     return L.join('\n');
   }
   function exportBrief(){
@@ -78734,6 +78734,2673 @@ body.bcs-native:has(.overlay.on) #bcsFab240{opacity:0;pointer-events:none;transf
   else boot();
 
   window.BCS_DESK240={render:renderDesk,openPalette:openPalette,brief:briefText,quick:quickAdd,version:'240'};
+})();
+</script>
+
+<style id="bcsDesk241Css">
+/* ============================================================
+   v241 — page-by-page desk tools (real actions, local-first)
+   Appended after all existing CSS. Nothing above is modified.
+   ============================================================ */
+.p241-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;
+  margin:10px 0 12px;padding:8px 10px;border:1px solid var(--line2,var(--line));
+  border-radius:14px;background:color-mix(in oklab,var(--panel,#fff) 94%,transparent);
+}
+.p241-bar .p241-insight{
+  flex:1 1 220px;min-width:0;font:600 11px/1.4 'DM Sans',sans-serif;color:var(--mut);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.p241-bar .p241-insight b{color:var(--ink);font-weight:800}
+.p241-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+  min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line2,var(--line));
+  background:var(--panel,#fff);color:var(--ink2,var(--ink));font:750 11px/1 'DM Sans',sans-serif;
+  cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.p241-btn:hover{border-color:color-mix(in oklab,var(--gold) 42%,var(--line));color:var(--ink);background:color-mix(in oklab,var(--gold) 8%,var(--panel,#fff))}
+.p241-btn:active{transform:scale(.96)}
+.p241-btn.pri{border-color:color-mix(in oklab,var(--gold) 48%,var(--line));background:color-mix(in oklab,var(--gold) 10%,var(--panel,#fff));color:var(--ink)}
+.p241-btn b{font-size:13px;line-height:1;color:var(--gold)}
+
+#p241Modal.overlay{padding:3vh 14px;align-items:flex-start;justify-content:center}
+#p241Modal .p241-modal{
+  width:min(760px,100%);max-height:92dvh;display:flex;flex-direction:column;
+  border-radius:18px;border:1px solid var(--line);background:var(--panel,#fff);
+  box-shadow:0 30px 80px -30px rgba(20,26,20,.5);overflow:hidden;
+}
+.p241-head{display:flex;align-items:flex-start;gap:10px;padding:13px 15px 10px;border-bottom:1px solid var(--line2,var(--line));flex:none}
+.p241-head-t{min-width:0;flex:1}
+.p241-kicker{display:block;font:800 9px/1.3 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.p241-head h3{margin:2px 0 0;font:600 19px/1.2 'Fraunces',serif;color:var(--ink)}
+.p241-head p{margin:2px 0 0;font-size:11px;line-height:1.4;color:var(--mut)}
+.p241-x{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.p241-x:hover{background:color-mix(in oklab,var(--gold) 8%,var(--panel,#fff))}
+.p241-tabs{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line2,var(--line));overflow-x:auto;scrollbar-width:none;flex:none}
+.p241-tabs::-webkit-scrollbar{display:none}
+.p241-tab{flex:none;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--mut);font:750 11px/1 'DM Sans',sans-serif;cursor:pointer}
+.p241-tab:hover{color:var(--ink);background:color-mix(in oklab,var(--gold) 6%,transparent)}
+.p241-tab.on{border-color:color-mix(in oklab,var(--gold) 40%,var(--line));background:color-mix(in oklab,var(--gold) 10%,var(--panel,#fff));color:var(--ink)}
+.p241-body{padding:12px 14px 16px;overflow:auto;overscroll-behavior:contain;min-height:160px}
+.p241-sec{font:800 9.5px/1.3 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:2px 2px 7px}
+.p241-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.p241-tool{
+  display:flex;align-items:flex-start;gap:8px;min-height:52px;padding:8px 9px;border-radius:11px;
+  border:1px solid var(--line2,var(--line));background:color-mix(in oklab,var(--panel,#fff) 96%,transparent);
+  text-align:left;cursor:pointer;transition:.15s;min-width:0;
+}
+.p241-tool:hover{border-color:color-mix(in oklab,var(--gold) 38%,var(--line));background:color-mix(in oklab,var(--gold) 6%,var(--panel,#fff))}
+.p241-tool:active{transform:scale(.985)}
+.p241-tool i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;background:color-mix(in oklab,var(--gold) 12%,transparent);color:var(--gold)}
+.p241-tool span{min-width:0;flex:1}
+.p241-tool b{display:block;font:750 11.5px/1.3 'DM Sans',sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.p241-tool small{display:block;font-size:10px;line-height:1.35;color:var(--mut);margin-top:1px;overflow-wrap:anywhere}
+.p241-row{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:6px 8px;border-radius:10px;
+  border:1px solid transparent;background:transparent;text-align:left;cursor:pointer;
+}
+.p241-row:hover{background:color-mix(in oklab,var(--gold) 6%,var(--panel,#fff));border-color:var(--line2,var(--line))}
+.p241-row .p241-ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:color-mix(in oklab,var(--gold) 12%,transparent);color:var(--gold)}
+.p241-row .p241-c{flex:1;min-width:0}
+.p241-row b{display:block;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p241-row small{display:block;font-size:10.5px;line-height:1.35;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p241-row em{flex:none;font-style:normal;font:800 9.5px/1 'DM Sans',sans-serif;letter-spacing:.04em;color:var(--gold);text-transform:uppercase}
+.p241-empty{padding:14px 6px;text-align:center;font-size:11.5px;line-height:1.5;color:var(--mut)}
+.p241-search{display:flex;gap:6px;margin-bottom:8px}
+.p241-search input{flex:1;min-width:0;min-height:38px;padding:0 11px;border-radius:9px;border:1px solid var(--line2,var(--line));background:color-mix(in oklab,var(--panel,#fff) 96%,transparent);color:var(--ink);font:500 12px/1 'DM Sans',sans-serif}
+.p241-list{display:grid;gap:3px}
+.p241-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin:0 0 9px}
+.p241-stat div{padding:8px 9px;border:1px solid var(--line2,var(--line));border-radius:10px;background:color-mix(in oklab,var(--panel,#fff) 96%,transparent);min-width:0}
+.p241-stat b{display:block;font:600 16px/1.1 'Fraunces',serif;color:var(--ink);overflow-wrap:anywhere}
+.p241-stat span{display:block;font-size:9.5px;color:var(--mut);margin-top:1px}
+.p241-note{width:100%;min-height:120px;padding:10px;border-radius:10px;border:1px solid var(--line2,var(--line));background:color-mix(in oklab,var(--panel,#fff) 96%,transparent);color:var(--ink);font:500 12px/1.5 'DM Sans',sans-serif;resize:vertical}
+.p241-save{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.p241-pre{white-space:pre-wrap;font:500 11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2,var(--ink));background:color-mix(in oklab,var(--gold) 5%,transparent);border:1px solid var(--line2,var(--line));border-radius:10px;padding:10px;max-height:46dvh;overflow:auto}
+.p241-chiprow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.p241-chip{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--mut);font:700 10.5px/1 'DM Sans',sans-serif;cursor:pointer}
+.p241-chip.on{border-color:color-mix(in oklab,var(--gold) 44%,var(--line));background:color-mix(in oklab,var(--gold) 10%,var(--panel,#fff));color:var(--ink)}
+.p241-back{min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--mut);font:700 10.5px/1 'DM Sans',sans-serif;cursor:pointer;margin-bottom:8px}
+.p241-back:hover{color:var(--ink)}
+.p241-mono{font-size:10px;color:var(--mut)}
+@media (max-width:430px){
+  body.bcs-native .p241-bar{
+    margin:8px 10px 10px;padding:7px 8px;border-radius:12px;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  body.bcs-native .p241-bar::-webkit-scrollbar{display:none}
+  body.bcs-native .p241-bar .p241-insight{display:none}
+  body.bcs-native .p241-btn{min-height:36px;padding:0 11px}
+  body.bcs-native #p241Modal.overlay{padding:0!important;align-items:flex-end!important}
+  body.bcs-native #p241Modal .p241-modal{
+    width:100%;max-height:90dvh;border-radius:20px 20px 0 0;border:0;
+    padding-bottom:calc(var(--bcs-safe-b,0px) + 4px);
+  }
+  body.bcs-native .p241-tools{grid-template-columns:1fr}
+  body.bcs-native .p241-tool{min-height:54px}
+  body.bcs-native .p241-row{min-height:48px}
+  body.bcs-native .p241-tab{min-height:36px}
+  body.bcs-native .p241-x{width:38px;height:38px}
+}
+</style>
+<script id="bcsDesk241Js">
+(function(){
+  'use strict';
+  var V='241';
+  var q=function(s,r){return (r||document).querySelector(s);};
+  var qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  function H(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function D(){try{return (typeof db!=='undefined'&&db)?db:null;}catch(e){return null;}}
+  function A(k){
+    var d=D(); if(!d) return [];
+    if(k==='leads') return ((d.leadgen||{}).leads)||[];
+    if(k==='todos') return d.todos||[];
+    if(k==='auctionDesk') return (d.auctionDesk&&d.auctionDesk.items)||[];
+    return Array.isArray(d[k])?d[k]:[];
+  }
+  function saveNow(){try{save();}catch(e){}}
+  function refresh(){try{render();}catch(e){}}
+  function goV(v){try{go(v);}catch(e){}}
+  function T(m,e){try{toast(m,!!e);}catch(err){}}
+  function safe(fn,fb){try{return fn();}catch(e){return fb;} }
+  function nid(){return 'p241-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);}
+  function num(v){v=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(v)?v:0;}
+  function money(v){v=num(v);if(!v)return '—';if(v>=10000000)return '₹'+(v/10000000).toFixed(2)+' Cr';if(v>=100000)return '₹'+(v/100000).toFixed(1)+' L';return '₹'+Math.round(v).toLocaleString('en-IN');}
+  function iso(v){if(!v)return '';var s=String(v);if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);var d=new Date(v);return isNaN(d)?'':d.toISOString().slice(0,10);}
+  function today(){try{return todayISO();}catch(e){return new Date().toISOString().slice(0,10);}}
+  function addDays(v,n){var d=new Date(String(v||today())+'T00:00:00');if(isNaN(d))d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+  function ageDays(v){var d=new Date(String(v||'')+'T00:00:00');if(isNaN(d))return 0;return Math.floor((Date.now()-d.getTime())/86400000);}
+  function digits(v){return String(v==null?'':v).replace(/\D/g,'');}
+  function phoneC(v){var x=digits(v);if(!x)return '';if(x.length===10)return '91'+x;if(x.length===11&&x.charAt(0)==='0')return '91'+x.slice(1);if(x.length===12&&x.slice(0,2)==='91')return x;return '';}
+  function wa(phone,text){var p=phoneC(phone);if(!p)return '';return 'https://wa.me/'+p+(text?('?text='+encodeURIComponent(text)):'');}
+  function openWa(phone,text){var u=wa(phone,text);if(!u){T('Phone number save nahi hai',true);return;}safe(function(){window.open(u,'_blank','noopener');});}
+  function copyText(txt,okMsg){
+    var done=function(){T(okMsg||'Copy ho gaya');};
+    safe(function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fb);return;}
+      fb();
+    });
+    function fb(){
+      safe(function(){
+        var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();
+      });
+    }
+  }
+  function loadNotes(){return safe(function(){return JSON.parse(localStorage.getItem('bcs_p241_notes')||'{}');},{})||{};}
+  function saveNotes(o){safe(function(){localStorage.setItem('bcs_p241_notes',JSON.stringify(o));});}
+  function loadViews(){return safe(function(){return JSON.parse(localStorage.getItem('bcs_p241_views')||'[]');},[])||[];}
+  function saveViews(o){safe(function(){localStorage.setItem('bcs_p241_views',JSON.stringify(o.slice(0,60)));});}
+  function localGet(k,fb){return safe(function(){var v=localStorage.getItem(k);return v?JSON.parse(v):fb;},fb);}
+  function localSet(k,v){safe(function(){localStorage.setItem(k,JSON.stringify(v));});}
+  function dlText(name,text){
+    safe(function(){
+      var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},1200);
+      T('File downloaded');
+    },T('Download failed',true));
+  }
+  function csv(rows,name){safe(function(){csvDownload(rows,name);T('CSV download shuru ho gaya');});}
+  function stageLabel(id){return safe(function(){return (DEAL_STAGES||{})[id]||id;},id);}
+  function dealArr(){return A('pipeline');}
+  function dealPaidSafe(d){return safe(function(){return dealPaid(d);},num(d.paid));}
+  function dealPendSafe(d){return safe(function(){return dealPending(d);},Math.max(0,num(d.dealValue)-num(d.paid)));}
+  function dealTitle(d){return safe(function(){return dealLabel(d);},d.projectName||d.code||'Sale');}
+  function dealClient(d){return safe(function(){return dealClientLabel(d);},d.clientName||'—');}
+  function clientName(c){return c.name||c.phone||'Client';}
+  function projectName(p){return p.name||'Project';}
+
+  /* ---------------- page metadata ---------------- */
+  function currentView(){
+    var v=document.querySelector('section.view.on');
+    return v?(v.id||'').replace(/^view-/,''):'dashboard';
+  }
+  function viewEl(v){return document.getElementById('view-'+(v||currentView()));}
+  function pageLabel(v){v=v||currentView();var c=PG[v];return c?c.label:(v||'page');}
+
+  var PG={};
+  function cfg(){return PG[currentView()]||{};}
+
+  /* ---------------- generic helpers ---------------- */
+  function biggestTable(v){
+    var best=null,n=0;
+    qa('table',v||viewEl()).forEach(function(t){
+      if(t.offsetParent===null)return;
+      var c=t.querySelectorAll('tr').length;
+      if(c>n){n=c;best=t;}
+    });
+    return best;
+  }
+  function tableRows(t){
+    if(!t)return [];
+    return qa('tr',t).map(function(tr){
+      return qa('th,td',tr).map(function(c){return String(c.innerText||'').replace(/\s+/g,' ').trim();});
+    }).filter(function(r){return r.some(Boolean);});
+  }
+  function viewRows(){
+    var c=cfg(),v=viewEl();
+    if(c.rows)return safe(c.rows,[])||[];
+    if(c.coll){
+      var items=A(c.coll);
+      var fields=c.fields||['name'];
+      var out=[['Record'].concat(fields.map(function(f){return c.fieldLabels&&c.fieldLabels[f]||f;}))];
+      items.forEach(function(it){
+        out.push([(c.name?c.name(it):'')].concat(fields.map(function(f){
+          var x=it[f];if(Array.isArray(x))x=x.join(' / ');
+          return x==null?'':String(x);
+        })));
+      });
+      return out;
+    }
+    var rows=tableRows(biggestTable(v));
+    return rows.length?rows:[['Page','Records'],['Page',pageLabel()],['Count',String(A(c.coll||'').length||0)]];
+  }
+  function exportPage(){
+    var rows=viewRows();
+    if(!rows.length){T('Is page par export ke liye data nahi',true);return;}
+    rows=rows.slice();
+    rows.unshift(['BCS Desk · '+pageLabel()+' · '+today()]);
+    csv(rows,'bcs-'+currentView()+'-'+today()+'.csv');
+  }
+  function pageSummary(){
+    var c=cfg(),v=viewEl(),L=[];
+    L.push('BCS DESK · '+pageLabel().toUpperCase());
+    L.push(today());
+    if(c.insight)L.push(insightOf(c));
+    L.push('');
+    qa('h2,h3,h4',v).forEach(function(el){
+      var t=String(el.innerText||'').replace(/\s+/g,' ').trim();
+      if(t&&t.length<90&&L.indexOf('## '+t)<0)L.push('## '+t);
+    });
+    var rows=viewRows();
+    rows.slice(0,24).forEach(function(r){L.push('· '+r.join(' | '));});
+    L.push('');
+    L.push('Generated on-device · bcs-desk-v241');
+    return L.join('\n');
+  }
+  function remindPage(){
+    var c=cfg(),title='Follow up · '+pageLabel()+' desk';
+    safe(function(){
+      db.todos.push({id:'td'+Date.now().toString(36),date:addDays(today(),1),title:title,time:'10:00',note:'Auto reminder from '+pageLabel()+' page tools',priority:'normal',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});
+      save();T('Reminder kal 10:00 ke liye add ho gaya');
+    },T('Reminder add nahi hua',true));
+  }
+  function duplicates(fields,key){
+    var items=A(key);
+    var map={},groups=[];
+    items.forEach(function(it){
+      var k=fields.map(function(f){return String(it[f]||'').trim().toLowerCase();}).filter(Boolean).join('|');
+      if(!k)return;
+      if(!map[k]){map[k]=[];groups.push(map[k]);}
+      map[k].push(it);
+    });
+    return groups.filter(function(g){return g.length>1;});
+  }
+  function completeness(fields,key){
+    return A(key).map(function(it){
+      var miss=fields.filter(function(f){return !String(it[f]==null?'':it[f]).trim();});
+      return {it:it,miss:miss,pct:Math.round(((fields.length-miss.length)/Math.max(1,fields.length))*100)};
+    }).sort(function(a,b){return a.pct-b.pct;});
+  }
+  function searchFocus(){
+    var v=viewEl();
+    var inp=q('input[type="search"],input[placeholder*="Search"],input[placeholder*="search"],input[id*="Search"],input[id*="search"]',v);
+    if(inp){inp.focus();safe(function(){inp.select();});inp.scrollIntoView({block:'center',behavior:'smooth'});T('Search box focus ho gaya');}
+    else T('Is page par search box nahi hai',true);
+  }
+  function captureView(){
+    var v=viewEl(),o={};
+    qa('input[id],select[id],textarea[id]',v).forEach(function(el){
+      if(el.type==='checkbox'||el.type==='radio'){o[el.id]={t:'c',v:!!el.checked};return;}
+      o[el.id]={t:'v',v:el.value};
+    });
+    return o;
+  }
+  function applyView(o){
+    Object.keys(o||{}).forEach(function(id){
+      var el=document.getElementById(id);if(!el)return;
+      var x=o[id];
+      if(x.t==='c'){el.checked=!!x.v;}else{el.value=x.v;}
+      try{el.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){}
+      try{el.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}
+    });
+    refresh();
+    T('Saved view apply ho gaya');
+  }
+  function saveCurrentView(){
+    var v=currentView(),st=captureView(),views=loadViews();
+    var label=pageLabel()+' · '+new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    views.unshift({id:nid(),view:v,label:label,data:st,at:Date.now()});
+    saveViews(views);
+    T('View saved — Saved tab me milega');
+  }
+
+  /* ---------------- panel shell ---------------- */
+  var st={tab:'tools',list:null,text:null};
+  function panelEl(){return document.getElementById('p241Modal');}
+  function injectPanel(){
+    if(panelEl())return;
+    var ov=document.createElement('div');
+    ov.className='overlay';ov.id='p241Modal';
+    ov.innerHTML='<div class="p241-modal" role="dialog" aria-modal="true" aria-label="Page tools">'+
+      '<div class="p241-head"><div class="p241-head-t"><span class="p241-kicker">BCS · page tools</span><h3 id="p241Title">Page tools</h3><p id="p241Sub">Har page ke real actions</p></div><button type="button" class="p241-x" data-p241="close" aria-label="Close">✕</button></div>'+
+      '<div class="p241-tabs" id="p241Tabs">'+
+        '<button type="button" class="p241-tab" data-p241tab="tools">Tools</button>'+
+        '<button type="button" class="p241-tab" data-p241tab="records">Records</button>'+
+        '<button type="button" class="p241-tab" data-p241tab="saved">Saved views</button>'+
+        '<button type="button" class="p241-tab" data-p241tab="note">Note</button>'+
+      '</div>'+
+      '<div class="p241-body" id="p241Body"></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',function(e){if(e.target===ov)safe(function(){closeModal('p241Modal');});});
+  }
+  function openPanel(tab){
+    injectPanel();
+    st.tab=tab||'tools';st.list=null;st.text=null;
+    paintPanel();
+    safe(function(){showOverlay('p241Modal');});
+  }
+  function paintPanel(){
+    var ov=panelEl();if(!ov)return;
+    var c=cfg(),v=currentView();
+    var title=q('#p241Title',ov),sub=q('#p241Sub',ov);
+    if(title)title.textContent=pageLabel(v)+' tools';
+    if(sub)sub.innerHTML=insightOf(c)||'Is page ke real actions — bina kisi fake button ke.';
+    qa('.p241-tab',ov).forEach(function(b){b.classList.toggle('on',b.dataset.p241tab===st.tab);});
+    var body=q('#p241Body',ov);if(!body)return;
+    if(st.text){body.innerHTML=renderText();return;}
+    if(st.list){body.innerHTML=renderList();return;}
+    if(st.tab==='tools')body.innerHTML=renderTools(c);
+    else if(st.tab==='records')body.innerHTML=renderRecords(c);
+    else if(st.tab==='saved')body.innerHTML=renderSaved();
+    else body.innerHTML=renderNote();
+    if(st.tab==='records')bindRecordSearch();
+  }
+  function tool(idx,i,t,d){return '<button type="button" class="p241-tool" data-p241tool="'+idx+'"><i>'+i+'</i><span><b>'+H(t)+'</b><small>'+H(d)+'</small></span></button>';}
+  function renderTools(c){
+    var v=currentView();
+    var tools=(c.tools?c.tools():[]).concat([
+      {i:'⬇',t:'Export page data',d:'CSV · current page records',fn:exportPage},
+      {i:'⧉',t:'Copy page summary',d:'Ready to paste in WhatsApp',fn:function(){copyText(pageSummary(),'Page summary copied');}},
+      {i:'☆',t:'Save this view',d:'Filters + inputs save karein',fn:saveCurrentView},
+      {i:'⏰',t:'Remind me tomorrow',d:'Task ban jayega day plan me',fn:remindPage},
+      {i:'⌕',t:'Jump to search',d:'Page ka search box focus',fn:searchFocus}
+    ]);
+    var out='<div class="p241-sec">Is page ke tools · '+H(pageLabel(v))+'</div><div class="p241-tools">';
+    out+=tools.map(function(x,idx){return tool(idx,x.i,x.t,x.d);}).join('');
+    out+='</div>';
+    out+='<div class="p241-sec" style="margin-top:14px">Page state</div>'+stateStrip(v);
+    return out;
+  }
+  function stateStrip(v){
+    var c=PG[v]||{};
+    if(!c.coll)return '<div class="p241-mono">Note aur saved views is page ke saath local store hote hain.</div>';
+    var items=A(c.coll);
+    return '<div class="p241-stat"><div><b>'+items.length+'</b><span>total records</span></div>'+
+      '<div><b>'+items.filter(function(x){return c.date&&c.date(x);}).length+'</b><span>with date</span></div>'+
+      '<div><b>'+items.filter(function(x){return c.status&&c.status(x);}).length+'</b><span>with status</span></div></div>';
+  }
+  function renderRecords(c){
+    if(!c.coll)return '<div class="p241-empty">Is page ka koi collection nahi — Tools tab use karein.</div>';
+    var items=A(c.coll).slice();
+    var out='<div class="p241-search"><input id="p241RecSearch" placeholder="Search records…" autocomplete="off"></div><div class="p241-list" id="p241RecList">'+recordRows(items,c)+'</div>';
+    return out;
+  }
+  function recordRows(items,c){
+    if(!items.length)return '<div class="p241-empty">Abhi koi record nahi. Pehla record add karein.</div>';
+    return items.slice(0,80).map(function(it,i){
+      var t=c.name?c.name(it):(it.title||it.name||'Record');
+      var s=c.sub?c.sub(it):'';
+      return '<button type="button" class="p241-row" data-p241rec="'+A(c.coll).indexOf(it)+'"><span class="p241-ic">'+H(c.icon||'•')+'</span><span class="p241-c"><b>'+H(t)+'</b><small>'+H(s)+'</small></span><em>Open</em></button>';
+    }).join('');
+  }
+  function bindRecordSearch(){
+    var inp=document.getElementById('p241RecSearch');
+    if(!inp)return;
+    inp.addEventListener('input',function(){
+      var c=cfg(),qtext=inp.value.trim().toLowerCase();
+      var items=A(c.coll).filter(function(it){
+        if(!qtext)return true;
+        var hay=((c.name?c.name(it):'')+' '+(c.sub?c.sub(it):'')+' '+JSON.stringify(it)).toLowerCase();
+        return hay.indexOf(qtext)>-1;
+      });
+      var box=document.getElementById('p241RecList');
+      if(box)box.innerHTML=recordRows(items,c);
+    });
+  }
+  function renderSaved(){
+    var views=loadViews().filter(function(x){return x.view===currentView();});
+    var out='<div class="p241-sec">Saved views · '+H(pageLabel())+'</div>';
+    if(!views.length)out+='<div class="p241-empty">Abhi koi view save nahi. Filters lagao, phir "Save this view".</div>';
+    else out+='<div class="p241-list">'+views.map(function(x,i){
+      return '<div class="p241-row" style="cursor:default"><span class="p241-ic">☆</span><span class="p241-c"><b>'+H(x.label)+'</b><small>'+new Date(x.at).toLocaleString('en-IN')+'</small></span>'+
+        '<button type="button" class="p241-btn" data-p241view="'+i+'" style="min-height:30px;padding:0 8px">Apply</button>'+
+        '<button type="button" class="p241-btn" data-p241viewdel="'+i+'" style="min-height:30px;padding:0 8px">✕</button></div>';
+    }).join('')+'</div>';
+    out+='<div class="p241-save"><button type="button" class="p241-btn pri" data-p241="saveview">+ Save current view</button></div>';
+    return out;
+  }
+  function renderNote(){
+    var notes=loadNotes();
+    var n=notes[currentView()]||'';
+    return '<div class="p241-sec">Page note · '+H(pageLabel())+'</div><textarea class="p241-note" id="p241Note" placeholder="Is page ke liye private note — rates, clients, reminders…">'+H(n)+'</textarea>'+
+      '<div class="p241-save"><button type="button" class="p241-btn pri" data-p241="savenote">Save note</button><button type="button" class="p241-btn" data-p241="clearnote">Clear</button><span class="p241-mono" style="align-self:center">Local only · is device par</span></div>';
+  }
+  function renderText(){
+    return '<button type="button" class="p241-back" data-p241="back">← Back</button><div class="p241-sec">'+H(st.text.title||'Output')+'</div>'+
+      '<div class="p241-pre">'+H(st.text.body||'')+'</div>'+
+      '<div class="p241-save"><button type="button" class="p241-btn pri" data-p241="copytext">⧉ Copy</button><button type="button" class="p241-btn" data-p241="dltext">⬇ Download .txt</button></div>';
+  }
+  function renderList(){
+    var L=st.list;
+    var out='<button type="button" class="p241-back" data-p241="back">← Back</button><div class="p241-sec">'+H(L.title)+'</div>';
+    if(L.summary)out+=L.summary;
+    if(!L.items||!L.items.length)out+='<div class="p241-empty">'+H(L.empty||'Koi matching record nahi mila.')+'</div>';
+    else out+='<div class="p241-list">'+L.items.map(function(x,i){
+      var inner='<span class="p241-ic">'+H(x.ic||'•')+'</span><span class="p241-c"><b>'+H(x.t||'')+'</b><small>'+H(x.s||'')+'</small></span><em>'+H(x.r||'')+'</em>';
+      if(typeof x.run==='function')return '<button type="button" class="p241-row" data-p241row="'+i+'">'+inner+'</button>';
+      return '<div class="p241-row" style="cursor:default">'+inner+'</div>';
+    }).join('')+'</div>';
+    if(L.footer)out+=L.footer;
+    return out;
+  }
+  function showList(title,items,opt){
+    opt=opt||{};st.tab='tools';st.list={title:title,items:items,summary:opt.summary||'',empty:opt.empty||'',footer:opt.footer||''};st.text=null;
+    paintPanel();
+  }
+  function showText(title,body){
+    st.text={title:title,body:body};st.list=null;paintPanel();
+  }
+
+  /* ---------------- bars + activation ---------------- */
+  function injectBars(){
+    qa('section.view').forEach(function(v){
+      var id=(v.id||'').replace(/^view-/,'');
+      if(!id||document.getElementById('p241bar-'+id))return;
+      var bar=document.createElement('div');
+      bar.className='p241-bar';bar.id='p241bar-'+id;
+      bar.innerHTML='<span class="p241-insight" id="p241ins-'+id+'"></span>'+
+        '<button type="button" class="p241-btn pri" data-p241bar="tools" data-v="'+id+'"><b>⚙</b> Tools</button>'+
+        '<button type="button" class="p241-btn" data-p241bar="export" data-v="'+id+'"><b>⬇</b> Export</button>'+
+        '<button type="button" class="p241-btn" data-p241bar="remind" data-v="'+id+'"><b>⏰</b> Remind</button>'+
+        '<span id="p241quick-'+id+'" style="display:contents"></span>';
+      var head=v.querySelector('.adv-head');
+      if(head&&head.parentNode===v)v.insertBefore(bar,head.nextSibling);
+      else v.insertBefore(bar,v.firstChild);
+      paintQuick(id);
+    });
+  }
+  function paintQuick(id){
+    var host=document.getElementById('p241quick-'+id);if(!host)return;
+    var c=PG[id];if(!c||!c.quick)return;
+    host.innerHTML=c.quick.map(function(x,i){return '<button type="button" class="p241-btn" data-p241quick="'+i+'" data-v="'+id+'">'+H(x.t)+'</button>';}).join('');
+  }
+  function updateInsight(){
+    var v=currentView(),c=PG[v];if(!c)return;
+    var box=document.getElementById('p241ins-'+v);if(!box)return;
+    box.innerHTML=insightOf(c)||'<b>'+H(c.label)+'</b>';
+  }
+  function afterRender(){
+    try{injectBars();updateInsight();}catch(e){}
+  }
+
+  /* ---------------- tool runner ---------------- */
+  var currentTools=[];
+  function toolsForView(){
+    var c=cfg();
+    return (c.tools?c.tools():[]).concat([
+      {i:'⬇',t:'Export page data',d:'CSV · current page records',fn:exportPage},
+      {i:'⧉',t:'Copy page summary',d:'Ready to paste in WhatsApp',fn:function(){copyText(pageSummary(),'Page summary copied');}},
+      {i:'☆',t:'Save this view',d:'Filters + inputs save karein',fn:saveCurrentView},
+      {i:'⏰',t:'Remind me tomorrow',d:'Task ban jayega day plan me',fn:remindPage},
+      {i:'⌕',t:'Jump to search',d:'Page ka search box focus',fn:searchFocus}
+    ]);
+  }
+  function runTool(i){
+    var t=currentTools[i]||toolsForView()[i];
+    if(t&&t.fn)setTimeout(function(){safe(t.fn);},20);
+    if(st.tab==='tools'&&!st.list&&!st.text)setTimeout(paintPanel,60);
+  }
+  /* ============================================================
+     DATA HELPERS
+     ============================================================ */
+  function t(i,title,desc,fn){return {i:i,t:title,d:desc,fn:fn};}
+  function byId(list,id){for(var i=0;i<list.length;i++){if(list[i]&&list[i].id===id)return list[i];}return null;}
+  function projById(id){return byId(A('projects'),id);}
+  function clientById(id){return byId(A('clients'),id);}
+  function devById(id){return byId(A('developers'),id);}
+  function advById(id){return byId(A('advisors'),id);}
+  function projName(id){var p=projById(id);return p?projectName(p):'';}
+  function openClientRec(c){safe(function(){openClientProfile(c.id);},T('Client profile open nahi hua',true));}
+  function openProjRec(p){safe(function(){openDetail(p.id);},T('Project open nahi hua',true));}
+  function openAdvRec(a){safe(function(){openAdvisorProfile(a.id);},T('Advisor open nahi hua',true));}
+  function openDevRec(d){safe(function(){openDeveloperProfile(d.id);},T('Developer open nahi hua',true));}
+  function openDealRec(d){safe(function(){openDeal(d);},T('Sale open nahi hui',true));}
+  function openResaleRec(r){safe(function(){openResale(r);},T('Resale open nahi hua',true));}
+  function openPartnerRec(p){safe(function(){openPartner(p);},T('Partner open nahi hua',true));}
+  function openNewsRec(n){safe(function(){openNewsReader(n.id);},T('News open nahi hui',true));}
+  function focusLead(id){goV('leadgen');setTimeout(function(){safe(function(){window.cnFocusRecord('lead',id);});},220);}
+  function money0(v){return money(v);}
+  function dealValue(d){return num(d.dealValue||d.value);}
+  function dealStage(d){return d.stage||'booked';}
+  function clientBudget(c){return Math.max(num(c.budgetMax),num(c.budgetMin));}
+  function clientTypeList(c){return (c.types||[]).join(', ');}
+  function clientCorrList(c){return (c.corridors||[]).join(', ');}
+  function scoreLead(l){
+    var s=0,st=String(l.status||'New').toLowerCase();
+    var w={new:8,contacted:18,qualified:30,'site visit':38,negotiation:46,won:60,lost:0};
+    s+=w[st]!=null?w[st]:10;
+    if(num(l.budgetMax))s+=10;
+    if(l.requirement)s+=6;
+    if(l.phone)s+=4;
+    var d=l.lastContactAt?ageDays(iso(l.lastContactAt)):14;
+    s+=Math.max(0,20-Math.min(20,d));
+    return Math.min(100,s);
+  }
+  function scoreClientProject(c,p){
+    var s=0,b=clientBudget(c);
+    if(b&&num(p.priceMax)){var hi=num(p.priceMax)*100000;if(hi<=b*1.1)s+=35;else if(num(p.priceMin)*100000<=b)s+=20;}
+    var corr=(c.corridors||[]).map(String).concat([String(c.locality||''),String(c.area||'')]).join(' ').toLowerCase();
+    if(p.corridor&&corr.indexOf(String(p.corridor).toLowerCase())>-1)s+=25;
+    var types=(c.types||[]).map(String).join(' ').toLowerCase();
+    if(types&&p.types&&p.types.join(' ').toLowerCase().indexOf(types.split(' ')[0])>-1)s+=15;
+    if(p.rera)s+=10;
+    if(p.status==='completed'||p.status==='ongoing')s+=10;
+    return Math.min(98,s+5);
+  }
+
+  /* ============================================================
+     DASHBOARD
+     ============================================================ */
+  function dashInsight(){
+    var cl=A('clients'),pr=A('projects'),deals=dealArr(),due=cl.filter(function(c){return c.nextFollowUp&&c.nextFollowUp<=today()&&!['booked','lost'].includes(c.clientStatus||'new');}).length;
+    var pend=deals.reduce(function(s,d){return s+dealPendSafe(d);},0);
+    return '<b>'+pr.length+'</b> projects · <b>'+cl.length+'</b> clients · <b>'+due+'</b> follow-ups due · <b>'+money(pend)+'</b> pending';
+  }
+  function xMyDay(){
+    var items=[],todos=A('todos').filter(function(x){return x.date===today()&&!x.done;});
+    todos.forEach(function(x){items.push({ic:'☑',t:x.title||'Task',s:(x.time||'anytime')+' · task',r:'Open',run:function(){goV('dayplan');}});});
+    A('clients').forEach(function(c){
+      if(c.nextFollowUp&&c.nextFollowUp<=today()&&!['booked','lost'].includes(c.clientStatus||'new'))
+        items.push({ic:'☎',t:clientName(c),s:'Follow-up '+c.nextFollowUp+' · '+(c.clientStatus||'new'),r:'Open',run:function(){openClientRec(c);}});
+    });
+    A('visits').forEach(function(v){
+      if(iso(v.date)===today())items.push({ic:'🧭',t:v.title||v.clientName||'Site visit',s:'Visit today'+(v.time?' · '+v.time:''),r:'Open',run:function(){goV('dayplan');}});
+    });
+    dealArr().forEach(function(d){
+      if(dealPendSafe(d)>0)items.push({ic:'₹',t:dealClient(d),s:dealTitle(d)+' · pending '+money(dealPendSafe(d)),r:'Open',run:function(){openDealRec(d);}});
+    });
+    showList('Aaj ka timeline · tasks + visits + follow-ups',items,{empty:'Aaj clear hai. Naya task ya follow-up add karein.'});
+  }
+  function xTrend7(){
+    var days=[],i;
+    for(i=6;i>=0;i--)days.push(addDays(today(),-i));
+    var lines=['LAST 7 DAYS','','Date · leads · tasks created · tasks done · sales'];
+    days.forEach(function(d){
+      var leads=A('leads').filter(function(x){return iso(x.createdAt)===d||iso(x.createdAt)===''&&iso(x.lastContactAt)===d;}).length;
+      var tc=A('todos').filter(function(x){return iso(x.createdAt)===d;}).length;
+      var td=A('todos').filter(function(x){return x.done&&iso(x.doneAt)===d;}).length;
+      var sl=dealArr().filter(function(x){return iso(x.bookingDate)===d;}).length;
+      lines.push(d+' · '+leads+' · '+tc+' · '+td+' · '+sl);
+    });
+    lines.push('','Source: local records only. Demo entries included.');
+    showText('7-day trend',lines.join('\n'));
+  }
+  function xGoal(){
+    var goal=num(localGet('bcs_goal_241',0));
+    var month=today().slice(0,7);
+    var brk=dealArr().filter(function(d){return iso(d.bookingDate).slice(0,7)===month;}).reduce(function(s,d){return s+num(d.brokerageAmount)||safe(function(){return dealBrkTotal(d);},0);},0);
+    var pct=goal?Math.min(999,Math.round(brk/goal*100)):0;
+    var items=[25,50,100,200,500].map(function(l){
+      return {ic:'₹',t:'Set monthly target '+money(l*100000),s:goal===l*100000?('current · '+pct+'% achieved'):'tap to set',r:'Set',run:function(){localSet('bcs_goal_241',l*100000);T('Target set: '+money(l*100000));xGoal();}};
+    });
+    showList('Goal vs achieved · '+month,items,{summary:'<div class="p241-stat"><div><b>'+money(brk)+'</b><span>brokerage this month</span></div><div><b>'+money(goal)+'</b><span>target</span></div><div><b>'+pct+'%</b><span>achieved</span></div></div>'});
+  }
+  function xDigest(){
+    var d=safe(function(){return bcs360Data();},null)||{contacts:{},projects:{},money:{},execution:{}};
+    var due=A('clients').filter(function(c){return c.nextFollowUp&&c.nextFollowUp<=today();}).length;
+    var txt=['BCS WEEKLY DESK DIGEST','Week ending '+today(),'',
+      'Clients: '+A('clients').length+' · Projects: '+A('projects').length+' · Developers: '+A('developers').length,
+      'Follow-ups due: '+due,'Tasks open: '+A('todos').filter(function(x){return !x.done;}).length,
+      'Sales: '+dealArr().length+' · pending collection: '+money(dealArr().reduce(function(s,x){return s+dealPendSafe(x);},0)),
+      'Inventory plots: '+A('plots').length+' · available '+A('plots').filter(function(p){return p.status==='available';}).length,
+      'News saved: '+A('news').length+' · Links: '+A('links').length,'',
+      'Generated locally by BCS Desk v241. No data uploaded.'].join('\n');
+    showText('Weekly desk digest',txt);
+  }
+  function xDashSections(){
+    var secs=[['Aaj ka report','#desk240'],['360 command','#command360'],['Calendar','#monthPanel'],['Tasks queue','#nextQueue'],['Corridors','#corridorGrid'],['Projects','#featuredGrid'],['Bookings','#bookingMiniPanel'],['News','#newsMiniPanel'],['Links','#linksMiniPanel']];
+    showList('Dashboard sections',secs.map(function(s){return {ic:'▤',t:s[0],s:s[1],r:'Jump',run:function(){var el=q(s[1]);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}};}));
+  }
+
+  /* ============================================================
+     CLIENTS
+     ============================================================ */
+  function clientsDueItems(){
+    return A('clients').filter(function(c){return c.nextFollowUp&&c.nextFollowUp<=today()&&!['booked','lost'].includes(c.clientStatus||'new');})
+      .sort(function(a,b){return (a.nextFollowUp||'').localeCompare(b.nextFollowUp||'');})
+      .map(function(c){return {ic:'☎',t:clientName(c),s:(c.nextFollowUp||'')+' · '+(c.clientStatus||'new')+(c.phone?' · '+c.phone:''),r:'Open',run:function(){openClientRec(c);}};});
+  }
+  function xClientsDue(){showList('Follow-ups due / overdue',clientsDueItems(),{empty:'Koi follow-up due nahi. Sab clear ✓'});}
+  function xClientsBulk(){
+    var due=A('clients').filter(function(c){return c.nextFollowUp&&c.nextFollowUp<=today()&&!['booked','lost'].includes(c.clientStatus||'new');});
+    if(!due.length){T('Koi overdue follow-up nahi');return;}
+    due.forEach(function(c){c.nextFollowUp=addDays(today(),7);c.updatedAt=Date.now();});
+    saveNow();refresh();T(due.length+' follow-ups +7 din shift ho gaye');
+  }
+  function xClientsStatement(){
+    var rows=[['Client','Phone','Status','Bookings','Deal value','Received','Pending']];
+    A('clients').forEach(function(c){
+      var ds=dealArr().filter(function(d){return d.clientId===c.id;});
+      var val=ds.reduce(function(s,d){return s+dealValue(d);},0);
+      var paid=ds.reduce(function(s,d){return s+dealPaidSafe(d);},0);
+      rows.push([clientName(c),c.phone||'',c.clientStatus||'new',ds.length,val,paid,Math.max(0,val-paid)]);
+    });
+    rows.push(['—']);rows.push(['Total','','',dealArr().length,dealArr().reduce(function(s,d){return s+dealValue(d);},0),dealArr().reduce(function(s,d){return s+dealPaidSafe(d);},0),dealArr().reduce(function(s,d){return s+dealPendSafe(d);},0)]);
+    csv(rows,'bcs-client-statements-'+today()+'.csv');
+  }
+  function xClientsMatch(){
+    var items=A('clients').map(function(c){
+      var best=null,bs=0;
+      A('projects').forEach(function(p){var s=scoreClientProject(c,p);if(s>bs){bs=s;best=p;}});
+      return {ic:'◎',t:clientName(c),s:best?(best.name+' · match '+bs+'%'):'No project yet · budget '+money(clientBudget(c)),r:'Open',run:function(){openClientRec(c);}};
+    });
+    showList('Requirement → inventory match',items,{empty:'Client add karein, phir match score dikhega.'});
+  }
+  function xClientsWa(){
+    var items=A('clients').filter(function(c){return c.phone;}).map(function(c){
+      return {ic:'💬',t:clientName(c),s:c.phone,r:'Chat',run:function(){openWa(c.phone,'Namaste '+clientName(c)+' ji, main aapke property requirement par 2 matching options shortlist kar raha hoon.');}};
+    });
+    showList('WhatsApp openers (official wa.me)',items,{empty:'Koi client phone saved nahi hai.'});
+  }
+  function xClientsDupes(){
+    var g=duplicates(['phone'],'clients').concat(duplicates(['name'],'clients'));
+    var items=[];
+    g.forEach(function(gr){gr.forEach(function(c){items.push({ic:'⚠',t:clientName(c),s:'Possible duplicate · '+(c.phone||'no phone'),r:'Open',run:function(){openClientRec(c);}});});});
+    showList('Duplicate phones / names',items,{empty:'Koi duplicate client nahi mila ✓'});
+  }
+  function xClientsMissing(){
+    var rows=completeness(['name','phone','budgetMin','budgetMax','requirement','nextFollowUp'],'clients');
+    var items=rows.filter(function(r){return r.pct<100;}).map(function(r){
+      return {ic:'▣',t:clientName(r.it),s:r.pct+'% · missing '+(r.miss.join(', ')||'—'),r:'Open',run:function(){openClientRec(r.it);}};
+    });
+    showList('Client data completeness',items,{empty:'Sab client records complete hain ✓'});
+  }
+
+  /* ============================================================
+     LEADGEN
+     ============================================================ */
+  function leadsArr(){return A('leads');}
+  function xLeadHot(){
+    var items=leadsArr().map(function(l){return {l:l,s:scoreLead(l)};}).sort(function(a,b){return b.s-a.s;}).slice(0,20).map(function(x){
+      return {ic:'🎯',t:x.l.name||x.l.phone||'Lead',s:'score '+x.s+' · '+(x.l.status||'New')+' · '+(x.l.locality||x.l.source||''),r:'Open',run:function(){focusLead(x.l.id);}};
+    });
+    showList('Hot lead queue (scored)',items,{empty:'Abhi koi lead nahi. Lead import karein.'});
+  }
+  function xLeadStale(){
+    var stale=leadsArr().filter(function(l){
+      if(['Won','Lost'].includes(l.status))return false;
+      var d=l.lastContactAt?ageDays(iso(l.lastContactAt)):ageDays(iso(l.createdAt));
+      return d>=7;
+    });
+    var items=stale.map(function(l){return {ic:'⏳',t:l.name||l.phone||'Lead',s:(l.lastContactAt?ageDays(iso(l.lastContactAt)):ageDays(iso(l.createdAt)))+' days silent · '+(l.status||'New'),r:'Open',run:function(){focusLead(l.id);}};});
+    showList('Stale leads · 7+ days silent',items,{
+      empty:'Koi stale lead nahi ✓',
+      footer:'<div class="p241-save"><button type="button" class="p241-btn pri" data-p241="leadstaleTask">+ Create follow-up tasks for all</button></div>'
+    });
+    st.list.footerAction=function(){
+      stale.forEach(function(l){db.todos.push({id:nid(),date:addDays(today(),1),title:'Follow up lead: '+(l.name||l.phone||'lead'),time:'11:00',note:'Stale lead from leadgen',priority:'high',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});});
+      saveNow();T(stale.length+' follow-up tasks ban gaye');
+    };
+  }
+  function xLeadSource(){
+    var map={};
+    leadsArr().forEach(function(l){var s=l.source||'Unknown';if(!map[s])map[s]={n:0,won:0,qual:0};map[s].n++;if(l.status==='Won')map[s].won++;if(['Qualified','Site visit','Negotiation','Won'].includes(l.status))map[s].qual++;});
+    var items=Object.keys(map).map(function(k){return {ic:'▥',t:k,s:map[k].n+' leads · '+map[k].qual+' qualified · '+map[k].won+' won',r:Math.round(map[k].qual/map[k].n*100)+'%'};});
+    showList('Source performance',items,{empty:'Lead sources ka data nahi hai.'});
+  }
+  function xLeadConvert(){
+    var items=leadsArr().filter(function(l){return !l.clientId;}).map(function(l){
+      return {ic:'→',t:l.name||l.phone||'Lead',s:(l.status||'New')+' · '+(l.locality||'')+' · '+money(num(l.budgetMax)),r:'Convert',run:function(){
+        var c={id:nid(),createdAt:Date.now(),name:l.name||'',phone:l.phone||'',email:'',clientStatus:'contacted',advisorId:l.advisorId||'',budgetMin:num(l.budgetMin),budgetMax:num(l.budgetMax),requirement:l.requirement||'',notes:'Converted from lead engine',types:[],corridors:l.locality?[l.locality]:[],projectIds:[],transferHistory:[],nextFollowUp:addDays(today(),2),lastContact:'',birthday:'',custom:{},updatedAt:Date.now()};
+        db.clients.push(c);l.clientId=c.id;l.updatedAt=Date.now();saveNow();refresh();T('Lead → client converted');
+      }};
+    });
+    showList('Convert lead → client',items,{empty:'Sab leads already clients hain ✓'});
+  }
+  function xLeadWa(){
+    var items=leadsArr().filter(function(l){return l.phone;}).slice(0,40).map(function(l){
+      return {ic:'💬',t:l.name||l.phone,s:l.phone+' · '+(l.status||'New'),r:'Chat',run:function(){openWa(l.phone,'Namaste '+(l.name||'ji')+', aapke property requirement ke liye main 2 options shortlist kar sakta hoon. Budget aur area bata dijiye.');}};
+    });
+    showList('Lead WhatsApp openers',items,{empty:'Koi lead phone saved nahi.'});
+  }
+
+  /* ============================================================
+     PIPELINE
+     ============================================================ */
+  function xPipeFunnel(){
+    var order=['booked','agreement','registry','handover','closed','cancelled'],map={};
+    dealArr().forEach(function(d){var s=dealStage(d);if(!map[s])map[s]={n:0,v:0,p:0};map[s].n++;map[s].v+=dealValue(d);map[s].p+=dealPendSafe(d);});
+    var items=order.filter(function(s){return map[s];}).map(function(s){return {ic:'▥',t:stageLabel(s),s:map[s].n+' sales · value '+money(map[s].v)+' · pending '+money(map[s].p),r:map[s].n+''};});
+    var total=dealArr().length,won=dealArr().filter(function(d){return ['closed','handover'].includes(dealStage(d));}).length;
+    showList('Sales funnel',items,{summary:'<div class="p241-stat"><div><b>'+total+'</b><span>total sales</span></div><div><b>'+won+'</b><span>closed</span></div><div><b>'+(total?Math.round(won/total*100):0)+'%</b><span>conversion</span></div></div>'});
+  }
+  function xPipeAdvance(){
+    var order=['booked','agreement','registry','handover','closed'];
+    var items=dealArr().filter(function(d){return dealStage(d)!=='cancelled'&&dealStage(d)!=='closed';}).map(function(d){
+      var i=order.indexOf(dealStage(d));var next=order[Math.min(order.length-1,i+1)];
+      return {ic:'⇢',t:dealClient(d),s:dealTitle(d)+' · '+stageLabel(dealStage(d))+' → '+stageLabel(next),r:'Move',run:function(){
+        d.stage=next;d.updatedAt=Date.now();saveNow();refresh();T('Stage moved to '+stageLabel(next));
+      }};
+    });
+    showList('Move to next stage',items,{empty:'Koi open sale nahi.'});
+  }
+  function xPipeAge(){
+    var items=dealArr().filter(function(d){return !['closed','cancelled'].includes(dealStage(d));}).map(function(d){
+      var days=d.bookingDate?ageDays(d.bookingDate):0;
+      return {ic:'⏳',t:dealClient(d),s:days+' days old · '+stageLabel(dealStage(d))+' · pending '+money(dealPendSafe(d)),r:days>45?'Stuck':'Open',run:function(){openDealRec(d);}};
+    }).sort(function(a,b){return parseInt(b.s)-parseInt(a.s);});
+    showList('Deal ageing',items,{empty:'Koi open deal nahi.'});
+  }
+  function xPipeForecast(){
+    var w={booked:20,agreement:40,registry:65,handover:85,closed:100};
+    var f=dealArr().reduce(function(s,d){return s+dealValue(d)*(w[dealStage(d)]||0)/100;},0);
+    var pend=dealArr().reduce(function(s,d){return s+dealPendSafe(d);},0);
+    showText('Weighted forecast',['WEIGHTED PIPELINE FORECAST','',
+      'Open sales: '+dealArr().filter(function(d){return !['closed','cancelled'].includes(dealStage(d));}).length,
+      'Weighted value: '+money(f),
+      'Cash still pending: '+money(pend),
+      'Brokerage pending: '+money(dealArr().reduce(function(s,d){return s+safe(function(){return dealBrkPending(d);},0);},0)),
+      '','Weights are indicative (booked 20% → closed 100%). Local records only.'].join('\n'));
+  }
+  function xPipeRemind(){
+    var ds=dealArr().filter(function(d){return dealPendSafe(d)>0;});
+    if(!ds.length){T('Koi pending payment nahi');return;}
+    ds.forEach(function(d){db.todos.push({id:nid(),date:addDays(today(),1),title:'Payment follow-up: '+dealClient(d),time:'11:30',note:dealTitle(d)+' · pending '+money(dealPendSafe(d)),priority:'high',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});});
+    saveNow();T(ds.length+' payment reminders day plan me add ho gaye');
+  }
+  function xPipeSchedule(){
+    var rows=[['Sale','Client','Project','Value','Paid','Pending','Stage','Booking date']];
+    dealArr().forEach(function(d){rows.push([d.code||'',dealClient(d),dealTitle(d),dealValue(d),dealPaidSafe(d),dealPendSafe(d),stageLabel(dealStage(d)),d.bookingDate||'']);});
+    csv(rows,'bcs-pipeline-'+today()+'.csv');
+  }
+
+  /* ============================================================
+     FINANCE
+     ============================================================ */
+  function xFinLedger(){
+    var rows=[['Type','Reference','Client / party','Detail','Value','Paid','Pending','Date']];
+    dealArr().forEach(function(d){rows.push(['Sale',d.code||'',dealClient(d),dealTitle(d),dealValue(d),dealPaidSafe(d),dealPendSafe(d),d.bookingDate||'']);});
+    A('bookings').forEach(function(b){var v=num(b.amount);rows.push(['Booking',b.id||'',b.clientName||b.client||'',b.projectName||b.project||'',v,v,0,b.date||b.bookingDate||'']);});
+    A('plots').forEach(function(p){var due=num(p.plotDue||p.due);if(due)rows.push(['Plot due',p.label||'',p.clientName||'',projName(p.projectId)||p.projectName||'',due,0,due,'']);});
+    csv(rows,'bcs-unified-ledger-'+today()+'.csv');
+  }
+  function xFinPnl(){
+    var month=today().slice(0,7),rec=0,pend=0,brk=0,adv=0;
+    dealArr().forEach(function(d){
+      if(iso(d.bookingDate).slice(0,7)===month){rec+=dealPaidSafe(d);pend+=dealPendSafe(d);brk+=num(d.brokeragePaid)||0;adv+=safe(function(){return dealAdvPayable(d);},0);}
+    });
+    A('bookings').forEach(function(b){if(iso(b.date||b.bookingDate).slice(0,7)===month)rec+=num(b.amount);});
+    showText('Monthly P&L snapshot · '+month,['MONTHLY SNAPSHOT · '+month,'',
+      'Received: '+money(rec),'Still pending: '+money(pend),'Brokerage received: '+money(brk),'Advisor payable: '+money(adv),
+      'Net desk cash (received − advisor payable): '+money(rec-adv),'',
+      'Built from sale payments + bookings. Plot dues excluded — see unified ledger.'].join('\n'));
+  }
+  function xFinCommission(){
+    var rec=dealArr().reduce(function(s,d){return s+(num(d.brokeragePaid)||0);},0);
+    var pend=dealArr().reduce(function(s,d){return s+safe(function(){return dealBrkPending(d);},0);},0);
+    var adv=dealArr().reduce(function(s,d){return s+safe(function(){return dealAdvPayable(d);},0);},0);
+    showList('Commission desk',[
+      {ic:'₹',t:'Brokerage received',s:money(rec),r:'—'},
+      {ic:'⏳',t:'Brokerage pending',s:money(pend),r:'—'},
+      {ic:'♟',t:'Advisor payable',s:money(adv),r:'—'},
+      {ic:'▤',t:'Open pipeline',s:dealArr().length+' sales',r:'Open',run:function(){goV('pipeline');}},
+      {ic:'⬇',t:'Export commission CSV',s:'Sale-wise brokerage + advisor share',r:'Export',run:function(){
+        var rows=[['Sale','Client','Project','Brokerage total','Received','Pending','Advisor payable','Stage']];
+        dealArr().forEach(function(d){rows.push([d.code||'',dealClient(d),dealTitle(d),safe(function(){return dealBrkTotal(d);},0),num(d.brokeragePaid)||0,safe(function(){return dealBrkPending(d);},0),safe(function(){return dealAdvPayable(d);},0),stageLabel(dealStage(d))]);});
+        csv(rows,'bcs-commission-'+today()+'.csv');
+      }}
+    ]);
+  }
+  function xFinAfford(){
+    var items=A('clients').map(function(c){
+      var budget=clientBudget(c);
+      var emi=budget?Math.round(budget*0.0075):0;
+      return {ic:'🏦',t:clientName(c),s:'budget '+money(budget)+' · indicative EMI '+money(emi)+'/mo',r:'Open',run:function(){openClientRec(c);}};
+    });
+    showList('Affordability by client (indicative)',items,{empty:'Client add karein.'});
+  }
+  function xFinReceipts(){
+    var items=dealArr().map(function(d){
+      return {ic:'🧾',t:dealClient(d),s:dealTitle(d)+' · '+money(dealValue(d))+' · paid '+money(dealPaidSafe(d)),r:'View',run:function(){
+        showText('Receipt draft · '+(d.code||'sale'),['PAYMENT RECEIPT (DRAFT)','', 'Client: '+dealClient(d),'Project: '+dealTitle(d),'Sale code: '+(d.code||'—'),'Deal value: '+money(dealValue(d)),'Received: '+money(dealPaidSafe(d)),'Balance: '+money(dealPendSafe(d)),'Date: '+today(),'','This is a local draft. Verify cheque/UTR and developer terms before issuing.'].join('\n'));
+      }};
+    });
+    showList('Receipt / payment drafts',items,{empty:'Koi sale nahi.'});
+  }
+
+  /* ============================================================
+     INVENTORY
+     ============================================================ */
+  function plotTitle(p){return (projName(p.projectId)||p.projectName||'Project')+' · Plot '+(p.label||p.num||'—');}
+  function xInvAge(){
+    var items=A('plots').filter(function(p){return p.status!=='sold';}).map(function(p){
+      var d=p.createdAt?ageDays(iso(p.createdAt)):0;
+      return {ic:'🏠',t:plotTitle(p),s:p.status+' · '+d+' days in inventory · '+(p.sizeGaj||'—')+' gaj',r:d>60?'Ageing':'Open',run:function(){goV('inventory');}};
+    }).sort(function(a,b){return parseInt(b.s)-parseInt(a.s);});
+    showList('Plot ageing',items,{empty:'Inventory empty hai. "Generate range" se plots banayein.'});
+  }
+  function xInvRelease(){
+    var stale=A('plots').filter(function(p){return ['hold','token'].includes(p.status)&&p.updatedAt&&ageDays(iso(p.updatedAt))>=14;});
+    if(!stale.length){T('Koi 14+ din purana hold/token nahi');return;}
+    stale.forEach(function(p){p.status='available';p.clientId='';p.clientName='';p.updatedAt=Date.now();});
+    saveNow();refresh();T(stale.length+' plots available kar diye');
+  }
+  function xInvHeat(){
+    var map={};
+    A('plots').forEach(function(p){var k=projName(p.projectId)||p.projectName||'Unassigned';if(!map[k])map[k]={a:0,t:0,h:0,s:0};var st=p.status||'available';if(map[k][st.charAt(0)]!=null)map[k][st.charAt(0)]++;else map[k][st.charAt(0)]=1;});
+    var items=Object.keys(map).map(function(k){var m=map[k];return {ic:'▦',t:k,s:'available '+(m.a||0)+' · token '+(m.t||0)+' · hold '+(m.h||0)+' · sold '+(m.s||0),r:'Open',run:function(){goV('inventory');}};});
+    showList('Project availability heatmap',items,{empty:'Koi plot record nahi.'});
+  }
+  function xInvRemind(){
+    var holds=A('plots').filter(function(p){return ['hold','token'].includes(p.status);});
+    if(!holds.length){T('Koi hold/token plot nahi');return;}
+    holds.forEach(function(p){db.todos.push({id:nid(),date:addDays(today(),3),title:'Check hold: '+plotTitle(p),time:'12:00',note:'Hold expiry follow-up',priority:'normal',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});});
+    saveNow();T(holds.length+' hold reminders add ho gaye');
+  }
+  function xInvAllocate(){
+    var plots=A('plots').filter(function(p){return p.status==='available';});
+    var items=plots.map(function(p){return {ic:'🏠',t:plotTitle(p),s:(p.sizeGaj||'—')+' gaj · '+money(p.rateGaj||p.rate),r:'Allocate',run:function(){
+      var clients=A('clients');
+      if(!clients.length){T('Pehle client add karein',true);return;}
+      showList('Allocate '+plotTitle(p)+' to client',clients.map(function(c){return {ic:'👤',t:clientName(c),s:(c.clientStatus||'new')+' · '+money(clientBudget(c)),r:'Assign',run:function(){
+        p.status='hold';p.clientId=c.id;p.clientName=clientName(c);p.updatedAt=Date.now();saveNow();refresh();T('Plot hold for '+clientName(c));
+      }};}),{empty:'Koi client nahi.'});
+    }};});
+    showList('Allocate plot to client',items,{empty:'Koi available plot nahi. Range generate karein.'});
+  }
+  /* ============================================================
+     PROJECTS
+     ============================================================ */
+  function xProjShortlist(){
+    var items=A('projects').map(function(p){
+      return {ic:'🏗',t:projectName(p),s:(p.location||p.corridor||'')+' · '+money(num(p.priceMin)*100000)+'–'+money(num(p.priceMax)*100000),r:'Shortlist',run:function(){
+        showList('Add to client shortlist · '+projectName(p),A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:(c.projectIds||[]).length+' saved projects · '+money(clientBudget(c)),r:(c.projectIds||[]).includes(p.id)?'Added':'Add',run:function(){
+          c.projectIds=c.projectIds||[];if(c.projectIds.indexOf(p.id)<0)c.projectIds.push(p.id);c.updatedAt=Date.now();saveNow();T('Shortlisted for '+clientName(c));
+        }};}),{empty:'Pehle client add karein.'});
+      }};
+    });
+    showList('Shortlist a project to a client',items,{empty:'Koi project nahi. Add project karein.'});
+  }
+  function xProjFit(){
+    showList('Pick a client for fit score',A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:'budget '+money(clientBudget(c))+' · '+(c.corridors||[]).join(', '),r:'Score',run:function(){
+      var ranked=A('projects').map(function(p){return {p:p,s:scoreClientProject(c,p)};}).sort(function(a,b){return b.s-a.s;});
+      showList('Fit for '+clientName(c),ranked.map(function(x){return {ic:'◎',t:projectName(x.p),s:x.s+'% match · '+(x.p.location||x.p.corridor||'')+' · '+money(num(x.p.priceMin)*100000)+'–'+money(num(x.p.priceMax)*100000),r:'Open',run:function(){openProjRec(x.p);}};}),{empty:'Koi project nahi.'});
+    }};}),{empty:'Client add karein.'});
+  }
+  function xProjPrice(){
+    var items=A('projects').map(function(p){
+      return {ic:'₹',t:projectName(p),s:money(num(p.priceMin)*100000)+' – '+money(num(p.priceMax)*100000)+' · '+(p.priceUnit||'')+(p.pricePerUnit?' @ '+money(p.pricePerUnit):''),r:'Open',run:function(){openProjRec(p);}};
+    });
+    showList('Project price bands',items,{empty:'Koi project nahi.'});
+  }
+  function xProjGaps(){
+    var fields=[['rera','RERA'],['approval','Approval'],['location','Location'],['types','Type'],['priceMax','Price'],['image','Image']];
+    var items=[];
+    A('projects').forEach(function(p){
+      var miss=fields.filter(function(f){return !p[f[0]]|| (Array.isArray(p[f[0]])&&!p[f[0]].length);}).map(function(f){return f[1];});
+      if(miss.length)items.push({ic:'▣',t:projectName(p),s:'missing '+(miss.join(', ')),r:'Fix',run:function(){openProjRec(p);}});
+    });
+    showList('Project data gaps',items,{empty:'Sab project files complete hain ✓'});
+  }
+  function xProjCompare(){
+    var ps=A('projects').slice(0,3);
+    if(!ps.length){T('Compare ke liye projects nahi',true);return;}
+    var lines=['PROJECT COMPARISON',''];
+    ps.forEach(function(p,i){
+      lines.push((i+1)+'. '+projectName(p));
+      lines.push('   Location: '+(p.location||p.corridor||'—'));
+      lines.push('   Status: '+(p.status||'—')+' · Type: '+(p.types||[]).join(', '));
+      lines.push('   Price: '+money(num(p.priceMin)*100000)+' – '+money(num(p.priceMax)*100000)+' per '+(p.priceUnit||'unit'));
+      lines.push('   RERA: '+(p.rera||'—')+' · Approval: '+(p.approval||p.approvalType||'—'));
+      lines.push('   Sizes: '+(p.sizes||'—'));
+      lines.push('   Pros: '+(p.pros||'—').split('\n')[0]);
+      lines.push('   Cons: '+(p.cons||'—').split('\n')[0]);
+      lines.push('');
+    });
+    lines.push('Verify all figures with the developer before sharing.');
+    showText('Compare top 3 projects',lines.join('\n'));
+  }
+
+  /* ============================================================
+     DEVELOPERS
+     ============================================================ */
+  function devProjects(d){return A('projects').filter(function(p){return p.developerId===d.id;});}
+  function xDevScore(){
+    var items=A('developers').map(function(d){
+      var ps=devProjects(d),rera=ps.filter(function(p){return p.rera;}).length;
+      return {ic:'🏢',t:d.name||'Developer',s:ps.length+' projects · RERA '+rera+'/'+ps.length+' · '+(d.phone||'no phone'),r:'Open',run:function(){openDevRec(d);}};
+    });
+    showList('Developer scorecard',items,{empty:'Developer add karein.'});
+  }
+  function xDevContact(){
+    var items=A('developers').map(function(d){
+      return {ic:'☎',t:d.name||'Developer',s:d.phone||'no phone'+(d.lastContact?' · last '+d.lastContact:''),r:'Log call',run:function(){
+        d.lastContact=today();d.notes=(d.notes||'')+'\n['+today()+'] Call logged from page tools.';d.updatedAt=Date.now();saveNow();T('Call log added for '+(d.name||'developer'));
+      }};
+    });
+    showList('Developer contact log',items,{empty:'Developer add karein.'});
+  }
+  function xDevProjects(){
+    var items=A('developers').map(function(d){return {ic:'🏗',t:d.name||'Developer',s:devProjects(d).length+' projects',r:'View',run:function(){
+      var ps=devProjects(d);
+      showList('Projects · '+(d.name||'Developer'),ps.map(function(p){return {ic:'▣',t:projectName(p),s:(p.status||'')+' · '+(p.location||p.corridor||''),r:'Open',run:function(){openProjRec(p);}};}),{empty:'Is developer ke koi project nahi.'});
+    }};});
+    showList('Developer → projects',items,{empty:'Developer add karein.'});
+  }
+  function xDevBirthday(){
+    var items=[];
+    A('developers').forEach(function(d){
+      if(!d.birthday)return;
+      var bm=d.birthday.slice(5,10),tm=today().slice(5,10);
+      items.push({ic:'🎂',t:d.name||'Developer',s:'birthday '+d.birthday+(bm===tm?' · TODAY':''),r:'Remind',run:function(){
+        db.todos.push({id:nid(),date:addDays(today(),1),title:'Wish '+(d.name||'developer'),time:'10:30',note:'Developer birthday '+d.birthday,priority:'normal',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();T('Birthday reminder added');
+      }});
+    });
+    showList('Developer birthdays',items,{empty:'Koi birthday saved nahi.'});
+  }
+  function xDevOnePager(){
+    var items=A('developers').map(function(d){return {ic:'📄',t:d.name||'Developer',s:(d.phone||'')+' · '+devProjects(d).length+' projects',r:'View',run:function(){
+      var ps=devProjects(d);
+      var L=['DEVELOPER ONE-PAGER','',(d.name||'Developer'),'Contact: '+(d.ownerName||'—')+' · '+(d.phone||'—')+' · '+(d.email||'—'),'','Projects: '+(ps.length||'none')];
+      ps.forEach(function(p){L.push('· '+projectName(p)+' — '+(p.status||'')+' · '+(p.location||p.corridor||'')+' · '+money(num(p.priceMin)*100000)+'–'+money(num(p.priceMax)*100000));});
+      L.push('','Notes: '+(d.notes||'—').slice(0,220));
+      L.push('All data from local desk records. Verify before sharing.');
+      showText('Developer one-pager · '+(d.name||''),L.join('\n'));
+    }};});
+    showList('Developer one-pagers',items,{empty:'Developer add karein.'});
+  }
+  function xDevDupes(){
+    var g=duplicates(['name'],'developers');
+    var items=[];g.forEach(function(gr){gr.forEach(function(d){items.push({ic:'⚠',t:d.name||'Developer',s:'Possible duplicate · '+(d.phone||'no phone'),r:'Open',run:function(){openDevRec(d);}});});});
+    showList('Duplicate developers',items,{empty:'Koi duplicate developer nahi ✓'});
+  }
+
+  /* ============================================================
+     RESALE
+     ============================================================ */
+  function resaleTitle(r){return (r.projectName||projName(r.projectId)||'Resale')+(r.unit?' · '+r.unit:'');}
+  function xResaleMatch(){
+    var items=A('resale').map(function(r){
+      var best=null,bs=0;
+      A('clients').forEach(function(c){
+        var s=0;var b=clientBudget(c),price=num(r.price);
+        if(b&&price){if(price*100000<=b*1.1)s+=50;else if(price*100000<=b*1.3)s+=25;}
+        var area=(c.corridors||[]).join(' ').toLowerCase();
+        if(r.corridor&&area.indexOf(String(r.corridor).toLowerCase())>-1)s+=30;
+        if(s>bs){bs=s;best=c;}
+      });
+      return {ic:'⇌',t:resaleTitle(r),s:best?(clientName(best)+' · '+bs+'% match'):'no buyer match yet · '+money(num(r.price)*100000),r:'Open',run:function(){openResaleRec(r);}};
+    });
+    showList('Resale → buyer match',items,{empty:'Resale unit add karein.'});
+  }
+  function xResaleStatus(){
+    var order=['available','hold','sold'],map={};
+    A('resale').forEach(function(r){var s=r.status||'available';map[s]=(map[s]||0)+1;});
+    showList('Resale pipeline',order.filter(function(s){return map[s];}).map(function(s){return {ic:'▦',t:s,s:map[s]+' units',r:map[s]+''};}),{empty:'Koi resale listing nahi.'});
+  }
+  function xResaleStale(){
+    var items=A('resale').filter(function(r){return (r.status||'available')==='available'&&r.createdAt&&ageDays(iso(r.createdAt))>=45;}).map(function(r){
+      return {ic:'⏳',t:resaleTitle(r),s:ageDays(iso(r.createdAt))+' days listed · '+money(num(r.price)*100000),r:'Remind',run:function(){
+        db.todos.push({id:nid(),date:addDays(today(),1),title:'Refresh resale listing: '+resaleTitle(r),time:'12:00',note:'45+ days old',priority:'normal',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();T('Reminder added');
+      }};
+    });
+    showList('Stale resale listings (45+ days)',items,{empty:'Koi stale listing nahi ✓'});
+  }
+  function xResaleCard(){
+    var items=A('resale').map(function(r){return {ic:'🪪',t:resaleTitle(r),s:(r.status||'available')+' · '+money(num(r.price)*100000),r:'View',run:function(){
+      var L=['RESALE LISTING','',resaleTitle(r),'Project: '+(r.projectName||projName(r.projectId)||'—'),'Type: '+(r.type||'—'),'Size: '+(r.size||'—'),'Price: '+(r.price?money(num(r.price)*100000):'—')+' ('+(r.rate||'—')+')','Corridor: '+(r.corridor||'—'),'Owner: '+(r.ownerName||'—')+' · '+(r.ownerPhone||'—'),'Status: '+(r.status||'available'),'','Note: '+(r.notes||'—'),'','All details to be verified with owner. Figures are indicative.'];
+      showText('Resale card · '+resaleTitle(r),L.join('\n'));
+    }};});
+    showList('Resale listing cards',items,{empty:'Resale unit add karein.'});
+  }
+  function xResaleMedian(){
+    var map={},rows=[];
+    A('resale').forEach(function(r){var k=r.corridor||'other';if(!map[k])map[k]=[];if(num(r.price))map[k].push(num(r.price));});
+    Object.keys(map).forEach(function(k){var a=map[k].slice().sort(function(x,y){return x-y;});var med=a.length?a[Math.floor(a.length/2)]:0;rows.push({ic:'₹',t:k,s:'median '+money(med*100000)+' · '+a.length+' listings',r:'—'});});
+    showList('Resale price vs corridor median',rows,{empty:'Koi resale price data nahi.'});
+  }
+
+  /* ============================================================
+     ADVISORS
+     ============================================================ */
+  function advDeals(a){return dealArr().filter(function(d){return d.advisorId===a.id||d.advisorName===a.name;});}
+  function xAdvScore(){
+    var items=A('advisors').map(function(a){
+      var cs=A('clients').filter(function(c){return c.advisorId===a.id;});
+      var ds=advDeals(a),val=ds.reduce(function(s,d){return s+dealValue(d);},0);
+      return {ic:'♟',t:a.name||'Advisor',s:cs.length+' clients · '+ds.length+' sales · value '+money(val),r:'Open',run:function(){openAdvRec(a);}};
+    });
+    showList('Advisor scorecard',items,{empty:'Advisor add karein.'});
+  }
+  function xAdvSuggest(){
+    var un=A('clients').filter(function(c){return !c.advisorId;});
+    if(!un.length){T('Sab clients assigned hain ✓');return;}
+    var items=un.map(function(c){
+      var best=null,bs=-1;
+      A('advisors').forEach(function(a){
+        var s=0;if((a.corridors||[]).indexOf(c.corridors&&c.corridors[0])>-1)s+=40;if((a.types||[]).indexOf((c.types||[])[0])>-1)s+=20;s+=(A('clients').filter(function(x){return x.advisorId===a.id;}).length*-1)*0.1;
+        if(s>bs){bs=s;best=a;}
+      });
+      return {ic:'→',t:clientName(c),s:best?('suggest '+best.name+' · '+Math.round(bs)):'no advisor match',r:'Assign',run:function(){
+        if(!best){T('Koi advisor available nahi',true);return;}
+        c.advisorId=best.id;c.updatedAt=Date.now();saveNow();refresh();T('Assigned to '+(best.name||'advisor'));
+      }};
+    });
+    showList('Suggest advisor for unassigned clients',items,{empty:'Sab clients assigned hain ✓'});
+  }
+  function xAdvGaps(){
+    var corridors=A('corridors').map(function(c){return c.name||c.id;});
+    var items=corridors.map(function(name){
+      var n=A('advisors').filter(function(a){return (a.corridors||[]).map(String).indexOf(name)>-1;}).length;
+      return {ic:'◉',t:name,s:n+' advisors',r:n?'OK':'Gap',run:function(){goV('advisors');}};
+    });
+    showList('Corridor advisor coverage',items,{empty:'Corridor list nahi.'});
+  }
+  function xAdvLeader(){
+    var rows=A('advisors').map(function(a){var ds=advDeals(a);return {a:a,n:ds.length,v:ds.reduce(function(s,d){return s+dealValue(d);},0)};}).sort(function(x,y){return y.v-x.v;});
+    showList('Advisor leaderboard',rows.map(function(r,i){return {ic:(i+1)+'',t:r.a.name||'Advisor',s:r.n+' sales · '+money(r.v),r:r.n+'',run:function(){openAdvRec(r.a);}};}),{empty:'Advisor add karein.'});
+  }
+  function xAdvLog(){
+    var items=A('advisors').map(function(a){return {ic:'☎',t:a.name||'Advisor',s:a.phone||'no phone'+(a.lastContact?' · last '+a.lastContact:''),r:'Log call',run:function(){
+      a.lastContact=today();a.notes=(a.notes||'')+'\n['+today()+'] Call logged from page tools.';a.updatedAt=Date.now();saveNow();T('Call log added');
+    }};});
+    showList('Advisor contact log',items,{empty:'Advisor add karein.'});
+  }
+
+  /* ============================================================
+     PARTNERS
+     ============================================================ */
+  function partnerLedger(){return localGet('bcs_partner_ledger_241',[]);}
+  function savePartnerLedger(v){localSet('bcs_partner_ledger_241',v);}
+  function xPartnerLedger(){
+    var items=A('partners').map(function(p){
+      var rows=partnerLedger().filter(function(x){return x.partnerId===p.id;});
+      var due=rows.reduce(function(s,x){return s+(x.status==='paid'?0:num(x.amount));},0);
+      return {ic:'₹',t:p.name||'Partner',s:rows.length+' referrals · due '+money(due),r:'Add',run:function(){
+        showList('Referral status · '+(p.name||'Partner'),[
+          {ic:'＋',t:'Add ₹25,000 referral (pending)',s:'Local ledger entry',r:'Add',run:function(){var L=partnerLedger();L.unshift({id:nid(),partnerId:p.id,amount:25000,status:'pending',date:today(),note:'Quick entry'});savePartnerLedger(L);T('Referral added');}},
+          {ic:'＋',t:'Add ₹50,000 referral (pending)',s:'Local ledger entry',r:'Add',run:function(){var L=partnerLedger();L.unshift({id:nid(),partnerId:p.id,amount:50000,status:'pending',date:today(),note:'Quick entry'});savePartnerLedger(L);T('Referral added');}},
+          {ic:'✓',t:'Mark all pending as paid',s:'Clear this partner payout',r:'Mark',run:function(){var L=partnerLedger();L.forEach(function(x){if(x.partnerId===p.id)x.status='paid';});savePartnerLedger(L);T('Marked paid');}}
+        ]);
+      }};
+    });
+    showList('Partner referral ledger (local)',items,{empty:'Partner add karein.'});
+  }
+  function xPartnerPayout(){
+    var L=partnerLedger().filter(function(x){return x.status!=='paid';});
+    var items=L.map(function(x){var p=byId(A('partners'),x.partnerId);return {ic:'⏳',t:(p&&p.name)||'Partner',s:money(x.amount)+' · pending since '+x.date,r:'Pay',run:function(){x.status='paid';savePartnerLedger(partnerLedger().map(function(y){return y.id===x.id?x:y;}));T('Payout marked paid');}};});
+    showList('Pending partner payouts',items,{empty:'Koi pending payout nahi ✓'});
+  }
+  function xPartnerScore(){
+    var items=A('partners').map(function(p){
+      var rows=partnerLedger().filter(function(x){return x.partnerId===p.id;});
+      return {ic:'◉',t:p.name||'Partner',s:(p.type||'')+' · '+(p.stage||'')+' · '+rows.length+' referrals',r:'Open',run:function(){openPartnerRec(p);}};
+    });
+    showList('Partner scorecard',items,{empty:'Partner add karein.'});
+  }
+  function xPartnerLink(){
+    var items=A('partners').map(function(p){return {ic:'🔗',t:p.name||'Partner',s:'link to a client file',r:'Link',run:function(){
+      showList('Link partner to client',A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:'current partner: '+(c.partnerId?((byId(A('partners'),c.partnerId)||{}).name||''):'none'),r:'Link',run:function(){c.partnerId=p.id;c.updatedAt=Date.now();saveNow();T('Partner linked to '+clientName(c));}};}),{empty:'Client add karein.'});
+    }};});
+    showList('Partner → client link',items,{empty:'Partner add karein.'});
+  }
+
+  /* ============================================================
+     EXCHANGE
+     ============================================================ */
+  function xchObj(){var d=D();return (d&&d.exchange)||{};}
+  function xXchMatch(){
+    var x=xchObj(),leads=x.leads||[],invs=x.inventory||[];
+    if(!leads.length){showList('Smart match',[],{empty:'Lead vault empty hai. "Requirement" add karein.'});return;}
+    var items=[];
+    leads.forEach(function(l){
+      var best=null,bd=1e9;
+      invs.forEach(function(i){
+        var d=Math.abs(num(l.budgetMax||l.budget)-num(i.price||i.priceMax));
+        if(d<bd){bd=d;best=i;}
+      });
+      items.push({ic:'🎯',t:l.clientName||l.code||'Lead',s:best?('match: '+(best.projectName||best.title||'inventory')+' · '+money(num(best.price))):'no inventory match',r:'Open',run:function(){goV('exchange');}});
+    });
+    showList('Exchange smart match',items);
+  }
+  function xXchSettle(){
+    var s=xchObj().settlements||[];
+    var items=s.map(function(x){return {ic:'₹',t:x.code||'Settlement',s:money(num(x.amount||x.fee))+' · '+(x.status||'pending'),r:'Open',run:function(){goV('exchange');}};});
+    showList('Exchange settlements',items,{empty:'Koi settlement nahi.'});
+  }
+  function xXchPrivacy(){
+    var x=xchObj();
+    var on=!!x.maskAdvisors&&Object.keys(x.maskAdvisors).some(function(k){return x.maskAdvisors[k];});
+    showList('Exchange privacy',[
+      {ic:'🔐',t:on?'Advisor masking ON':'Advisor masking OFF',s:'Phone masking for shared leads',r:'Toggle',run:function(){
+        x.maskAdvisors=x.maskAdvisors||{};var me=safe(function(){return currentAdvisor();},null);
+        if(me&&me.id)x.maskAdvisors[me.id]=!x.maskAdvisors[me.id];else x.maskAdvisors.admin=!on;
+        saveNow();T('Privacy setting updated');
+      }},
+      {ic:'▤',t:'Open settlements tab',s:'Money trail',r:'Open',run:function(){goV('exchange');setTimeout(function(){var b=q('[data-xch-tab="settlements"]');if(b)b.click();},300);}},
+      {ic:'＋',t:'Add requirement lead',s:'Open exchange form',r:'Open',run:function(){var b=document.getElementById('xchNewLeadBtn');if(b)b.click();else goV('exchange');}}
+    ]);
+  }
+  /* ============================================================
+     DAY PLAN
+     ============================================================ */
+  function xDayCarry(){
+    var y=addDays(today(),-1),moved=0;
+    A('todos').forEach(function(x){if(!x.done&&x.date===y){x.date=today();x.updatedAt=Date.now();moved++;}});
+    if(moved){saveNow();refresh();T(moved+' tasks aaj carry forward ho gaye');}else T('Kal ke koi pending tasks nahi');
+  }
+  function xDayFocus(){
+    var start=num(localGet('bcs_focus_241',0)),mins=25,left=start?mins-Math.floor((Date.now()-start)/60000):mins;
+    showList('Focus session',[
+      {ic:'▶',t:'Start 25-minute focus',s:start?('running · '+Math.max(0,left)+' min left'):'Deep work timer',r:'Start',run:function(){localSet('bcs_focus_241',Date.now());T('Focus started · 25:00');setTimeout(function(){T('Focus session complete — break lein');},25*60000);}},
+      {ic:'■',t:'Stop focus',s:'Clear timer',r:'Stop',run:function(){localSet('bcs_focus_241',0);T('Focus stopped');}},
+      {ic:'☑',t:'Add focus task',s:'Open day plan task input',r:'Open',run:function(){goV('dayplan');setTimeout(function(){var i=document.getElementById('tTitle');if(i){i.focus();i.scrollIntoView({block:'center'});}},250);}}
+    ],{summary:'<div class="p241-stat"><div><b>'+(start?Math.max(0,left):25)+'</b><span>minutes remaining</span></div><div><b>'+A('todos').filter(function(x){return x.date===today()&&x.done;}).length+'</b><span>done today</span></div></div>'});
+  }
+  function xDayRecurring(){
+    var todayTasks=A('todos').filter(function(x){return x.date===today();});
+    if(!todayTasks.length){T('Aaj koi task nahi',true);return;}
+    var n=0;
+    todayTasks.forEach(function(x){
+      var copy={id:nid(),date:addDays(today(),1),title:x.title,time:x.time,note:x.note,priority:x.priority,done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()};
+      if(!A('todos').some(function(y){return y.date===copy.date&&y.title===copy.title;})){db.todos.push(copy);n++;}
+    });
+    saveNow();refresh();T(n+' tasks kal ke liye copy ho gaye');
+  }
+  function xDayTemplates(){
+    var tpl=[['Call 5 leads','10:00','high'],['Site visit follow-up','11:30','normal'],['Share 3 shortlists','15:00','normal'],['Payment reminder calls','16:00','high'],['End-of-day report','18:00','low']];
+    showList('Quick task templates',tpl.map(function(x){return {ic:'☑',t:x[0],s:x[1]+' · '+x[2]+' priority',r:'Add',run:function(){
+      db.todos.push({id:nid(),date:today(),title:x[0],time:x[1],note:'From template',priority:x[2],done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();refresh();T('Task added');
+    }};}));
+  }
+  function xDayEod(){
+    var ts=A('todos').filter(function(x){return x.date===today();});
+    var done=ts.filter(function(x){return x.done;});
+    showText('End-of-day report · '+today(),['END-OF-DAY REPORT','', 'Tasks planned: '+ts.length,'Tasks done: '+done.length,'Pending: '+(ts.length-done.length),'Completion: '+(ts.length?Math.round(done.length/ts.length*100):0)+'%','',
+      done.length?'Done:':'',].concat(done.map(function(x){return '✓ '+x.title;})).concat(['','Pending:']).concat(ts.filter(function(x){return !x.done;}).map(function(x){return '· '+x.title;})).concat(['','Local report · BCS Desk v241']).join('\n'));
+  }
+  function xDayBlocks(){
+    var slots=[['09:30–11:00','calls & follow-ups'],['11:00–13:00','site visits / meetings'],['14:00–16:00','shortlists & paperwork'],['16:00–18:00','payment follow-ups'],['18:00–18:30','end-of-day report']];
+    showList('Suggested time blocks',slots.map(function(s){return {ic:'◷',t:s[0],s:s[1],r:'Plan',run:function(){
+      db.todos.push({id:nid(),date:today(),title:s[1],time:s[0].slice(0,5),note:'Time block',priority:'normal',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();refresh();T('Block added');
+    }};}));
+  }
+
+  /* ============================================================
+     ADVISORY
+     ============================================================ */
+  function xAdvDrafts(){
+    var items=A('clients').filter(function(c){return (c.projectIds||[]).length||c.requirement;}).map(function(c){
+      return {ic:'▤',t:clientName(c),s:(c.projectIds||[]).length+' shortlisted · '+money(clientBudget(c)),r:'Open',run:function(){openClientRec(c);}};
+    });
+    showList('Saved advisory briefs',items,{empty:'Abhi koi client brief nahi. Advisory me requirement fill karke save karein.'});
+  }
+  function xAdvAuto(){
+    goV('advisory');
+    setTimeout(function(){var b=document.getElementById('advApply');if(b){b.click();T('Advisory match chala — results neeche dekhein');}else T('Advisory form khula hai — requirement bharein');},350);
+    T('Advisory match start…');
+  }
+  function xAdvCompare(){
+    var ps=A('projects').slice(0,3);
+    if(!ps.length){T('Compare ke liye projects nahi',true);return;}
+    xProjCompare();
+  }
+  function xAdvBrief(){
+    var b=document.getElementById('advBriefPack');if(b){b.click();return;}
+    var items=A('clients').map(function(c){return {ic:'▤',t:clientName(c),s:(c.projectIds||[]).length+' projects',r:'Open',run:function(){openClientRec(c);}};});
+    showList('Client brief pack',items,{empty:'Client briefs add karein.'});
+  }
+  function xAdvAfford(){
+    var bmin=num((document.getElementById('advBudgetMin')||{}).value),bmax=num((document.getElementById('advBudgetMax')||{}).value);
+    var max=Math.max(bmin,bmax);
+    showText('Affordability strip',['AFFORDABILITY (INDICATIVE)','','Budget: '+money(max*100000),'Down payment 20%: '+money(max*100000*0.2),'Loan 80%: '+money(max*100000*0.8),'EMI @8.5% / 20y: '+money(Math.round(max*100000*0.8*0.00868)),'','EMI is a rough guide, not a bank offer. Verify with lender.'].join('\n'));
+  }
+  function xAdvWhy(){
+    var items=A('projects').map(function(p){return {ic:'📝',t:projectName(p),s:String(p.remarks||p.pros||'—').split('\n')[0].slice(0,58),r:'Why',run:function(){
+      showText('Why this project · '+projectName(p),['WHY THIS PROJECT','',projectName(p),'','Remarks:',(p.remarks||'—'),'','Pros:',(p.pros||'—'),'','Cons:',(p.cons||'—'),'','Verify all figures with the developer before sharing.'].join('\n'));
+    }};});
+    showList('Why this project notes',items,{empty:'Koi project nahi.'});
+  }
+
+  /* ============================================================
+     NEWS
+     ============================================================ */
+  function xNewsDigest(){
+    var L=['BCS NEWS DIGEST','Week ending '+today(),''];
+    A('news').slice(0,12).forEach(function(n,i){L.push((i+1)+'. '+(n.title||'')+' · '+(n.date||'')+' · '+(n.source||''));if(n.url)L.push('   '+n.url);});
+    L.push('','Local saved headlines only. Verify source before sharing.');
+    showText('News digest',L.join('\n'));
+  }
+  function xNewsFresh(){
+    var items=A('news').map(function(n){var d=n.date?ageDays(n.date):999;return {ic:'📰',t:n.title||'News',s:(n.source||'')+' · '+(d===999?'no date':d+'d old')+(d>30?' · verify':' · fresh'),r:'Open',run:function(){openNewsRec(n);}};});
+    showList('News freshness',items,{empty:'Koi news saved nahi.'});
+  }
+  function xNewsLater(){
+    var later=localGet('bcs_readlater_241',[]);
+    var items=A('news').map(function(n){
+      var on=later.indexOf(n.id)>-1;
+      return {ic:on?'★':'☆',t:n.title||'News',s:(n.source||'')+' · '+(on?'read later':'tap to save'),r:on?'Remove':'Save',run:function(){
+        var l=localGet('bcs_readlater_241',[]);var i=l.indexOf(n.id);if(i>-1)l.splice(i,1);else l.push(n.id);localSet('bcs_readlater_241',l);T(i>-1?'Removed from read later':'Saved to read later');
+      }};
+    });
+    showList('Read later',items,{empty:'Koi news saved nahi.'});
+  }
+  function xNewsTags(){
+    var map={};
+    var keys=['ajmer','tonk','sikar','ring road','jagatpura','vaishali','mansarovar','sitapura','rera','jda','metro'];
+    A('news').forEach(function(n){var s=((n.title||'')+' '+(n.summary||'')).toLowerCase();keys.forEach(function(k){if(s.indexOf(k)>-1)map[k]=(map[k]||0)+1;});});
+    showList('Corridor / topic tags',Object.keys(map).map(function(k){return {ic:'#',t:k,s:map[k]+' mentions',r:map[k]+''};}),{empty:'Koi matching tag nahi.'});
+  }
+  function xNewsIdea(){
+    var items=A('news').slice(0,15).map(function(n){return {ic:'💡',t:n.title||'News',s:n.source||'',r:'Create',run:function(){
+      db.videoIdeas=db.videoIdeas||[];db.videoIdeas.push({id:nid(),title:'Reel idea — '+(n.title||''),note:(n.summary||'')+' | Source: '+(n.url||''),status:'idea',createdAt:Date.now(),updatedAt:Date.now()});saveNow();T('Video idea saved');
+    }};});
+    showList('News → video idea',items,{empty:'Koi news saved nahi.'});
+  }
+
+  /* ============================================================
+     AUCTIONS
+     ============================================================ */
+  function aucArr(){return A('auctions');}
+  function aucTitle(a){return a.title||a.property||a.bank||'Auction';}
+  function aucPrice(a){return num(a.reservePrice||a.reserve||a.price||a.emd);}
+  function xAucFit(){
+    var items=aucArr().map(function(a){
+      var best=null,bs=0;
+      A('clients').forEach(function(c){var b=clientBudget(c),p=aucPrice(a);var s=0;if(b&&p){if(p<=b*1.1)s+=60;else if(p<=b*1.4)s+=30;}if(s>bs){bs=s;best=c;}});
+      return {ic:'🔨',t:aucTitle(a),s:best?(clientName(best)+' · '+bs+'% fit · '+money(aucPrice(a))):money(aucPrice(a)),r:'Open',run:function(){goV('auctions');}};
+    });
+    showList('Auction → client fit',items,{empty:'Koi auction saved nahi.'});
+  }
+  function xAucEmd(){
+    var items=aucArr().map(function(a){var p=aucPrice(a);return {ic:'₹',t:aucTitle(a),s:'reserve '+money(p)+' · indicative EMD 10% '+money(p*0.1),r:'Open',run:function(){goV('auctions');}};});
+    showList('EMD / fee calculator',items,{empty:'Koi auction saved nahi.'});
+  }
+  function xAucResult(){
+    var items=aucArr().map(function(a){return {ic:'◎',t:aucTitle(a),s:'current: '+(a.status||'tracked')+(a.finalPrice?' · final '+money(a.finalPrice):''),r:'Set',run:function(){
+      showList('Result · '+aucTitle(a),[
+        {ic:'✓',t:'Won — mark result',s:'Set status won',r:'Won',run:function(){a.status='won';a.finalPrice=a.finalPrice||aucPrice(a);a.updatedAt=Date.now();saveNow();T('Auction marked won');}},
+        {ic:'✕',t:'Lost — mark result',s:'Set status lost',r:'Lost',run:function(){a.status='lost';a.updatedAt=Date.now();saveNow();T('Auction marked lost');}},
+        {ic:'↺',t:'Reset to tracked',s:'Clear result',r:'Reset',run:function(){a.status='tracked';a.updatedAt=Date.now();saveNow();T('Reset');}}
+      ]);
+    }};});
+    showList('Auction results',items,{empty:'Koi auction saved nahi.'});
+  }
+  function xAucRemind(){
+    var items=aucArr().map(function(a){return {ic:'⏰',t:aucTitle(a),s:'date '+(a.date||a.auctionDate||'—'),r:'Remind',run:function(){
+      db.todos.push({id:nid(),date:a.date||a.auctionDate||addDays(today(),1),title:'Auction: '+aucTitle(a),time:'09:00',note:'EMD/date verify karein',priority:'high',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();T('Auction reminder added');
+    }};});
+    showList('Auction reminders',items,{empty:'Koi auction saved nahi.'});
+  }
+  function xAucCity(){
+    var map={};aucArr().forEach(function(a){var k=a.city||a.state||'Unknown';map[k]=(map[k]||0)+1;});
+    showList('Auction city analytics',Object.keys(map).map(function(k){return {ic:'◉',t:k,s:map[k]+' auctions',r:map[k]+''};}),{empty:'Koi auction saved nahi.'});
+  }
+
+  /* ============================================================
+     REEL DM
+     ============================================================ */
+  function rdObj(){var d=D();return (d&&d.reeldm)||{};}
+  function xRdTest(){
+    var rules=rdObj().rules||[];
+    showList('Rule tester',rules.map(function(r){return {ic:'⌕',t:r.name||'Rule',s:(r.keywords||'general')+' → reply ready',r:'Preview',run:function(){
+      var reply=String(r.reply||'').replace(/\{name\}/g,'Client').replace(/\{reel\}/g,'your reel').replace(/\{advisor\}/g,'Ajay').replace(/\{company\}/g,'BCS');
+      showText('Reply preview · '+(r.name||'Rule'),reply);
+    }};}),{empty:'Koi reply rule nahi.'});
+  }
+  function xRdAnalytics(){
+    var x=rdObj(),inbox=x.inbox||[],queue=x.queue||[];
+    showList('Reel DM analytics',[
+      {ic:'▤',t:'Inbox comments',s:inbox.length+' total',r:inbox.length+''},
+      {ic:'✎',t:'Drafts in queue',s:queue.length+' waiting',r:queue.length+''},
+      {ic:'✓',t:'Approved',s:queue.filter(function(q){return q.status==='approved';}).length+' ready',r:'—'},
+      {ic:'⤓',t:'Export inbox CSV',s:'Comments + replies',r:'Export',run:function(){
+        var rows=[['Name','Username','Comment','Reel','Status']];inbox.forEach(function(i){rows.push([i.name||'',i.username||'',i.comment||'',i.reel||'',i.status||'']);});csv(rows,'bcs-reeldm-inbox-'+today()+'.csv');
+      }}
+    ]);
+  }
+  function xRdSchedule(){
+    var q=rdObj().queue||[];
+    var items=q.filter(function(x){return !x.scheduledAt;}).map(function(x){return {ic:'◷',t:x.name||x.username||'Reply',s:x.comment||'',r:'Tomorrow',run:function(){
+      x.scheduledAt=addDays(today(),1);x.updatedAt=Date.now();saveNow();T('Scheduled for tomorrow (manual send)');
+    }};});
+    showList('Queue scheduler · manual send only',items,{empty:'Queue clear hai.'});
+  }
+  function xRdTemplates(){
+    var rules=rdObj().rules||[];
+    showList('Reply template library',rules.map(function(r){return {ic:'⧉',t:r.name||'Reply',s:(r.reply||'').slice(0,70),r:'Copy',run:function(){copyText(r.reply||'','Reply copied');}};}),{empty:'Koi reply rule nahi.'});
+  }
+  function xRdLead(){
+    var inbox=rdObj().inbox||[];
+    var items=inbox.filter(function(i){return !i.leadId;}).map(function(i){return {ic:'🎯',t:i.name||i.username||'Commenter',s:(i.comment||'').slice(0,50),r:'To lead',run:function(){
+      var l={id:nid(),name:i.name||i.username||'Instagram lead',phone:'',type:'buyer',profession:'',source:'Instagram reel',locality:'',budgetMin:null,budgetMax:null,requirement:i.comment||'',status:'New',notes:'From reel DM inbox',clientId:'',lastContactAt:'',createdAt:Date.now(),updatedAt:Date.now()};
+      db.leadgen=db.leadgen||{};db.leadgen.leads=db.leadgen.leads||[];db.leadgen.leads.push(l);i.leadId=l.id;i.updatedAt=Date.now();saveNow();T('Inbox item → lead');
+    }};});
+    showList('Inbox → lead',items,{empty:'Koi new inbox item nahi.'});
+  }
+  function xRdCompliance(){
+    showText('Compliance checklist',['INSTAGRAM DM — HONEST LIMITS','','✓ Only official Meta APIs / manual copy-paste.','✓ No bulk auto-send, no login scraping.','✓ 24-hour standard reply window (7 days for some click-to-DM ads).','✓ Rate limit: 300 calls/sec/account — but keep human pace.','✓ App review + OAuth + webhook hosting required for automatic sending.','✓ Every reply needs human approval in this desk.','✓ No client data leaves this device.','','Sources: developers.facebook.com/docs/messenger-platform/instagram'].join('\n'));
+  }
+
+  /* ============================================================
+     LINKS
+     ============================================================ */
+  function linkUsage(){return localGet('bcs_link_usage_241',{});}
+  function bumpLink(id){var u=linkUsage();u[id]=(u[id]||0)+1;localSet('bcs_link_usage_241',u);}
+  function xLinksUsage(){
+    var u=linkUsage();
+    var items=A('links').map(function(l){return {ic:'🔗',t:l.name||l.url,s:(u[l.id]||0)+' opens · '+(l.url||'').replace(/^https?:\/\//,'').slice(0,50),r:'Open',run:function(){bumpLink(l.id);safe(function(){bcsOpenInApp(l.name||'Link',l.url);},window.open(l.url,'_blank','noopener'));}};})
+      .sort(function(a,b){return parseInt(b.s)-parseInt(a.s);});
+    showList('Link usage (local)',items,{empty:'Koi link saved nahi.'});
+  }
+  function xLinksDupes(){
+    var map={},items=[];
+    A('links').forEach(function(l){var k=String(l.url||'').replace(/\/+$/,'').toLowerCase();if(!k)return;if(!map[k])map[k]=[];map[k].push(l);});
+    Object.keys(map).forEach(function(k){if(map[k].length>1)map[k].forEach(function(l){items.push({ic:'⚠',t:l.name||l.url,s:'duplicate URL · '+(l.categoryId||''),r:'Open',run:function(){safe(function(){bcsOpenInApp(l.name||'Link',l.url);});}});});});
+    showList('Duplicate URLs',items,{empty:'Koi duplicate link nahi ✓'});
+  }
+  function xLinksFav(){
+    var fav=localGet('bcs_linkfav_241',[]);
+    var items=A('links').map(function(l){var on=fav.indexOf(l.id)>-1;return {ic:on?'★':'☆',t:l.name||l.url,s:(l.url||'').replace(/^https?:\/\//,'').slice(0,55),r:on?'Remove':'Fav',run:function(){
+      var f=localGet('bcs_linkfav_241',[]);var i=f.indexOf(l.id);if(i>-1)f.splice(i,1);else f.push(l.id);localSet('bcs_linkfav_241',f);T(i>-1?'Removed':'Favourite added');
+    }};});
+    showList('Favourite links',items,{empty:'Koi link saved nahi.'});
+  }
+  function xLinksCopySet(){
+    var txt=A('links').map(function(l){return (l.name||'')+' — '+(l.url||'');}).join('\n');
+    showText('All saved links',txt||'Koi link nahi.');
+  }
+
+  /* ============================================================
+     TERMINOLOGY
+     ============================================================ */
+  function xTmExplain(){
+    var items=A('terminology').slice(0,40).map(function(x){return {ic:'Aa',t:x.term||'Term',s:(x.hi?'('+x.hi+') · ':'')+(x.meaning||'').slice(0,60),r:'Explain',run:function(){
+      showText('Explain · '+(x.term||''),['CLIENT EXPLANATION','',(x.term||'')+(x.hi?' ('+x.hi+')':''),'',(x.meaning||''),'',x.example?('Example: '+x.example):'',x.calc?('Formula: '+x.calc):'','','Simple Hindi: Is term ka matlab '+(x.meaning||'').slice(0,120)+'. Dhyaan rahe — final numbers documents se verify karein.'].join('\n'));
+    }};});
+    showList('Explain a term to a client',items,{empty:'Koi term nahi.'});
+  }
+  function xTmRecent(){
+    var rec=localGet('bcs_tm_recent_241',[]);
+    var items=rec.map(function(id){var x=byId(A('terminology'),id);return x?{ic:'Aa',t:x.term,s:(x.meaning||'').slice(0,50),r:'Open',run:function(){showText('Term · '+(x.term||''),(x.meaning||'')+'\n\n'+(x.example||''));}}:null;}).filter(Boolean);
+    showList('Recently viewed terms',items,{empty:'Abhi koi term nahi dekha.'});
+  }
+  function xTmQuiz(){
+    var terms=A('terminology').filter(function(x){return x.meaning;}).slice(0,5);
+    if(terms.length<3){T('Quiz ke liye terms nahi',true);return;}
+    var items=terms.map(function(x){return {ic:'?',t:x.term||'Term',s:'Tap to reveal meaning',r:'Reveal',run:function(){showText('Quiz answer · '+(x.term||''),(x.meaning||''));}};});
+    showList('5-term quiz',items);
+  }
+
+  /* ============================================================
+     TAX
+     ============================================================ */
+  function xTaxTask(){
+    var items=A('taxArticles').slice(0,20).map(function(x){return {ic:'☑',t:x.title||'Article',s:(x.cat||'')+' · add action as task',r:'Add task',run:function(){
+      db.todos.push({id:nid(),date:addDays(today(),1),title:'Tax action: '+(x.title||''),time:'10:00',note:(x.action||'').slice(0,200),priority:'normal',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();T('Tax action added to day plan');
+    }};});
+    showList('Tax article → action',items,{empty:'Koi tax article nahi.'});
+  }
+  function xTaxAttach(){
+    var items=A('taxArticles').slice(0,20).map(function(x){return {ic:'📎',t:x.title||'Article',s:'attach to a client note',r:'Attach',run:function(){
+      showList('Attach to client',A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:'—',r:'Attach',run:function(){c.notes=(c.notes||'')+'\n[Tax] '+(x.title||'')+' — '+(x.url||'');c.updatedAt=Date.now();saveNow();T('Attached to '+clientName(c));}};}),{empty:'Client add karein.'});
+    }};});
+    showList('Attach tax knowledge',items,{empty:'Koi tax article nahi.'});
+  }
+  function xTaxFy(){
+    showList('FY preset',['2025-26','2026-27','2027-28'].map(function(fy){return {ic:'◷',t:fy,s:fy==='2026-27'?'current default':'set label',r:'Set',run:function(){
+      var el=document.getElementById('taxFyLabel');if(el)el.textContent=fy;localSet('bcs_tax_fy_241',fy);T('FY label set to '+fy);
+    }};}));
+  }
+  function xTaxSources(){
+    var items=A('taxArticles').filter(function(x){return x.url;}).slice(0,25).map(function(x){return {ic:'↗',t:x.title||'Article',s:x.source||x.url,r:'Open',run:function(){safe(function(){bcsOpenInApp(x.source||'Source',x.url);});}};});
+    showList('Official sources',items,{empty:'Koi source URL nahi.'});
+  }
+
+  /* ============================================================
+     CALC
+     ============================================================ */
+  function calcSnapshot(){
+    var v=viewEl();
+    var vals={};
+    qa('input[id],select[id]',v).forEach(function(el){if(el.value&&el.type!=='hidden')vals[el.id]=el.value;});
+    var out=String((q('#calcEmiResult,.calc-result,#emOut')||{}).innerText||'').replace(/\s+/g,' ').trim();
+    return {at:Date.now(),vals:vals,out:out};
+  }
+  function xCalcSave(){
+    showList('Save calculation to client',A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:'attach current calculator snapshot',r:'Save',run:function(){
+      var s=calcSnapshot();c.notes=(c.notes||'')+'\n[Calc '+today()+'] '+JSON.stringify(s.vals).slice(0,300);c.updatedAt=Date.now();saveNow();T('Calculation attached to '+clientName(c));
+    }};}),{empty:'Client add karein.'});
+  }
+  function xCalcHistory(){
+    var rows=localGet('bcs_calc_history_241',[]);
+    showList('Calculation history',rows.slice(0,15).map(function(r){return {ic:'▤',t:new Date(r.at).toLocaleString('en-IN'),s:r.out||JSON.stringify(r.vals).slice(0,60),r:'Copy',run:function(){copyText(JSON.stringify(r.vals,null,2),'Calculation copied');}};}),{
+      empty:'Koi saved calculation nahi.',
+      footer:'<div class="p241-save"><button type="button" class="p241-btn pri" data-p241="calcsave">+ Save current</button></div>'
+    });
+  }
+  function xCalcAfford(){
+    showList('Affordability check',A('clients').map(function(c){
+      var budget=clientBudget(c);var loan=budget*0.8;
+      return {ic:'🏦',t:clientName(c),s:'budget '+money(budget)+' · EMI '+money(Math.round(loan*0.00868))+'/mo',r:'Open',run:function(){openClientRec(c);}};
+    }),{empty:'Client add karein.'});
+  }
+  function xCalcPresets(){
+    showList('Stamp duty presets (Rajasthan)',[
+      {ic:'▦',t:'Urban / municipal',s:'use current rates studio values',r:'Open',run:function(){var s=document.getElementById('rtStamp');if(s){s.focus();s.scrollIntoView({block:'center'});}}},
+      {ic:'▦',t:'Rural / agriculture',s:'lower stamp + surcharge',r:'Open',run:function(){var s=document.getElementById('rtStamp');if(s)s.focus();}},
+      {ic:'₹',t:'Open rates studio',s:'edit and save FY rates',r:'Open',run:function(){var el=document.getElementById('ratesStudio');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}}
+    ]);
+  }
+
+  /* ============================================================
+     PULSE
+     ============================================================ */
+  function xPulseCompare(){
+    var map={};
+    A('projects').forEach(function(p){var k=p.corridor||'other';var r=num(p.pricePerUnit)||num(p.priceMax)*100000;if(!map[k])map[k]={n:0,sum:0};map[k].n++;map[k].sum+=r;});
+    var items=Object.keys(map).map(function(k){return {ic:'▥',t:k,s:map[k].n+' projects · avg '+money(map[k].sum/Math.max(1,map[k].n)),r:'Open',run:function(){goV('projects');}};});
+    showList('Corridor comparison',items,{empty:'Koi project nahi.'});
+  }
+  function xPulseAlert(){
+    var cur=num(localGet('bcs_pulse_alert_241',0));
+    showList('Rate alert (local)',[
+      {ic:'🔔',t:'Set +5% alert',s:'note a threshold on this device',r:'Set',run:function(){localSet('bcs_pulse_alert_241',5);T('Alert set: +5%');}},
+      {ic:'🔔',t:'Set +10% alert',s:'note a threshold on this device',r:'Set',run:function(){localSet('bcs_pulse_alert_241',10);T('Alert set: +10%');}},
+      {ic:'✕',t:'Clear alert',s:cur?('current '+cur+'%'):'none set',r:'Clear',run:function(){localSet('bcs_pulse_alert_241',0);T('Alert cleared');}}
+    ]);
+  }
+  function xPulseHistory(){
+    var h=localGet('bcs_pulse_hist_241',[]);
+    showList('Market snapshots',h.slice(0,12).map(function(x){return {ic:'▤',t:new Date(x.at).toLocaleString('en-IN'),s:(x.text||'').slice(0,80),r:'View',run:function(){showText('Snapshot',x.text||'');}};}),{
+      empty:'Koi snapshot nahi.',
+      footer:'<div class="p241-save"><button type="button" class="p241-btn pri" data-p241="pulsesave">+ Save current market strip</button></div>'
+    });
+  }
+
+  /* ============================================================
+     JAIPUR MAP
+     ============================================================ */
+  function xJpSaved(){
+    var sp=A('jaipurSaved');
+    if(!sp.length){safe(function(){sp=(JSON.parse(localStorage.getItem('bcs_jaipur_saved_places_v1')||'[]'));});}
+    var items=sp.slice(0,30).map(function(x){return {ic:'📍',t:x.name||'Saved place',s:(x.note||x.url||'').slice(0,60),r:'Share',run:function(){
+      var u=x.url||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name||''));
+      safe(function(){bcsOpenInApp(x.name||'Map point',u);},window.open(u,'_blank','noopener'));
+    }};});
+    showList('Saved map places',items,{empty:'Koi saved place nahi — map par save karein.'});
+  }
+  function xJpDistance(){
+    var items=A('projects').map(function(p){
+      var c=(p.connectivity||[]).map(function(x){return x.label+': '+x.distance;}).join(' · ');
+      return {ic:'🧭',t:projectName(p),s:c||'no connectivity saved',r:'Open',run:function(){openProjRec(p);}};
+    });
+    showList('Project connectivity / distance notes',items,{empty:'Koi project nahi.'});
+  }
+  function xJpLinks(){
+    showList('Map links & offline fallback',[
+      {ic:'↗',t:'Open Jaipur map',s:'Projects + saved pins',r:'Open',run:function(){goV('jaipur');}},
+      {ic:'↗',t:'Google Maps Jaipur',s:'External map',r:'Open',run:function(){window.open('https://www.google.com/maps/search/?api=1&query=Jaipur','_blank','noopener');}},
+      {ic:'↗',t:'Open projects',s:'Project board',r:'Open',run:function(){goV('projects');}},
+      {ic:'↗',t:'Open inventory',s:'Plot matrix',r:'Open',run:function(){goV('inventory');}}
+    ]);
+  }
+
+  /* ============================================================
+     TEMPLATES
+     ============================================================ */
+  function tplMerge(text,c){
+    var p=(c.projectIds||[]).map(function(id){return projById(id);}).filter(Boolean)[0];
+    return String(text||'')
+      .replace(/\{name\}/g,clientName(c))
+      .replace(/\{client\}/g,clientName(c))
+      .replace(/\{budget\}/g,money(clientBudget(c)))
+      .replace(/\{area\}/g,(c.corridors||[]).join(', ')||(c.locality||''))
+      .replace(/\{project\}/g,p?projectName(p):'')
+      .replace(/\{advisor\}/g,'Ajay Sharma')
+      .replace(/\{company\}/g,'Business City Square');
+  }
+  function xTplMerge(){
+    var items=A('templates').map(function(tp){return {ic:'▤',t:tp.name||'Template',s:(tp.scope||'')+' · '+(tp.content||'').slice(0,50),r:'Merge',run:function(){
+      showList('Merge with client · '+(tp.name||''),A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:'—',r:'Preview',run:function(){
+        showText('Merged · '+clientName(c),tplMerge(tp.content,c));
+      }};}),{empty:'Client add karein.'});
+    }};});
+    showList('Template variable merge',items,{empty:'Koi template nahi.'});
+  }
+  function xTplUsage(){
+    var u=localGet('bcs_tpl_usage_241',{});
+    showList('Template usage',A('templates').map(function(tp){return {ic:'▤',t:tp.name||'Template',s:(u[tp.id]||0)+' copies · '+(tp.scope||''),r:'Copy',run:function(){
+      var uu=localGet('bcs_tpl_usage_241',{});uu[tp.id]=(uu[tp.id]||0)+1;localSet('bcs_tpl_usage_241',uu);copyText(tp.content||'','Template copied');
+    }};}),{empty:'Koi template nahi.'});
+  }
+  function xTplDup(){
+    showList('Duplicate a template',A('templates').map(function(tp){return {ic:'⧉',t:tp.name||'Template',s:'copy this template',r:'Duplicate',run:function(){
+      db.templates.push({id:nid(),name:(tp.name||'Template')+' copy',scope:tp.scope,refId:tp.refId,category:tp.category,content:tp.content,createdAt:Date.now(),updatedAt:Date.now()});saveNow();refresh();T('Template duplicated');
+    }};}),{empty:'Koi template nahi.'});
+  }
+  function xTplWa(){
+    showList('WhatsApp a template',A('templates').map(function(tp){return {ic:'💬',t:tp.name||'Template',s:'pick a client, then open wa.me',r:'Chat',run:function(){
+      showList('Send to client',A('clients').filter(function(c){return c.phone;}).map(function(c){return {ic:'👤',t:clientName(c),s:c.phone,r:'Open',run:function(){openWa(c.phone,tplMerge(tp.content,c));}};}),{empty:'Koi client phone nahi.'});
+    }};}),{empty:'Koi template nahi.'});
+  }
+
+  /* ============================================================
+     APPLICATIONS
+     ============================================================ */
+  function xAppTrack(){
+    var s=localGet('bcs_app_track_241',{});
+    var names=['Content Growth Studio','Google field kit','Adobe Express','EZWrite board','Video Studio','Voice Studio'];
+    showList('Application tracker',names.map(function(n){
+      var cur=s[n]||'not set';
+      return {ic:'▤',t:n,s:'status: '+cur,r:'Cycle',run:function(){
+        var order=['not set','trying','using','dropped'];var i=order.indexOf(cur);var next=order[(i+1)%order.length];var o=localGet('bcs_app_track_241',{});o[n]=next;localSet('bcs_app_track_241',o);T(n+' → '+next);
+      }};
+    }));
+  }
+  function xAppChecklist(){
+    var checked=localGet('bcs_app_check_241',{});
+    var items=['Free plan confirmed','No card required','Data export works','Works on phone','Privacy checked'];
+    showList('Setup checklist',items.map(function(x,i){return {ic:checked[i]?'✓':'○',t:x,s:checked[i]?'done':'tap to mark',r:checked[i]?'Done':'Mark',run:function(){
+      var o=localGet('bcs_app_check_241',{});o[i]=!o[i];localSet('bcs_app_check_241',o);T('Checklist updated');
+    }};}));
+  }
+  function xAppRemind(){
+    db.todos.push({id:nid(),date:addDays(today(),1),title:'Review applications setup',time:'17:00',note:'Check trackers + notes',priority:'low',done:false,doneAt:null,createdAt:Date.now(),updatedAt:Date.now()});saveNow();T('Reminder added');
+  }
+  function xAppFees(){
+    var rows=localGet('bcs_app_fees_241',[]);
+    showList('Tool spend log (local)',rows.slice(0,12).map(function(r){return {ic:'₹',t:r.name,s:money(r.amount)+' · '+r.date,r:'—'};}),{
+      empty:'Koi spend entry nahi.',
+      footer:'<div class="p241-save"><button type="button" class="p241-btn" data-p241="appfee">+ Add ₹0 entry</button></div>'
+    });
+  }
+
+  /* ============================================================
+     VIDEO STUDIO
+     ============================================================ */
+  function xVsTeleprompter(){
+    var txt=String((document.getElementById('vsRawInput')||{}).value||'').trim()||'Yahan script likhein — phir teleprompter kholein.';
+    var ov=document.getElementById('p241Prompter');
+    if(ov)ov.remove();
+    ov=document.createElement('div');ov.id='p241Prompter';
+    ov.style.cssText='position:fixed;inset:0;z-index:9999;background:#0b0f0c;color:#fff;display:flex;flex-direction:column;padding:24px';
+    ov.innerHTML='<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font:700 14px DM Sans,sans-serif">Teleprompter</b><div style="display:flex;gap:6px"><button type="button" id="p241PromSize" style="padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#fff">A+</button><button type="button" id="p241PromClose" style="padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#fff">✕ Close</button></div></div><div id="p241PromText" style="flex:1;overflow:auto;font:600 clamp(26px,6vw,58px)/1.45 Fraunces,serif;white-space:pre-wrap"></div>';
+    document.body.appendChild(ov);
+    var box=ov.querySelector('#p241PromText');box.textContent=txt;
+    var size=0;ov.querySelector('#p241PromSize').onclick=function(){size=(size+1)%3;box.style.fontSize=['clamp(26px,6vw,58px)','clamp(32px,8vw,76px)','clamp(20px,4.5vw,44px)'][size];};
+    ov.querySelector('#p241PromClose').onclick=function(){ov.remove();};
+  }
+  function xVsShotList(){
+    showText('Reel shot list template',['REEL SHOT LIST','','1. Hook — 0:00–0:03 (project / price / question)','2. Location — 0:03–0:08 (road, landmark)','3. Project entry — 0:08–0:15','4. Plot / unit walk — 0:15–0:28','5. Price + size card — 0:28–0:34','6. Trust / approval / RERA — 0:34–0:40','7. CTA — comment “RATE” (no auto-DM)','','Keep captions on, verify all figures with developer.'].join('\n'));
+  }
+  function xVsChecklist(){
+    var ck=localGet('bcs_vs_check_241',{});
+    var list=['Script checked — no invented figures','Price/area verified with developer','Permissions for music/clips','Captions spell-checked','1080×1920 selected','File name + project tag','Export and watch once'];
+    showList('Pre-export checklist',list.map(function(x,i){
+      var on=!!ck[i];
+      return {ic:on?'✓':'○',t:x,s:on?'done':'confirm before export',r:on?'Done':'Mark',run:function(){
+        var o=localGet('bcs_vs_check_241',{});o[i]=!o[i];localSet('bcs_vs_check_241',o);T(o[i]?'Marked ✓':'Unmarked');xVsChecklist();
+      }};
+    }));
+  }
+  function xVsBrand(){
+    var b=localGet('bcs_brand_241',{colors:'',font:'',cta:''});
+    showText('Brand preset (local)',JSON.stringify(b,null,2));
+  }
+  function xVsCaption(){
+    var c=String((document.getElementById('vsCaption')||{}).value||'').trim();
+    if(!c){T('Caption input khali hai',true);return;}
+    dlText('bcs-caption-'+today()+'.txt',c);
+  }
+  function xVsIdea(){
+    db.videoIdeas=db.videoIdeas||[];
+    var raw=String((document.getElementById('vsRawInput')||{}).value||'').trim()||'New reel idea';
+    db.videoIdeas.push({id:nid(),title:raw.slice(0,80),note:'From Video Studio prompt',status:'idea',createdAt:Date.now(),updatedAt:Date.now()});
+    saveNow();T('Video idea saved');
+  }
+
+  /* ============================================================
+     WHITEBOARD
+     ============================================================ */
+  function clickId(id){var el=document.getElementById(id);if(el){el.click();return true;}return false;}
+  function xWbTemplate(){
+    showList('Board templates',[
+      {ic:'▦',t:'2-project comparison',s:'create a page + pen',r:'Add',run:function(){clickId('ezbAddPageTop');T('New page added');}},
+      {ic:'▦',t:'Site plan sketch',s:'use pen + rect',r:'Tools',run:function(){var b=q('[data-ezb-tool="rect"]');if(b)b.click();else T('Rect tool select karein');}},
+      {ic:'▦',t:'Client meeting notes',s:'text + note tools',r:'Tools',run:function(){var b=q('[data-ezb-tool="text"]');if(b)b.click();else T('Text tool select karein');}}
+    ]);
+  }
+  function xWbExport(){clickId('ezbExport');}
+  function xWbShare(){
+    var txt='BCS local whiteboard — saved on this device only. Export PNG from Whiteboard → Export.';
+    copyText(txt,'Share note copied');
+  }
+  function xWbNotes(){
+    var el=document.getElementById('ezbScratch');
+    if(!el){T('Scratch pad nahi mila',true);return;}
+    el.focus();el.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  function xWbPages(){
+    var host=document.getElementById('ezbPages');
+    showList('Board pages',host?qa('button,[data-ezb-page]',host).map(function(b,i){return {ic:'▤',t:String(b.innerText||'Page '+(i+1)).slice(0,40),s:'open page',r:'Open',run:function(){b.click();}};}):[],{empty:'Koi page nahi — New page dabayein.'});
+  }
+
+  /* ============================================================
+     TTS
+     ============================================================ */
+  function ttsSet(rate,pitch,label){
+    var r=document.getElementById('ttsRate'),p=document.getElementById('ttsPitch');
+    if(r){r.value=rate;r.dispatchEvent(new Event('input',{bubbles:true}));}
+    if(p){p.value=pitch;p.dispatchEvent(new Event('input',{bubbles:true}));}
+    T(label||'Voice preset applied');
+  }
+  function xTtsPreset(){
+    showList('Voice presets',[
+      {ic:'🎙',t:'Reel voice · warm',s:'rate 0.95 · pitch 1.0',r:'Apply',run:function(){ttsSet(0.95,1,'Reel voice preset');}},
+      {ic:'📢',t:'Ad voice · clear',s:'rate 1.0 · pitch 0.95',r:'Apply',run:function(){ttsSet(1,0.95,'Ad voice preset');}},
+      {ic:'☎',t:'IVR voice · slow',s:'rate 0.85 · pitch 1.0',r:'Apply',run:function(){ttsSet(0.85,1,'IVR voice preset');}}
+    ]);
+  }
+  function xTtsSave(){
+    var t=String((document.getElementById('ttsText')||{}).value||'').trim();
+    if(!t){T('Text khali hai',true);return;}
+    var lib=localGet('bcs_tts_lib_241',[]);lib.unshift({id:nid(),text:t,at:Date.now()});localSet('bcs_tts_lib_241',lib.slice(0,20));T('Script saved locally');
+  }
+  function xTtsLib(){
+    var lib=localGet('bcs_tts_lib_241',[]);
+    showList('Saved scripts',lib.map(function(x){return {ic:'▤',t:new Date(x.at).toLocaleString('en-IN'),s:(x.text||'').slice(0,70),r:'Load',run:function(){
+      var el=document.getElementById('ttsText');if(el){el.value=x.text;el.dispatchEvent(new Event('input',{bubbles:true}));T('Script loaded');}
+    }};}),{empty:'Koi script saved nahi.'});
+  }
+  function xTtsPronounce(){
+    var el=document.getElementById('ttsText');if(!el){T('Text box nahi mila',true);return;}
+    var t=el.value||'';
+    t=t.replace(/\bRERA\b/g,'रेरा').replace(/\bEMI\b/g,'ई एम आई').replace(/\bGST\b/g,'जी एस टी').replace(/\bDLC\b/g,'डी एल सी');
+    el.value=t;el.dispatchEvent(new Event('input',{bubbles:true}));T('Pronunciation-friendly spelling applied');
+  }
+  function xTtsLimits(){
+    showText('Honest limits',['VOICE STUDIO — HONEST LIMITS','','• Device voices depend on your phone/browser.','• “Neural HD” unlocks only if the browser exposes it — otherwise it falls back.','• No paid API, no text upload, no cloud voice cloning.','• Long text may be chunked by the browser.','• Record/export depends on browser support; this desk does not fake a voice.','• Everything runs on this device.'].join('\n'));
+  }
+
+  /* ============================================================
+     PODCASTS
+     ============================================================ */
+  function podItems(){return safe(function(){return (db.podcasts&&db.podcasts.items)||[];},[])||[];}
+  function xPodResume(){
+    var p=localGet('bcs_pod_resume_241',{});
+    showList('Resume listening',podItems().map(function(x){return {ic:'▶',t:x.name||'Podcast',s:p[x.id]?('resume at '+p[x.id]+'s'):'not started',r:'Open',run:function(){
+      safe(function(){bcsOpenInApp(x.name||'Podcast',x.url);});
+    }};}),{empty:'Koi podcast saved nahi.'});
+  }
+  function xPodQueue(){
+    var q=localGet('bcs_pod_queue_241',[]);
+    showList('Podcast queue',q.map(function(id){var x=byId(podItems(),id);return x?{ic:'☰',t:x.name||'Podcast',s:'queued',r:'Open',run:function(){safe(function(){bcsOpenInApp(x.name||'Podcast',x.url);});}}:null;}).filter(Boolean),{
+      empty:'Queue khali hai.',
+      footer:'<div class="p241-save"><button type="button" class="p241-btn" data-p241="podqueue">+ Queue all podcasts</button></div>'
+    });
+  }
+  function xPodNotes(){
+    var t=document.getElementById('podNotes');
+    if(t){t.focus();t.scrollIntoView({block:'center'});return;}
+    var notes=localGet('bcs_pod_notes_241','');
+    showText('Podcast notes',notes||'No notes yet. Ask page tools to add — currently stored locally.');
+  }
+  function xPodSpeed(){
+    var a=document.querySelector('audio,video');
+    if(!a){T('Player load hone par speed badal sakti hai',true);return;}
+    a.playbackRate=a.playbackRate>=1.5?1:a.playbackRate+0.25;T('Speed '+a.playbackRate+'×');
+  }
+  function xPodShare(){
+    var x=podItems()[0];
+    if(!x){T('Koi podcast nahi',true);return;}
+    copyText((x.name||'Podcast')+'\n'+(x.url||''),'Podcast link copied');
+  }
+
+  /* ============================================================
+     SOCIAL
+     ============================================================ */
+  function xSocStatus(){
+    var m=(D()||{}).marketing||{},ideas=arrOf(m.ideas||m.myIdeas);
+    var map={};ideas.forEach(function(i){var s=i.status||'idea';map[s]=(map[s]||0)+1;});
+    showList('Content status',['idea','drafted','posted'].map(function(s){return {ic:'▦',t:s,s:(map[s]||0)+' items',r:(map[s]||0)+'',run:function(){goV('social');}};}),{empty:'Koi content idea nahi.'});
+  }
+  function xSocCaption(){
+    var brand=localGet('bcs_brand_241',{});
+    showText('Caption draft',['CAPTION DRAFT','','Jaipur property update 🏠','','Location: Jaipur','Budget: (verify before posting)','Type: (plot / apartment / commercial)','','Save this for your shortlist. Comment “RATE” and I will share the indicative range — final rates developer se confirm hote hain.','','#JaipurRealEstate #JaipurProperty #BCSDesk','','Caption only — no auto-post, no auto-DM.'].join('\n'));
+  }
+  function xSocHash(){
+    showText('Hashtag sets',['HASHTAG SETS','','Local: #JaipurRealEstate #JaipurProperty #JaipurPlots #AjmerRoad #TonkRoad','NRI: #NRIProperty #JaipurNRI #PropertyIndia','Commercial: #JaipurCommercial #ShopForSaleJaipur','Verify platform limits; keep 8–12 focused tags.'].join('\n'));
+  }
+  function xSocCalendar(){
+    var m=(D()||{}).marketing||{},cal=arrOf(m.calendar);
+    showList('Content calendar',cal.slice(0,20).map(function(x){return {ic:'◷',t:x.title||x.topic||'Post',s:x.date||'',r:'—'};}),{empty:'Calendar empty hai.'});
+  }
+  function xSocPerf(){
+    var rows=localGet('bcs_soc_perf_241',[]);
+    showList('Manual performance log',rows.slice(0,15).map(function(r){return {ic:'▥',t:r.title,s:r.views+' views · '+r.leads+' leads · '+r.date,r:'—'};}),{
+      empty:'Koi performance entry nahi.',
+      footer:'<div class="p241-save"><button type="button" class="p241-btn" data-p241="socperf">+ Add sample entry</button></div>'
+    });
+  }
+
+  /* ============================================================
+     SHEETS
+     ============================================================ */
+  function xSheetDupes(){
+    var rows=[];
+    ['clients','advisors','developers','partners'].forEach(function(k){
+      duplicates(['phone'],k).forEach(function(g){g.forEach(function(x){rows.push({ic:'⚠',t:(x.name||x.phone||'Record'),s:'duplicate in '+k,r:'Open',run:function(){if(k==='clients')openClientRec(x);else if(k==='advisors')openAdvRec(x);else if(k==='developers')openDevRec(x);else openPartnerRec(x);}});});});
+    });
+    showList('Cross-module duplicate scan',rows,{empty:'Koi duplicate phone nahi ✓'});
+  }
+  function xSheetReport(){
+    var rows=[['Module','Records']];
+    ['projects','developers','advisors','clients','leads','plots','pipeline','bookings','partners','resale','news','links','templates','todos'].forEach(function(k){rows.push([k,A(k).length]);});
+    csv(rows,'bcs-module-counts-'+today()+'.csv');
+  }
+  function xSheetExport(){
+    var rows=[['Module','Record']];
+    ['projects','developers','advisors','clients','plots','pipeline','partners','resale'].forEach(function(k){A(k).forEach(function(x){rows.push([k,(x.name||x.title||x.code||x.label||x.id)]);});});
+    csv(rows,'bcs-all-records-'+today()+'.csv');
+  }
+  function xSheetBackup(){var b=document.getElementById('opsBackupNow');if(b){b.click();return;}T('Backup button Ops page par hai',true);}
+  function xSheetPreview(){
+    showList('Import preview',[
+      {ic:'⬇',t:'Clients template',s:'name, phone, budget, requirement',r:'Copy',run:function(){copyText('name,phone,budgetMin,budgetMax,requirement\nRakesh Sharma,9876543210,40,60,2BHK Ajmer Road','Client CSV header copied');}},
+      {ic:'⬇',t:'Leads template',s:'name, phone, source, status',r:'Copy',run:function(){copyText('name,phone,source,status,requirement\nRiya,9876543211,Instagram,New,100 sq yd plot','Lead CSV header copied');}},
+      {ic:'▤',t:'Open module counts',s:'check before import',r:'Export',run:xSheetReport}
+    ]);
+  }
+
+  /* ============================================================
+     HEALTH
+     ============================================================ */
+  function xHealthStorage(){
+    safe(function(){
+      if(navigator.storage&&navigator.storage.estimate){
+        navigator.storage.estimate().then(function(e){
+          showText('Storage breakdown',['STORAGE','','Used: '+(e.usage/1048576).toFixed(2)+' MB','Quota: '+(e.quota/1048576).toFixed(0)+' MB','Usage: '+(e.quota?Math.round(e.usage/e.quota*100):0)+'%','','Browser storage only. Export JSON for a hard backup.'].join('\n'));
+        }).catch(function(){T('Storage estimate failed',true);});
+      }else T('Storage API available nahi',true);
+    });
+  }
+  function xHealthMissing(){
+    var rows=[];
+    rows.push({ic:'👤',t:'Clients',s:completeness(['name','phone','budgetMax','requirement'],'clients').filter(function(x){return x.pct<100;}).length+' incomplete',r:'Open',run:function(){goV('clients');}});
+    rows.push({ic:'🏗',t:'Projects',s:completeness(['name','location','rera','priceMax'],'projects').filter(function(x){return x.pct<100;}).length+' incomplete',r:'Open',run:function(){goV('projects');}});
+    rows.push({ic:'♟',t:'Advisors',s:completeness(['name','phone'],'advisors').filter(function(x){return x.pct<100;}).length+' incomplete',r:'Open',run:function(){goV('advisors');}});
+    rows.push({ic:'🏢',t:'Developers',s:completeness(['name','phone'],'developers').filter(function(x){return x.pct<100;}).length+' incomplete',r:'Open',run:function(){goV('developers');}});
+    showList('Missing-field score',rows);
+  }
+  function xHealthLinks(){
+    var bad=A('links').filter(function(l){return !/^https?:\/\//i.test(String(l.url||''));});
+    showList('Link hygiene',bad.map(function(l){return {ic:'⚠',t:l.name||'Link',s:'missing https · '+(l.url||'').slice(0,40),r:'Open',run:function(){goV('links');}};}),{empty:'Sab links valid https hain ✓'});
+  }
+  function xHealthJson(){
+    dlText('bcs-backup-'+today()+'.json',JSON.stringify(D()||{},null,2));
+  }
+  function xHealthDupes(){
+    var rows=[];
+    ['clients','advisors','developers','partners'].forEach(function(k){duplicates(['phone'],k).forEach(function(g){g.forEach(function(x){rows.push({ic:'⚠',t:x.name||x.phone||'Record',s:'duplicate phone in '+k,r:'Open',run:function(){if(k==='clients')openClientRec(x);else if(k==='advisors')openAdvRec(x);else if(k==='developers')openDevRec(x);else openPartnerRec(x);}});});});});
+    showList('Duplicate records',rows,{empty:'Koi duplicate phone nahi ✓'});
+  }
+
+  /* ============================================================
+     ANALYTICS
+     ============================================================ */
+  function xAnFunnel(){
+    var leads=A('leads'),clients=A('clients'),deals=dealArr(),won=deals.filter(function(d){return ['closed','handover'].includes(dealStage(d));}).length;
+    showList('Conversion funnel',[
+      {ic:'🎯',t:'Leads',s:leads.length+' captured',r:leads.length+'',run:function(){goV('leadgen');}},
+      {ic:'👤',t:'Clients',s:clients.length+' converted',r:clients.length+'',run:function(){goV('clients');}},
+      {ic:'🌀',t:'Sales',s:deals.length+' bookings',r:deals.length+'',run:function(){goV('pipeline');}},
+      {ic:'✓',t:'Closed',s:won+' completed',r:won+'',run:function(){goV('pipeline');}}
+    ]);
+  }
+  function xAnCorridor(){
+    var map={};A('projects').forEach(function(p){var k=p.corridor||'other';if(!map[k])map[k]={n:0,v:0};map[k].n++;map[k].v+=num(p.priceMax);});
+    showList('Corridor performance',Object.keys(map).map(function(k){return {ic:'▥',t:k,s:map[k].n+' projects · max '+money(map[k].v*100000),r:'Open',run:function(){goV('projects');}};}),{empty:'Koi project nahi.'});
+  }
+  function xAnLeader(){
+    var rows=A('advisors').map(function(a){var ds=dealArr().filter(function(d){return d.advisorId===a.id;});return {a:a,v:ds.reduce(function(s,d){return s+dealValue(d);},0),n:ds.length};}).sort(function(x,y){return y.v-x.v;});
+    showList('Advisor leaderboard',rows.map(function(r,i){return {ic:(i+1)+'',t:r.a.name||'Advisor',s:r.n+' sales · '+money(r.v),r:r.n+'',run:function(){openAdvRec(r.a);}};}),{empty:'Koi advisor nahi.'});
+  }
+  function xAnRange(){
+    var days=[7,30,90,365];
+    showList('Date range snapshot',days.map(function(d){
+      var since=addDays(today(),-d);
+      var leads=A('leads').filter(function(x){return iso(x.createdAt)>=since;}).length;
+      var deals=dealArr().filter(function(x){return iso(x.bookingDate)>=since;}).length;
+      return {ic:'◷',t:'Last '+d+' days',s:leads+' leads · '+deals+' sales',r:'View',run:function(){
+        showText('Last '+d+' days',['ACTIVITY · LAST '+d+' DAYS','','Leads captured: '+leads,'Sales booked: '+deals,'Tasks created: '+A('todos').filter(function(x){return iso(x.createdAt)>=since;}).length,'Tasks done: '+A('todos').filter(function(x){return x.done&&iso(x.doneAt)>=since;}).length,'News saved: '+A('news').filter(function(x){return iso(x.createdAt)>=since;}).length,'','Local records only.'].join('\n'));
+      }};
+    }));
+  }
+  function xAnGoals(){
+    var g=num(localGet('bcs_goal_241',0));
+    showText('Goal tracking',['GOALS','','Monthly brokerage target: '+money(g),'Current month brokerage: '+money(dealArr().filter(function(d){return iso(d.bookingDate).slice(0,7)===today().slice(0,7);}).reduce(function(s,d){return s+num(d.brokerageAmount);},0)),'','Change target from Dashboard → Tools → Goal vs achieved.'].join('\n'));
+  }
+
+  /* ============================================================
+     OPS
+     ============================================================ */
+  function opsObj(){var d=D();return (d&&d.ops)||{};}
+  function xOpsActivity(){
+    var a=(opsObj().activity||[]).slice(0,30);
+    showList('Activity log',a.map(function(x){return {ic:'▤',t:x.label||x.action||'Activity',s:(x.at?new Date(x.at).toLocaleString('en-IN'):'')+' · '+(x.detail||''),r:'—'};}),{empty:'Koi activity nahi.'});
+  }
+  function xOpsTab(tab){
+    goV('ops');setTimeout(function(){var b=q('[data-opstab="'+tab+'"]');if(b)b.click();},300);
+  }
+  function xOpsInvoice(){
+    var items=dealArr().map(function(d){return {ic:'🧾',t:dealClient(d),s:dealTitle(d)+' · '+money(dealValue(d)),r:'Invoice',run:function(){openDealRec(d);}};});
+    showList('Invoice generator',items,{empty:'Koi sale nahi.'});
+  }
+
+  /* ============================================================
+     DIGIPIN
+     ============================================================ */
+  function dpEncode(lat,lng){try{return window.BCS_DIGIPIN&&window.BCS_DIGIPIN.encode?window.BCS_DIGIPIN.encode(lat,lng):'';}catch(e){return '';}}
+  function xDpSave(){
+    var code=String((document.getElementById('digiOut')||document.getElementById('dpOut')||{}).textContent||'').trim();
+    if(!code||code.length!==10){T('Pehle ek DIGIPIN encode/decode karein',true);return;}
+    showList('Save DIGIPIN',[
+      {ic:'🏗',t:'Attach to project',s:code,r:'Pick',run:function(){showList('Pick project',A('projects').map(function(p){return {ic:'▣',t:projectName(p),s:'—',r:'Attach',run:function(){p.notes=(p.notes||'')+'\n[DIGIPIN] '+code;p.updatedAt=Date.now();saveNow();T('DIGIPIN saved to project');}};}),{empty:'Koi project nahi.'});}},
+      {ic:'👤',t:'Attach to client',s:code,r:'Pick',run:function(){showList('Pick client',A('clients').map(function(c){return {ic:'👤',t:clientName(c),s:'—',r:'Attach',run:function(){c.notes=(c.notes||'')+'\n[DIGIPIN] '+code;c.updatedAt=Date.now();saveNow();T('DIGIPIN saved to client');}};}),{empty:'Koi client nahi.'});}}
+    ]);
+  }
+  function xDpHistory(){
+    var h=localGet('bcs_dp_hist_241',[]);
+    showList('DIGIPIN history',h.slice(0,20).map(function(x){return {ic:'⌖',t:x.code,s:x.lat+', '+x.lng+' · '+x.date,r:'Copy',run:function(){copyText(x.code,'DIGIPIN copied');}};}),{empty:'Koi history nahi.'});
+  }
+  function xDpExamples(){
+    var pts=[['Ajmer Road',26.8907,75.6900],['Tonk Road',26.8300,75.8000],['Sikar Road',26.9800,75.7400],['C-Scheme',26.9100,75.8000]];
+    showList('Offline examples (Jaipur)',pts.map(function(p){var code=dpEncode(p[1],p[2]);return {ic:'⌖',t:p[0],s:code?(code+' · '+p[1]+', '+p[2]):(p[1]+', '+p[2]),r:'Copy',run:function(){if(code)copyText(code,'DIGIPIN copied');}};}),{empty:'DIGIPIN engine load nahi hua.'});
+  }
+  function xDpMap(){
+    var items=A('projects').filter(function(p){return p.mapUrl;}).map(function(p){return {ic:'🗺',t:projectName(p),s:'open map',r:'Open',run:function(){safe(function(){bcsOpenInApp(projectName(p),p.mapUrl);});}};});
+    showList('Save code → map pin',items,{empty:'Koi project map URL nahi.'});
+  }
+  function xDpBatch(){
+    showText('Batch encode (how to)',['BATCH DIGIPIN','','1. Open DIGIPIN → Encode.','2. Paste latitude, longitude lines in the input.','3. The page encodes one at a time on-device.','4. Copy results into your sheet.','','No coordinates are uploaded. Batch CSV is a future step — no fake upload here.'].join('\n'));
+  }
+  /* ============================================================
+     PAGE REGISTRY — every page gets real, working tools
+     ============================================================ */
+  function arrOf(v){return Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);}
+  function insightOf(c){
+    if(!c||!c.insight)return '';
+    return typeof c.insight==='function'?(safe(c.insight,'')||''):String(c.insight);
+  }
+  function count(k){return A(k).length;}
+  function dueClients(){return A('clients').filter(function(c){return c.nextFollowUp&&c.nextFollowUp<=today()&&!['booked','lost'].includes(c.clientStatus||'new');});}
+  function openTodos(){return A('todos').filter(function(x){return !x.done;});}
+  function openDeals(){return dealArr().filter(function(d){return !['closed','cancelled'].includes(dealStage(d));});}
+
+  PG.dashboard={
+    label:'Dashboard',ic:'◈',coll:'',
+    insight:function(){return '<b>'+count('projects')+'</b> projects · <b>'+count('clients')+'</b> clients · <b>'+dueClients().length+'</b> due · <b>'+openTodos().length+'</b> open tasks';},
+    quick:[
+      {t:'My day',fn:xMyDay},
+      {t:'7-day trend',fn:xTrend7},
+      {t:'Goal',fn:xGoal},
+      {t:'Digest',fn:xDigest}
+    ],
+    tools:function(){return [
+      t('▤','Aaj ka timeline','Tasks + visits + follow-ups + payments',xMyDay),
+      t('▥','7-day activity trend','Leads, tasks, sales per day',xTrend7),
+      t('₹','Monthly target vs achieved','Set target, see brokerage %',xGoal),
+      t('✉','Weekly desk digest','Copy-ready 10-line brief',xDigest),
+      t('↧','Jump to dashboard sections','9 blocks, one tap',xDashSections),
+      t('♟','Advisor leaderboard','Sales value ranking',xAnLeader),
+      t('◎','Conversion funnel','Leads → clients → sales',xAnFunnel)
+    ];}
+  };
+
+  PG.clients={
+    label:'Clients',ic:'👤',coll:'clients',
+    name:function(c){return clientName(c);},
+    sub:function(c){return (c.clientStatus||'new')+' · '+money(clientBudget(c))+' · '+(c.phone||'no phone');},
+    open:openClientRec,
+    status:function(c){return c.clientStatus;},date:function(c){return c.nextFollowUp;},
+    insight:function(){return '<b>'+count('clients')+'</b> clients · <b>'+dueClients().length+'</b> follow-ups due · <b>'+A('clients').filter(function(c){return !c.phone;}).length+'</b> missing phone';},
+    quick:[
+      {t:'Due '+dueClients().length,fn:xClientsDue},
+      {t:'Match',fn:xClientsMatch},
+      {t:'Statement',fn:xClientsStatement}
+    ],
+    tools:function(){return [
+      t('☎','Follow-ups due / overdue','Sorted by date, opens client file',xClientsDue),
+      t('⇥','Push all due +7 days','Bulk reschedule with one tap',xClientsBulk),
+      t('⬇','Client statements CSV','Bookings, deal value, received, pending',xClientsStatement),
+      t('◎','Requirement → inventory match','Best project score per client',xClientsMatch),
+      t('💬','WhatsApp openers','Official wa.me links, no auto-send',xClientsWa),
+      t('⚠','Duplicate phone / name scan','Find repeated client records',xClientsDupes),
+      t('▣','Data completeness','Missing budget / requirement / follow-up',xClientsMissing)
+    ];}
+  };
+
+  PG.leadgen={
+    label:'Lead engine',ic:'🎯',coll:'leads',
+    name:function(l){return l.name||l.phone||'Lead';},
+    sub:function(l){return (l.status||'New')+' · '+(l.source||'source?')+' · '+money(num(l.budgetMax));},
+    open:function(l){focusLead(l.id);},
+    status:function(l){return l.status;},date:function(l){return iso(l.lastContactAt)||iso(l.createdAt);},
+    insight:function(){return '<b>'+count('leads')+'</b> leads · <b>'+A('leads').filter(function(l){return l.status==='Won';}).length+'</b> won · <b>'+A('leads').filter(function(l){return !l.clientId;}).length+'</b> not converted';},
+    quick:[
+      {t:'Hot queue',fn:xLeadHot},
+      {t:'Stale',fn:xLeadStale},
+      {t:'Convert',fn:xLeadConvert}
+    ],
+    tools:function(){return [
+      t('🎯','Hot lead queue','Scored by status, budget, recency',xLeadHot),
+      t('⏳','Stale leads 7+ days','Silent leads + bulk task button',xLeadStale),
+      t('▥','Source performance','Qualified / won rate by source',xLeadSource),
+      t('→','Convert lead → client','Creates a client file, keeps link',xLeadConvert),
+      t('💬','Lead WhatsApp openers','Official wa.me, manual send',xLeadWa)
+    ];}
+  };
+
+  PG.pipeline={
+    label:'Sales pipeline',ic:'🌀',coll:'pipeline',
+    name:function(d){return dealClient(d);},
+    sub:function(d){return dealTitle(d)+' · '+stageLabel(dealStage(d))+' · '+money(dealValue(d));},
+    open:openDealRec,
+    status:function(d){return d.stage;},date:function(d){return d.bookingDate;},
+    insight:function(){return '<b>'+count('pipeline')+'</b> sales · <b>'+money(dealArr().reduce(function(s,d){return s+dealPendSafe(d);},0))+'</b> pending · <b>'+openDeals().length+'</b> open';},
+    quick:[
+      {t:'Funnel',fn:xPipeFunnel},
+      {t:'Ageing',fn:xPipeAge},
+      {t:'Remind',fn:xPipeRemind}
+    ],
+    tools:function(){return [
+      t('▥','Sales funnel','Count, value, pending per stage',xPipeFunnel),
+      t('⇢','Move to next stage','One-tap stage advance',xPipeAdvance),
+      t('⏳','Deal ageing','Days since booking, stuck flags',xPipeAge),
+      t('∑','Weighted forecast','Stage-weighted value + cash pending',xPipeForecast),
+      t('⏰','Payment reminders','Creates tasks for every pending sale',xPipeRemind),
+      t('⬇','Pipeline CSV','Full sale ledger export',xPipeSchedule)
+    ];}
+  };
+
+  PG.finance={
+    label:'Finance',ic:'💰',coll:'pipeline',
+    name:function(d){return dealClient(d);},
+    sub:function(d){return money(dealValue(d))+' · paid '+money(dealPaidSafe(d))+' · pending '+money(dealPendSafe(d));},
+    open:openDealRec,
+    insight:function(){return '<b>'+money(dealArr().reduce(function(s,d){return s+dealValue(d);},0))+'</b> sale value · <b>'+money(dealArr().reduce(function(s,d){return s+dealPaidSafe(d);},0))+'</b> received';},
+    quick:[
+      {t:'Ledger',fn:xFinLedger},
+      {t:'P&L',fn:xFinPnl},
+      {t:'Commission',fn:xFinCommission}
+    ],
+    tools:function(){return [
+      t('▤','Unified ledger CSV','Sales + bookings + plot dues',xFinLedger),
+      t('₹','Monthly P&L snapshot','Received, pending, brokerage, advisor payable',xFinPnl),
+      t('♟','Commission desk','Brokerage + advisor share + CSV',xFinCommission),
+      t('🏦','Client affordability','Indicative EMI per client budget',xFinAfford),
+      t('🧾','Receipt drafts','Sale-wise payment receipt text',xFinReceipts)
+    ];}
+  };
+
+  PG.inventory={
+    label:'Inventory',ic:'🏠',coll:'plots',
+    name:plotTitle,
+    sub:function(p){return (p.status||'available')+' · '+(p.sizeGaj||'—')+' gaj · '+money(p.rateGaj||p.rate);},
+    open:function(p){goV('inventory');},
+    status:function(p){return p.status;},date:function(p){return iso(p.updatedAt)||iso(p.createdAt);},
+    insight:function(){return '<b>'+count('plots')+'</b> plots · <b>'+A('plots').filter(function(p){return p.status==='available';}).length+'</b> available · <b>'+A('plots').filter(function(p){return ['hold','token'].includes(p.status);}).length+'</b> blocked';},
+    quick:[
+      {t:'Heatmap',fn:xInvHeat},
+      {t:'Release holds',fn:xInvRelease},
+      {t:'Allocate',fn:xInvAllocate}
+    ],
+    tools:function(){return [
+      t('⏳','Plot ageing','Days in inventory, >60 flagged',xInvAge),
+      t('↺','Release stale holds','14+ day hold/token → available',xInvRelease),
+      t('▦','Project availability heatmap','Available / token / hold / sold',xInvHeat),
+      t('⏰','Hold expiry reminders','Task per blocked plot',xInvRemind),
+      t('→','Allocate plot to client','Sets hold + client link',xInvAllocate)
+    ];}
+  };
+
+  PG.projects={
+    label:'Projects',ic:'🏗',coll:'projects',
+    name:projectName,
+    sub:function(p){return (p.corridor||'')+' · '+(p.status||'')+' · '+money(num(p.priceMin)*100000)+'–'+money(num(p.priceMax)*100000);},
+    open:openProjRec,
+    status:function(p){return p.status;},date:function(p){return iso(p.createdAt);},
+    insight:function(){return '<b>'+count('projects')+'</b> projects · <b>'+A('projects').filter(function(p){return p.rera;}).length+'</b> with RERA · <b>'+A('projects').filter(function(p){return !p.image;}).length+'</b> without image';},
+    quick:[
+      {t:'Shortlist',fn:xProjShortlist},
+      {t:'Fit score',fn:xProjFit},
+      {t:'Compare',fn:xProjCompare}
+    ],
+    tools:function(){return [
+      t('★','Shortlist project → client','Adds to client shortlist',xProjShortlist),
+      t('◎','Client fit score','Ranked project match %',xProjFit),
+      t('₹','Price bands','Min–max per project',xProjPrice),
+      t('▣','Project data gaps','RERA, location, price, image',xProjGaps),
+      t('⧉','Compare top 3 projects','Text comparison sheet',xProjCompare)
+    ];}
+  };
+
+  PG.developers={
+    label:'Developers',ic:'🏢',coll:'developers',
+    name:function(d){return d.name||'Developer';},
+    sub:function(d){return (d.phone||'no phone')+' · '+devProjects(d).length+' projects · '+(d.ownerName||'');},
+    open:openDevRec,
+    status:function(d){return d.active===false?'inactive':'active';},date:function(d){return d.birthday;},
+    insight:function(){return '<b>'+count('developers')+'</b> developers · <b>'+A('projects').filter(function(p){return p.developerId;}).length+'</b> linked projects';},
+    quick:[
+      {t:'Scorecard',fn:xDevScore},
+      {t:'Call log',fn:xDevContact},
+      {t:'One-pager',fn:xDevOnePager}
+    ],
+    tools:function(){return [
+      t('◉','Developer scorecard','Projects, RERA coverage, contact',xDevScore),
+      t('☎','Log a call','Writes date + note on developer',xDevContact),
+      t('🏗','Developer → projects','Per-developer project list',xDevProjects),
+      t('🎂','Birthday reminders','Same-day flag + task button',xDevBirthday),
+      t('📄','Developer one-pager','Text sheet ready to copy',xDevOnePager),
+      t('⚠','Duplicate developer scan','Repeated names',xDevDupes)
+    ];}
+  };
+
+  PG.resale={
+    label:'Resale',ic:'⇌',coll:'resale',
+    name:resaleTitle,
+    sub:function(r){return (r.status||'available')+' · '+money(num(r.price)*100000)+' · '+(r.corridor||'');},
+    open:openResaleRec,
+    status:function(r){return r.status;},date:function(r){return iso(r.createdAt);},
+    insight:function(){return '<b>'+count('resale')+'</b> resale units · <b>'+A('resale').filter(function(r){return (r.status||'available')==='available';}).length+'</b> available · <b>'+A('resale').filter(function(r){return r.status==='sold';}).length+'</b> sold';},
+    quick:[
+      {t:'Buyer match',fn:xResaleMatch},
+      {t:'Stale',fn:xResaleStale},
+      {t:'Cards',fn:xResaleCard}
+    ],
+    tools:function(){return [
+      t('◎','Resale → buyer match','Budget + corridor score',xResaleMatch),
+      t('▦','Resale pipeline','Available / hold / sold counts',xResaleStatus),
+      t('⏳','Stale listings 45+ days','Refresh reminder per unit',xResaleStale),
+      t('🪪','Listing card text','Copy-ready resale card',xResaleCard),
+      t('₹','Corridor median rate','Median ask by corridor',xResaleMedian)
+    ];}
+  };
+
+  PG.advisors={
+    label:'Advisors',ic:'♟',coll:'advisors',
+    name:function(a){return a.name||'Advisor';},
+    sub:function(a){return (a.phone||'no phone')+' · '+A('clients').filter(function(c){return c.advisorId===a.id;}).length+' clients · '+advDeals(a).length+' sales';},
+    open:openAdvRec,
+    date:function(a){return a.lastContact;},
+    insight:function(){return '<b>'+count('advisors')+'</b> advisors · <b>'+A('clients').filter(function(c){return !c.advisorId;}).length+'</b> unassigned clients · <b>'+advDealsAll()+'</b> sales';
+    },
+    quick:[
+      {t:'Scorecard',fn:xAdvScore},
+      {t:'Assign',fn:xAdvSuggest},
+      {t:'Leaderboard',fn:xAdvLeader}
+    ],
+    tools:function(){return [
+      t('◉','Advisor scorecard','Clients, sales, total value',xAdvScore),
+      t('→','Suggest advisor for client','Corridor + type + load score',xAdvSuggest),
+      t('◉','Corridor coverage gaps','Advisors per corridor',xAdvGaps),
+      t('♟','Advisor leaderboard','Ranked by sale value',xAdvLeader),
+      t('☎','Log advisor call','Date + note on advisor file',xAdvLog)
+    ];}
+  };
+  function advDealsAll(){return dealArr().filter(function(d){return d.advisorId;}).length;}
+
+  PG.partners={
+    label:'Partners',ic:'🤝',coll:'partners',
+    name:function(p){return p.name||'Partner';},
+    sub:function(p){return (p.type||'')+' · '+(p.stage||'')+' · '+(p.phone||'no phone');},
+    open:openPartnerRec,
+    status:function(p){return p.stage;},date:function(p){return iso(p.updatedAt);},
+    insight:function(){return '<b>'+count('partners')+'</b> partners · <b>'+partnerLedger().filter(function(x){return x.status!=='paid';}).length+'</b> pending referral payouts';},
+    quick:[
+      {t:'Ledger',fn:xPartnerLedger},
+      {t:'Payouts',fn:xPartnerPayout},
+      {t:'Link client',fn:xPartnerLink}
+    ],
+    tools:function(){return [
+      t('₹','Partner referral ledger','Local entries + quick amounts',xPartnerLedger),
+      t('⏳','Pending payouts','Mark paid one by one',xPartnerPayout),
+      t('◉','Partner scorecard','Type, stage, referral count',xPartnerScore),
+      t('🔗','Link partner to client','Set partner on client file',xPartnerLink)
+    ];}
+  };
+
+  PG.exchange={
+    label:'Exchange',ic:'⇄',coll:'',
+    insight:function(){var x=xchObj();return '<b>'+((x.leads||[]).length)+'</b> co-broke leads · <b>'+((x.inventory||[]).length)+'</b> inventory · <b>'+((x.settlements||[]).length)+'</b> settlements';},
+    quick:[
+      {t:'Smart match',fn:xXchMatch},
+      {t:'Settlements',fn:xXchSettle},
+      {t:'Privacy',fn:xXchPrivacy}
+    ],
+    tools:function(){return [
+      t('🎯','Smart lead ↔ inventory match','Budget proximity per lead',xXchMatch),
+      t('₹','Settlement register','Fee / status per settlement',xXchSettle),
+      t('🔐','Advisor phone masking','Toggle privacy + open settings',xXchPrivacy),
+      t('▤','Open settlements tab','Jump to exchange money trail',function(){goV('exchange');setTimeout(function(){var b=q('[data-xch-tab="settlements"]');if(b)b.click();},300);}),
+      t('＋','Add requirement lead','Open exchange lead form',function(){var b=document.getElementById('xchNewLeadBtn');if(b)b.click();else goV('exchange');})
+    ];}
+  };
+
+  PG.dayplan={
+    label:'Day plan',ic:'☑',coll:'todos',
+    name:function(x){return x.title||'Task';},
+    sub:function(x){return (x.date||'')+' · '+(x.time||'anytime')+' · '+(x.done?'done':(x.priority||'normal'));},
+    open:function(){goV('dayplan');},
+    status:function(x){return x.done?'done':'open';},date:function(x){return x.date;},
+    insight:function(){var td=A('todos').filter(function(x){return x.date===today();});return '<b>'+td.length+'</b> tasks today · <b>'+td.filter(function(x){return x.done;}).length+'</b> done · <b>'+openTodos().length+'</b> open overall';},
+    quick:[
+      {t:'Carry forward',fn:xDayCarry},
+      {t:'Focus 25m',fn:xDayFocus},
+      {t:'EOD report',fn:xDayEod}
+    ],
+    tools:function(){return [
+      t('↪','Carry yesterday → today','Moves pending tasks forward',xDayCarry),
+      t('▶','25-minute focus session','On-device timer + task link',xDayFocus),
+      t('⧉','Copy today → tomorrow','Recurring task duplication',xDayRecurring),
+      t('☑','Quick task templates','5 standard desk tasks',xDayTemplates),
+      t('▤','End-of-day report','Planned / done / pending text',xDayEod),
+      t('◷','Time-block plan','Suggest 5 work blocks as tasks',xDayBlocks)
+    ];}
+  };
+
+  PG.advisory={
+    label:'Advisory',ic:'🧭',coll:'clients',
+    name:function(c){return clientName(c);},
+    sub:function(c){return (c.projectIds||[]).length+' shortlisted · '+money(clientBudget(c));},
+    open:openClientRec,
+    insight:function(){return '<b>'+A('clients').filter(function(c){return (c.projectIds||[]).length;}).length+'</b> clients with shortlists · <b>'+count('projects')+'</b> projects to advise from';},
+    quick:[
+      {t:'Saved briefs',fn:xAdvDrafts},
+      {t:'Run match',fn:xAdvAuto},
+      {t:'Affordability',fn:xAdvAfford}
+    ],
+    tools:function(){return [
+      t('▤','Saved advisory briefs','Clients with projects / requirement',xAdvDrafts),
+      t('▶','Run advisory match','Uses the page shortlist engine',xAdvAuto),
+      t('⧉','Compare top projects','Same as project compare',xAdvCompare),
+      t('📄','Client brief pack','Open brief pack or list',xAdvBrief),
+      t('🏦','Affordability strip','Budget → down payment → EMI',xAdvAfford),
+      t('📝','Why this project notes','Per-project rationale',xAdvWhy)
+    ];}
+  };
+
+  PG.news={
+    label:'News',ic:'📰',coll:'news',
+    name:function(n){return n.title||'News';},
+    sub:function(n){return (n.source||'')+' · '+(n.date||'no date')+' · '+(n.category||'');},
+    open:openNewsRec,
+    date:function(n){return n.date;},
+    insight:function(){return '<b>'+count('news')+'</b> saved headlines · oldest '+safe(function(){var d=A('news').map(function(n){return n.date;}).filter(Boolean).sort();return d[0]||'—';},'—');},
+    quick:[
+      {t:'Digest',fn:xNewsDigest},
+      {t:'Freshness',fn:xNewsFresh},
+      {t:'Read later',fn:xNewsLater}
+    ],
+    tools:function(){return [
+      t('✉','News digest','Top 12 headlines, copy-ready',xNewsDigest),
+      t('⏳','News freshness check','Flags 30+ day old items',xNewsFresh),
+      t('☆','Read later list','Save / remove headlines',xNewsLater),
+      t('#','Corridor topic tags','Mentions across saved news',xNewsTags),
+      t('💡','News → video idea','Creates a reel idea entry',xNewsIdea)
+    ];}
+  };
+
+  PG.auctions={
+    label:'Auctions',ic:'🔨',coll:'auctions',
+    name:aucTitle,
+    sub:function(a){return (a.city||a.state||'')+' · '+(a.status||'tracked')+' · '+money(aucPrice(a));},
+    open:function(a){goV('auctions');},
+    status:function(a){return a.status;},date:function(a){return a.date||a.auctionDate;},
+    insight:function(){return '<b>'+count('auctions')+'</b> auctions · <b>'+A('auctions').filter(function(a){return (a.status||'tracked')==='tracked';}).length+'</b> tracked · <b>'+A('auctions').filter(function(a){return a.status==='won';}).length+'</b> won';},
+    quick:[
+      {t:'Client fit',fn:xAucFit},
+      {t:'EMD calc',fn:xAucEmd},
+      {t:'Results',fn:xAucResult}
+    ],
+    tools:function(){return [
+      t('◎','Auction → client fit','Budget proximity per auction',xAucFit),
+      t('₹','EMD / fee calculator','Indicative 10% EMD',xAucEmd),
+      t('✓','Record result','Won / lost / reset status',xAucResult),
+      t('⏰','Auction reminders','Task on auction date',xAucRemind),
+      t('◉','City analytics','Auctions per city / state',xAucCity)
+    ];}
+  };
+
+  PG.reeldm={
+    label:'Reel DM',ic:'💬',coll:'',
+    insight:function(){var x=rdObj();return '<b>'+((x.inbox||[]).length)+'</b> inbox comments · <b>'+((x.queue||[]).length)+'</b> drafts · <b>'+((x.rules||[]).length)+'</b> rules';},
+    quick:[
+      {t:'Test rules',fn:xRdTest},
+      {t:'Analytics',fn:xRdAnalytics},
+      {t:'To lead',fn:xRdLead}
+    ],
+    tools:function(){return [
+      t('⌕','Rule tester','Preview reply with variables replaced',xRdTest),
+      t('▥','Reel DM analytics','Inbox, queue, approved + CSV',xRdAnalytics),
+      t('◷','Queue scheduler','Marks draft for tomorrow (manual send)',xRdSchedule),
+      t('⧉','Reply template library','Copy any saved reply',xRdTemplates),
+      t('🎯','Inbox → lead','Creates lead in lead engine',xRdLead),
+      t('✓','Compliance checklist','Honest Meta API limits',xRdCompliance)
+    ];}
+  };
+
+  PG.links={
+    label:'Links',ic:'🔗',coll:'links',
+    name:function(l){return l.name||l.url;},
+    sub:function(l){return String(l.url||'').replace(/^https?:\/\//,'').slice(0,56)+' · '+(l.categoryId||'');},
+    open:function(l){safe(function(){bcsOpenInApp(l.name||'Link',l.url);});},
+    insight:function(){return '<b>'+count('links')+'</b> links · <b>'+count('linkCategories')+'</b> categories';},
+    quick:[
+      {t:'Usage',fn:xLinksUsage},
+      {t:'Favourites',fn:xLinksFav},
+      {t:'Copy all',fn:xLinksCopySet}
+    ],
+    tools:function(){return [
+      t('▥','Link usage counter','Local opens per link',xLinksUsage),
+      t('⚠','Duplicate URL scan','Repeated saved links',xLinksDupes),
+      t('★','Favourite links','Save / remove favourites',xLinksFav),
+      t('⧉','Copy all links','Plain text list',xLinksCopySet)
+    ];}
+  };
+
+  PG.terminology={
+    label:'Terminology',ic:'Aa',coll:'terminology',
+    name:function(x){return x.term||'Term';},
+    sub:function(x){return (x.hi?'('+x.hi+') ':'')+(x.cat||'')+' · '+String(x.meaning||'').slice(0,58);},
+    open:function(x){showText('Term · '+(x.term||''),[x.term||'',x.hi?('Hindi: '+x.hi):'',x.meaning||'',x.calc?('Formula: '+x.calc):'',x.example?('Example: '+x.example):''].filter(Boolean).join('\n'));},
+    insight:function(){return '<b>'+count('terminology')+'</b> terms · <b>'+A('terminology').filter(function(x){return x.calc;}).length+'</b> with formulas';},
+    quick:[
+      {t:'Explain',fn:xTmExplain},
+      {t:'Quiz',fn:xTmQuiz},
+      {t:'Recent',fn:xTmRecent}
+    ],
+    tools:function(){return [
+      t('Aa','Explain term to client','Simple + Hindi + example',xTmExplain),
+      t('◷','Recently viewed terms','Local recent list',xTmRecent),
+      t('?','5-term quiz','Reveal meaning one by one',xTmQuiz)
+    ];}
+  };
+
+  PG.tax={
+    label:'Tax',ic:'⚖',coll:'taxArticles',
+    name:function(x){return x.title||'Article';},
+    sub:function(x){return (x.cat||'')+' · '+(x.source||'')+' · '+(x.updated||'');},
+    open:function(x){showText('Tax note · '+(x.title||''),[x.title||'',x.cat||'',x.body||'',x.action?('Action: '+x.action):'',x.url?('Source: '+x.url):''].filter(Boolean).join('\n'));},
+    insight:function(){return '<b>'+count('taxArticles')+'</b> tax notes · <b>'+A('taxArticles').filter(function(x){return x.url;}).length+'</b> with official link';},
+    quick:[
+      {t:'Actions',fn:xTaxTask},
+      {t:'Sources',fn:xTaxSources},
+      {t:'FY label',fn:xTaxFy}
+    ],
+    tools:function(){return [
+      t('☑','Tax note → task','Creates day-plan action',xTaxTask),
+      t('📎','Attach tax note to client','Writes into client notes',xTaxAttach),
+      t('◷','FY label preset','2025-26 / 2026-27 / 2027-28',xTaxFy),
+      t('↗','Official sources','Opens saved source URLs',xTaxSources)
+    ];}
+  };
+
+  PG.calc={
+    label:'Calculators',ic:'∑',coll:'',
+    insight:function(){return '<b>'+(localGet('bcs_calc_history_241',[]).length)+'</b> saved calculations · stamp duty + EMI + circle rates';},
+    quick:[
+      {t:'Save calc',fn:xCalcSave},
+      {t:'History',fn:xCalcHistory},
+      {t:'Affordability',fn:xCalcAfford}
+    ],
+    tools:function(){return [
+      t('▤','Save calculation to client','Snapshot current inputs',xCalcSave),
+      t('◷','Calculation history','Local saved snapshots',xCalcHistory),
+      t('🏦','Affordability check','Budget → EMI per client',xCalcAfford),
+      t('▦','Stamp duty presets','Rajasthan urban / rural',xCalcPresets)
+    ];}
+  };
+
+  PG.pulse={
+    label:'Market pulse',ic:'📈',coll:'projects',
+    name:projectName,
+    sub:function(p){return (p.corridor||'')+' · '+money(num(p.priceMax)*100000);},
+    open:openProjRec,
+    insight:function(){return '<b>'+A('projects').filter(function(p){return p.corridor;}).length+'</b> projects tracked · <b>'+Object.keys(A('projects').reduce(function(o,p){if(p.corridor)o[p.corridor]=1;return o;},{})).length+'</b> corridors';},
+    quick:[
+      {t:'Compare',fn:xPulseCompare},
+      {t:'Alert',fn:xPulseAlert},
+      {t:'Snapshots',fn:xPulseHistory}
+    ],
+    tools:function(){return [
+      t('▥','Corridor comparison','Project count + average max price',xPulseCompare),
+      t('🔔','Local rate alert note','+5% / +10% threshold',xPulseAlert),
+      t('◷','Market snapshots','Save current strip text',xPulseHistory)
+    ];}
+  };
+
+  PG.jaipur={
+    label:'Jaipur map',ic:'📍',coll:'',
+    insight:function(){return '<b>'+count('projects')+'</b> projects with locations · connectivity notes + saved places';},
+    quick:[
+      {t:'Saved places',fn:xJpSaved},
+      {t:'Connectivity',fn:xJpDistance},
+      {t:'Map links',fn:xJpLinks}
+    ],
+    tools:function(){return [
+      t('📍','Saved map places','Share or open each place',xJpSaved),
+      t('🧭','Project connectivity notes','Ring road, schools, distance',xJpDistance),
+      t('↗','Map links & fallbacks','Jaipur map, projects, inventory',xJpLinks)
+    ];}
+  };
+
+  PG.templates={
+    label:'Templates',ic:'▤',coll:'templates',
+    name:function(x){return x.name||'Template';},
+    sub:function(x){return (x.scope||'')+' · '+String(x.content||'').slice(0,60);},
+    open:function(x){showText('Template · '+(x.name||''),x.content||'');},
+    insight:function(){return '<b>'+count('templates')+'</b> templates · variable merge ready';},
+    quick:[
+      {t:'Merge',fn:xTplMerge},
+      {t:'WhatsApp',fn:xTplWa},
+      {t:'Duplicate',fn:xTplDup}
+    ],
+    tools:function(){return [
+      t('⧉','Merge template with client','Fills {name}, {budget}, {project}',xTplMerge),
+      t('▥','Template usage counter','Copy count per template',xTplUsage),
+      t('⧉','Duplicate a template','Creates editable copy',xTplDup),
+      t('💬','WhatsApp a template','Official wa.me with merged text',xTplWa)
+    ];}
+  };
+
+  PG.applications={
+    label:'Applications',ic:'▦',coll:'',
+    insight:function(){return 'Tool tracker · setup checklist · spend log — all local';},
+    quick:[
+      {t:'Tracker',fn:xAppTrack},
+      {t:'Checklist',fn:xAppChecklist},
+      {t:'Spend log',fn:xAppFees}
+    ],
+    tools:function(){return [
+      t('▤','Application tracker','Cycle: not set → trying → using → dropped',xAppTrack),
+      t('✓','Setup checklist','Free plan, export, phone, privacy',xAppChecklist),
+      t('⏰','Review reminder','Adds task to day plan',xAppRemind),
+      t('₹','Tool spend log','Local entries, add ₹0 quick entry',xAppFees)
+    ];}
+  };
+
+  PG.videostudio={
+    label:'Video Studio',ic:'🎬',coll:'',
+    insight:function(){return '<b>'+((D()||{}).videoIdeas||[]).length+'</b> saved video ideas · local 1080×1920 export';},
+    quick:[
+      {t:'Teleprompter',fn:xVsTeleprompter},
+      {t:'Shot list',fn:xVsShotList},
+      {t:'Idea',fn:xVsIdea}
+    ],
+    tools:function(){return [
+      t('🎙','Teleprompter','Full-screen script reader',xVsTeleprompter),
+      t('▤','Reel shot list','7-shot 40-second structure',xVsShotList),
+      t('✓','Pre-export checklist','7 checks before export',xVsChecklist),
+      t('🎨','Brand preset','Local JSON preset',xVsBrand),
+      t('⬇','Download caption','Save caption as .txt',xVsCaption),
+      t('💡','Save as video idea','Adds to local idea list',xVsIdea)
+    ];}
+  };
+
+  PG.whiteboard={
+    label:'Whiteboard',ic:'✎',coll:'',
+    insight:function(){return 'Local board · pen/rect/text · PNG export';},
+    quick:[
+      {t:'Templates',fn:xWbTemplate},
+      {t:'Export PNG',fn:xWbExport},
+      {t:'Pages',fn:xWbPages}
+    ],
+    tools:function(){return [
+      t('▦','Board templates','New page + tool select',xWbTemplate),
+      t('⬇','Export board PNG','Uses page export button',xWbExport),
+      t('⧉','Share note','Local-only share text',xWbShare),
+      t('✎','Scratch pad','Focus the notes area',xWbNotes),
+      t('▤','Board pages','Jump to any page',xWbPages)
+    ];}
+  };
+
+  PG.tts={
+    label:'Voice Studio',ic:'🎙',coll:'',
+    insight:function(){return 'On-device voices only · honest fallbacks · no upload';},
+    quick:[
+      {t:'Presets',fn:xTtsPreset},
+      {t:'Save script',fn:xTtsSave},
+      {t:'Library',fn:xTtsLib}
+    ],
+    tools:function(){return [
+      t('🎙','Voice presets','Reel / ad / IVR rate + pitch',xTtsPreset),
+      t('💾','Save script locally','Last 20 scripts',xTtsSave),
+      t('▤','Saved script library','Load any saved script',xTtsLib),
+      t('Aa','Pronunciation fix','RERA, EMI, GST, DLC spellings',xTtsPronounce),
+      t('✓','Honest limits','What this studio can / cannot do',xTtsLimits)
+    ];}
+  };
+
+  PG.podcasts={
+    label:'Podcasts',ic:'🎧',coll:'',
+    insight:function(){return '<b>'+podItems().length+'</b> podcasts saved · queue + notes local';},
+    quick:[
+      {t:'Resume',fn:xPodResume},
+      {t:'Queue',fn:xPodQueue},
+      {t:'Notes',fn:xPodNotes}
+    ],
+    tools:function(){return [
+      t('▶','Resume listening','Open saved podcast in frame',xPodResume),
+      t('☰','Podcast queue','Local queue list',xPodQueue),
+      t('📝','Podcast notes','Focus notes or show saved',xPodNotes),
+      t('⏩','Playback speed','Cycles 1× → 1.25× → 1.5×',xPodSpeed),
+      t('⧉','Share podcast link','Copy first saved link',xPodShare)
+    ];}
+  };
+
+  PG.social={
+    label:'Social',ic:'◉',coll:'',
+    insight:function(){var m=(D()||{}).marketing||{};return '<b>'+arrOf(m.ideas||m.myIdeas).length+'</b> content ideas · calendar + caption studio';},
+    quick:[
+      {t:'Caption',fn:xSocCaption},
+      {t:'Hashtags',fn:xSocHash},
+      {t:'Status',fn:xSocStatus}
+    ],
+    tools:function(){return [
+      t('▦','Content status','Idea / drafted / posted counts',xSocStatus),
+      t('✎','Caption draft','Copy-ready local caption',xSocCaption),
+      t('#','Hashtag sets','Local / NRI / commercial',xSocHash),
+      t('◷','Content calendar','Saved marketing calendar',xSocCalendar),
+      t('▥','Manual performance log','Views + leads entries',xSocPerf)
+    ];}
+  };
+
+  PG.sheets={
+    label:'Sheets',ic:'▦',coll:'',
+    insight:function(){return 'Bulk CSV · duplicate scan · module counts · JSON backup';},
+    quick:[
+      {t:'Duplicates',fn:xSheetDupes},
+      {t:'Counts',fn:xSheetReport},
+      {t:'Backup',fn:xSheetBackup}
+    ],
+    tools:function(){return [
+      t('⚠','Cross-module duplicate scan','Phones repeated across modules',xSheetDupes),
+      t('▥','Module record counts','CSV of every collection',xSheetReport),
+      t('⬇','Export all records','One CSV, module column',xSheetExport),
+      t('⤓','Backup now','Triggers Ops backup button',xSheetBackup),
+      t('⬇','Import templates','Copy CSV headers for clients / leads',xSheetPreview)
+    ];}
+  };
+
+  PG.health={
+    label:'Health',ic:'♥',coll:'',
+    insight:function(){return 'Storage · link hygiene · data gaps · JSON backup';},
+    quick:[
+      {t:'Storage',fn:xHealthStorage},
+      {t:'Data gaps',fn:xHealthMissing},
+      {t:'JSON backup',fn:xHealthJson}
+    ],
+    tools:function(){return [
+      t('▤','Storage breakdown','Used / quota / percent',xHealthStorage),
+      t('▣','Missing-field score','Clients / projects / advisors / developers',xHealthMissing),
+      t('⚠','Link hygiene','Non-https saved links',xHealthLinks),
+      t('⬇','Download JSON backup','Full local DB export',xHealthJson),
+      t('⚠','Duplicate records','Phone duplicates across modules',xHealthDupes)
+    ];}
+  };
+
+  PG.analytics={
+    label:'Analytics',ic:'▥',coll:'',
+    insight:function(){return '<b>'+count('leads')+'</b> leads · <b>'+count('clients')+'</b> clients · <b>'+dealArr().length+'</b> sales tracked';},
+    quick:[
+      {t:'Funnel',fn:xAnFunnel},
+      {t:'Corridors',fn:xAnCorridor},
+      {t:'Ranges',fn:xAnRange}
+    ],
+    tools:function(){return [
+      t('▼','Conversion funnel','Leads → clients → sales → closed',xAnFunnel),
+      t('▥','Corridor performance','Projects + max price per corridor',xAnCorridor),
+      t('♟','Advisor leaderboard','Sales value ranking',xAnLeader),
+      t('◷','Date range snapshots','7 / 30 / 90 / 365 days',xAnRange),
+      t('₹','Goal tracking','Monthly brokerage target status',xAnGoals)
+    ];}
+  };
+
+  PG.ops={
+    label:'Operations',ic:'⚙',coll:'',
+    insight:function(){return '<b>'+((opsObj().backups||[]).length)+'</b> backups · <b>'+((opsObj().activity||[]).length)+'</b> activity entries · <b>'+((opsObj().docs||[]).length)+'</b> docs';},
+    quick:[
+      {t:'Activity',fn:xOpsActivity},
+      {t:'Invoices',fn:xOpsInvoice},
+      {t:'Backups',fn:function(){xOpsTab('backups');}}
+    ],
+    tools:function(){return [
+      t('▤','Activity log','Last 30 desk events',xOpsActivity),
+      t('🧾','Invoice generator','Pick a sale, open its file',xOpsInvoice),
+      t('⤓','Backups tab','Jump to backups',function(){xOpsTab('backups');}),
+      t('▥','Reminders tab','Jump to reminders',function(){xOpsTab('reminders');}),
+      t('📄','Documents tab','Jump to docs',function(){xOpsTab('docs');})
+    ];}
+  };
+
+  PG.digipin={
+    label:'DIGIPIN',ic:'⌖',coll:'',
+    insight:function(){return '<b>'+(localGet('bcs_dp_hist_241',[]).length)+'</b> codes saved locally · India Post open grid';},
+    quick:[
+      {t:'Save code',fn:xDpSave},
+      {t:'History',fn:xDpHistory},
+      {t:'Examples',fn:xDpExamples}
+    ],
+    tools:function(){return [
+      t('⌖','Save DIGIPIN to record','Attach code to project or client',xDpSave),
+      t('◷','DIGIPIN history','Local recent codes',xDpHistory),
+      t('⌖','Offline Jaipur examples','4 corridor coordinates',xDpExamples),
+      t('🗺','Open project map links','Saved map URLs',xDpMap),
+      t('⌗','Batch encode steps','Honest on-device workflow',xDpBatch)
+    ];}
+  };
+
+  /* ============================================================
+     MODAL / BAR WIRING
+     ============================================================ */
+  function openRecord(c,it){
+    if(c.open){safe(function(){c.open(it);});return;}
+    showText((c.name?c.name(it):'Record'),JSON.stringify(it,null,2));
+  }
+  function footerRuns(){
+    if(st.list&&st.list.footerAction)safe(st.list.footerAction);
+  }
+  var ACT={
+    leadstaleTask:function(){footerRuns();st.list=null;paintPanel();},
+    calcsave:function(){
+      var rows=localGet('bcs_calc_history_241',[]);
+      rows.unshift(calcSnapshot());localSet('bcs_calc_history_241',rows.slice(0,25));
+      T('Calculation saved locally');xCalcHistory();
+    },
+    pulsesave:function(){
+      var el=document.getElementById('liveMarketRow');
+      var txt=(el?String(el.innerText||''):'')||'No live strip found on this page.';
+      var h=localGet('bcs_pulse_hist_241',[]);h.unshift({at:Date.now(),text:txt});localSet('bcs_pulse_hist_241',h.slice(0,25));
+      T('Market snapshot saved');xPulseHistory();
+    },
+    appfee:function(){
+      var rows=localGet('bcs_app_fees_241',[]);
+      rows.unshift({name:'Local tool',amount:0,date:today()});
+      localSet('bcs_app_fees_241',rows.slice(0,30));T('₹0 entry added — edit later');xAppFees();
+    },
+    socperf:function(){
+      var rows=localGet('bcs_soc_perf_241',[]);
+      rows.unshift({title:'Sample post',views:0,leads:0,date:today()});
+      localSet('bcs_soc_perf_241',rows.slice(0,30));T('Performance entry added');xSocPerf();
+    },
+    podqueue:function(){
+      var ids=podItems().map(function(x){return x.id;});
+      localSet('bcs_pod_queue_241',ids);T(ids.length+' podcasts queued locally');xPodQueue();
+    }
+  };
+  function bind(){
+    if(bind.done)return;bind.done=true;
+    document.addEventListener('click',function(e){
+      var el;
+      el=e.target.closest('[data-p241quick]');
+      if(el){
+        var vid=el.getAttribute('data-v'),idx=parseInt(el.getAttribute('data-p241quick'),10);
+        var pc=PG[vid];var qq=pc&&pc.quick&&pc.quick[idx];
+        if(qq&&qq.fn){openPanel('tools');setTimeout(function(){safe(qq.fn);},40);}
+        return;
+      }
+      el=e.target.closest('[data-p241bar]');
+      if(el){
+        var act=el.getAttribute('data-p241bar');
+        if(act==='tools'){openPanel('tools');}
+        else if(act==='export'){exportPage();}
+        else if(act==='remind'){remindPage();}
+        return;
+      }
+      el=e.target.closest('[data-p241tab]');
+      if(el){st.tab=el.getAttribute('data-p241tab');st.list=null;st.text=null;paintPanel();return;}
+      el=e.target.closest('[data-p241tool]');
+      if(el){var ti=parseInt(el.getAttribute('data-p241tool'),10);var tl=toolsForView();var tf=tl[ti];if(tf&&tf.fn)setTimeout(function(){safe(tf.fn);},10);return;}
+      el=e.target.closest('[data-p241row]');
+      if(el){var ri=parseInt(el.getAttribute('data-p241row'),10);var itm=st.list&&st.list.items&&st.list.items[ri];if(itm&&itm.run)setTimeout(function(){safe(itm.run);},10);return;}
+      el=e.target.closest('[data-p241rec]');
+      if(el){var ci=parseInt(el.getAttribute('data-p241rec'),10);var c=cfg();var items=c.coll?A(c.coll):[];var rec=items[ci];if(rec)openRecord(c,rec);return;}
+      el=e.target.closest('[data-p241view]');
+      if(el){
+        var vi=parseInt(el.getAttribute('data-p241view'),10);
+        var vs=loadViews().filter(function(x){return x.view===currentView();});
+        if(vs[vi]){applyView(vs[vi].data);st.tab='tools';paintPanel();}
+        return;
+      }
+      el=e.target.closest('[data-p241viewdel]');
+      if(el){
+        var di=parseInt(el.getAttribute('data-p241viewdel'),10);
+        var all=loadViews();var mine=all.filter(function(x){return x.view===currentView();});
+        var victim=mine[di];
+        if(victim){var idx=all.indexOf(victim);if(idx>-1)all.splice(idx,1);saveViews(all);T('View deleted');paintPanel();}
+        return;
+      }
+      el=e.target.closest('[data-p241]');
+      if(!el)return;
+      var a=el.getAttribute('data-p241');
+      if(a==='close'){safe(function(){closeModal('p241Modal');});return;}
+      if(a==='back'){st.list=null;st.text=null;paintPanel();return;}
+      if(a==='saveview'){saveCurrentView();buildSavedRefresh();return;}
+      if(a==='savenote'){var nt=document.getElementById('p241Note');var no=loadNotes();no[currentView()]=nt?nt.value:'';saveNotes(no);T('Note saved locally');return;}
+      if(a==='clearnote'){var co=loadNotes();delete co[currentView()];saveNotes(co);var ne=document.getElementById('p241Note');if(ne)ne.value='';T('Note cleared');return;}
+      if(a==='copytext'){copyText(st.text&&st.text.body||'','Copied');return;}
+      if(a==='dltext'){dlText('bcs-'+currentView()+'-'+today()+'.txt',st.text&&st.text.body||'');return;}
+      if(ACT[a]){ACT[a]();return;}
+    });
+    document.addEventListener('input',function(e){
+      if(e.target&&e.target.id==='p241Note'){/* saved on button only */}
+    });
+  }
+  function buildSavedRefresh(){paintPanel();}
+
+  function openToolsFor(v){
+    if(v&&v!==currentView())goV(v);
+    setTimeout(function(){openPanel('tools');},80);
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  function boot241(){
+    bind();
+    safe(injectBars);
+    safe(updateInsight);
+    var og=window.go;
+    if(typeof og==='function'&&!og.__p241){var wg=function(v){var r=og.apply(this,arguments);setTimeout(function(){safe(injectBars);safe(updateInsight);},80);return r;};wg.__p241=true;window.go=wg;}
+    var orr=window.render;
+    if(typeof orr==='function'&&!orr.__p241){var wr=function(){var r=orr.apply(this,arguments);setTimeout(function(){safe(injectBars);safe(updateInsight);},80);return r;};wr.__p241=true;window.render=wr;}
+    window.BCS_DESK241={
+      version:'241',
+      pages:PG,
+      open:openToolsFor,
+      panel:openPanel,
+      exportPage:exportPage,
+      summary:pageSummary,
+      note:function(){openPanel('note');},
+      views:function(){openPanel('saved');}
+    };
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot241,{once:true});
+  else boot241();
 })();
 </script>
 
