@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v238">
-<!-- BCS DESK BUILD bcs-desk-v238 · advisory-led consultancy design + iPhone 15 Pro app shell · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v239">
+<!-- BCS DESK BUILD bcs-desk-v239 · advisory-led consultancy design + iPhone 15 Pro app shell · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -58117,17 +58117,17 @@ function renderInvBody(){
       const st = PST(pl.status);
       const pr = plotPrice(pl);
       return `<tr>
-        <td><input type="checkbox" data-pick="${pl.id}"${inv.sel.has(pl.id) ? ' checked' : ''}></td>
-        <td class="num">${esc(pl.label || pl.num)}</td>
-        <td>${esc(pl.sizeGaj || '—')}</td>
-        <td>${pl.sizeGaj ? (+pl.sizeGaj * 9).toLocaleString('en-IN') : '—'}</td>
-        <td>${pl.roadFt ? esc(pl.roadFt) + ' ft' : '—'}</td>
-        <td>${esc(pl.facing || '—')}</td>
-        <td>${pl.rateGaj ? money(pl.rateGaj) : '—'}</td>
-        <td class="inv-price">${pr ? money(pr) : '—'}</td>
-        <td><button type="button" class="pst pst-${pl.status}" data-plotcycle="${pl.id}" title="Click = next status"><i></i>${st.label}</button></td>
-        <td class="inv-note" title="${esc(pl.note || '')}">${esc(pl.note || '—')} ${bcsTrustBadgeHTML(pl, true)}</td>
-        <td><span class="inv-rowbtns">${pl.investor && pl.investor.name ? `<button type="button" class="btn ghost sm" data-plotinv="${pl.id}" title="Investor: ${esc(pl.investor.name)}">🏦</button>` : ''}${(pl.status === 'token' || pl.status === 'sold') ? `<button type="button" class="btn ghost sm" data-plotfin="${pl.id}" title="Financials & milestones">💰</button>` : ''}<button type="button" class="btn ghost sm" data-docketplot="${pl.id}" title="WhatsApp docket">📄</button><button type="button" class="btn ghost sm" data-plotedit="${pl.id}" title="Edit plot">✎</button></span></td>
+        <td data-h="Select"><input type="checkbox" data-pick="${pl.id}"${inv.sel.has(pl.id) ? ' checked' : ''} aria-label="Select plot ${esc(pl.label || pl.num)}"></td>
+        <td class="num" data-h="Plot">${esc(pl.label || pl.num)}</td>
+        <td data-h="Gaj">${esc(pl.sizeGaj || '—')}</td>
+        <td data-h="Sq ft">${pl.sizeGaj ? (+pl.sizeGaj * 9).toLocaleString('en-IN') : '—'}</td>
+        <td data-h="Road">${pl.roadFt ? esc(pl.roadFt) + ' ft' : '—'}</td>
+        <td data-h="Facing">${esc(pl.facing || '—')}</td>
+        <td data-h="Rate/Gaj">${pl.rateGaj ? money(pl.rateGaj) : '—'}</td>
+        <td class="inv-price" data-h="Price">${pr ? money(pr) : '—'}</td>
+        <td data-h="Status"><button type="button" class="pst pst-${pl.status}" data-plotcycle="${pl.id}" title="Click = next status"><i></i>${st.label}</button></td>
+        <td class="inv-note" data-h="Note" title="${esc(pl.note || '')}">${esc(pl.note || '—')} ${bcsTrustBadgeHTML(pl, true)}</td>
+        <td data-h="Actions"><span class="inv-rowbtns">${pl.investor && pl.investor.name ? `<button type="button" class="btn ghost sm" data-plotinv="${pl.id}" title="Investor: ${esc(pl.investor.name)}">🏦</button>` : ''}${(pl.status === 'token' || pl.status === 'sold') ? `<button type="button" class="btn ghost sm" data-plotfin="${pl.id}" title="Financials & milestones">💰</button>` : ''}<button type="button" class="btn ghost sm" data-docketplot="${pl.id}" title="WhatsApp docket">📄</button><button type="button" class="btn ghost sm" data-plotedit="${pl.id}" title="Edit plot">✎</button></span></td>
       </tr>`;
     }).join('')}</tbody>`;
   $('#invSelCount').textContent = inv.sel.size + ' selected';
@@ -75667,6 +75667,352 @@ body.bcs-native .digi-panel{padding:14px!important}
     body.bcs-native .view.on{animation:none!important}
     body.bcs-native #bcsTabBar,body.bcs-native #bcsMobileActions{transition:none!important}
   }
+}
+</style>
+<style id="bcsMobileV239Css">
+/* ============================================================
+   BCS MOBILE V239 — “work on the phone” layer
+   · compact page heroes so controls come first
+   · card system: full-width cards, visible actions, 40px+ taps
+   · inventory becomes a card list on phones (table stays on desktop)
+   · forms/modals: one column, 16px inputs, sticky action foot
+   · hover-only admin actions are always visible on touch
+   ============================================================ */
+@media (max-width:430px){
+  /* ---------- 1 · page hero: context in 2 lines, controls first ---------- */
+  body.bcs-native .view.on > .adv-head{
+    display:block!important;margin:2px 0 10px!important;padding:10px 14px 0!important;
+  }
+  body.bcs-native .adv-head .eyebrow{
+    font-size:8.5px!important;letter-spacing:.12em!important;margin:0 0 3px!important;
+  }
+  body.bcs-native .adv-head h2.adv-title{
+    font-size:23px!important;line-height:1.06!important;margin:0 0 6px!important;letter-spacing:-.03em!important;
+  }
+  body.bcs-native .adv-head h2.adv-title br{display:none!important}
+  body.bcs-native .adv-head h2.adv-title em{display:inline!important}
+  body.bcs-native .adv-head .adv-sub{
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+    overflow:hidden!important;font-size:11.5px!important;line-height:1.45!important;
+    margin:0 0 9px!important;max-width:100%!important;
+  }
+  /* action bar under the title: auto 3-up grid, primary first and full width */
+  body.bcs-native .adv-head-actions{
+    display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important;
+    gap:6px!important;margin:0 0 4px!important;width:100%!important;
+  }
+  body.bcs-native .adv-head-actions .btn{
+    width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;
+    padding:0 6px!important;font-size:10.5px!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.bcs-native .adv-head-actions .btn.primary{
+    grid-column:1/-1!important;order:-1!important;height:46px!important;min-height:46px!important;
+    font-size:12.5px!important;
+  }
+  body.bcs-native .adv-head-actions .btn svg{width:15px!important;height:15px!important}
+
+  /* section headings: one-line description, action stays reachable */
+  body.bcs-native .view.on .sec-head{
+    display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;
+    margin:14px 0 8px!important;padding:0 2px!important;
+  }
+  body.bcs-native .view.on .sec-head h3{font-size:16px!important;line-height:1.2!important;margin:0!important}
+  body.bcs-native .view.on .sec-head .sub{
+    order:3!important;flex:1 1 100%!important;min-width:0!important;
+    font-size:10.5px!important;line-height:1.35!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.bcs-native .view.on .sec-head>button{margin-left:auto!important;flex:none!important}
+
+  /* ---------- 2 · cards that work on touch ---------- */
+  body.bcs-native .view.on :is(.proj-grid,.dev-grid,.client-grid,.advisor-grid,.partner-grid,.resale-grid,.tmpl-grid,.link-board-grid){
+    grid-template-columns:1fr!important;gap:10px!important;align-items:stretch!important;
+  }
+  body.bcs-native .view.on :is(.proj-grid,.dev-grid,.client-grid,.advisor-grid,.partner-grid,.resale-grid,.tmpl-grid,.link-board-grid)>*{
+    min-width:0!important;height:auto!important;
+  }
+  body.bcs-native .view.on :is(.panel,.card,.news-card,.link-item,.apps-card,.health-card,.auc-card,.rd-card,.client-card,.dev-card,.advisor-card,.partner-card,.resale-card,.pcard,.tm-card){
+    border-radius:16px!important;
+  }
+  /* project card: bigger cover, readable body, explicit open CTA */
+  body.bcs-native #view-projects .pcard{
+    display:flex!important;flex-direction:column!important;margin-bottom:10px!important;width:100%!important;
+  }
+  body.bcs-native #view-projects .pcard .thumb{height:104px!important}
+  body.bcs-native #view-projects .pcard .body{padding:11px 12px 12px!important}
+  body.bcs-native #view-projects .pcard .ttl{font-size:14px!important;line-height:1.25!important}
+  body.bcs-native #view-projects .pcard .price{font-size:14.5px!important;margin-top:3px!important}
+  body.bcs-native #view-projects .pcard .tags{gap:5px!important;flex-wrap:wrap!important}
+  body.bcs-native #view-projects .pcard .fav.fav{
+    width:40px!important;height:40px!important;top:8px!important;right:8px!important;bottom:auto!important;font-size:17px!important;
+  }
+  body.bcs-native #view-projects .pcard::after{
+    content:"Open project   ↗";display:flex!important;align-items:center!important;justify-content:space-between!important;
+    min-height:44px!important;margin-top:auto!important;padding:0 13px!important;
+    border-top:1px solid var(--line2)!important;
+    font:800 12px/1 'DM Sans',system-ui,sans-serif!important;letter-spacing:.02em!important;
+    color:var(--ink2)!important;background:color-mix(in oklab,var(--panel) 92%,var(--gold,#C79A2E) 8%)!important;
+  }
+
+  /* horizontal card strips become vertical stacks */
+  body.bcs-native .view.on .hood-cards{
+    max-height:none!important;overflow:visible!important;flex-direction:column!important;gap:8px!important;
+  }
+  body.bcs-native .view.on .hood-cards>*{width:100%!important;min-width:0!important}
+
+  /* every hover-only admin control is visible on touch */
+  body.bcs-native .view.on :is(.dev-card,.advisor-card,.resale-card) .card-actions,
+  body.bcs-native .view.on .dev-card .del{
+    opacity:1!important;position:static!important;justify-content:flex-end!important;
+    margin:0 0 6px!important;padding:0!important;display:flex!important;gap:6px!important;
+  }
+  body.bcs-native .view.on :is(.dev-card,.advisor-card,.resale-card) .card-actions button,
+  body.bcs-native .view.on .dev-card .del{
+    width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+    font-size:14px!important;border-radius:10px!important;
+  }
+  body.bcs-native .view.on .tq-row .tq-x{opacity:1!important;width:38px!important;height:38px!important;font-size:13px!important}
+
+  /* news / link / row actions */
+  body.bcs-native .view.on :is(.news-pin,.news-foot .acts button,.li-open,.li-edit,.link-item .del){
+    width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+    font-size:15px!important;border-radius:10px!important;
+  }
+  body.bcs-native .view.on .news-card{padding:14px!important}
+  body.bcs-native .view.on .news-card .news-foot{gap:8px!important;flex-wrap:wrap!important}
+  body.bcs-native .view.on .news-foot .acts{gap:6px!important;flex-wrap:wrap!important}
+  body.bcs-native #view-links .link-item{align-items:center!important;gap:8px!important}
+  body.bcs-native #view-links .link-item .li-main{flex:1 1 auto!important;min-width:0!important}
+  body.bcs-native #view-links .link-item .li-name{font-size:13px!important;line-height:1.25!important}
+
+  /* compact rows keep a single readable action line */
+  body.bcs-native .view.on :is(.card-actions,.tm-act,.partner-act,.tax-act,.ezb-card-actions,.news-foot .acts){
+    display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important;
+  }
+  body.bcs-native .view.on :is(.tm-act,.partner-act,.tax-act) button,
+  body.bcs-native .view.on .card-actions button{
+    min-width:38px!important;min-height:38px!important;
+  }
+
+  /* ---------- 3 · inventory: real cards on phones ---------- */
+  body.bcs-native #view-inventory .inv-table-wrap{
+    overflow:visible!important;border:0!important;border-radius:0!important;
+  }
+  body.bcs-native #view-inventory .inv-table{
+    display:block!important;width:100%!important;min-width:0!important;border-collapse:separate!important;
+  }
+  body.bcs-native #view-inventory .inv-table thead{display:none!important}
+  body.bcs-native #view-inventory .inv-table tbody{display:grid!important;gap:10px!important}
+  body.bcs-native #view-inventory .inv-table tr{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 12px!important;
+    position:relative!important;padding:12px 12px 10px!important;
+    border:1px solid var(--line)!important;border-radius:16px!important;
+    background:var(--panel)!important;box-shadow:0 10px 24px -22px rgba(0,0,0,.45)!important;
+  }
+  body.bcs-native #view-inventory .inv-table td{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+    padding:3px 0!important;border:0!important;font-size:12px!important;white-space:normal!important;min-width:0!important;
+  }
+  body.bcs-native #view-inventory .inv-table td::before{
+    content:attr(data-h);font:800 9px/1.2 'DM Sans',system-ui,sans-serif!important;
+    letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--mut)!important;flex:0 0 auto!important;
+  }
+  body.bcs-native #view-inventory .inv-table td:first-child{
+    position:absolute!important;top:9px!important;right:9px!important;width:36px!important;height:36px!important;
+    padding:0!important;display:grid!important;place-items:center!important;
+  }
+  body.bcs-native #view-inventory .inv-table td:first-child::before{content:none!important}
+  body.bcs-native #view-inventory .inv-table td:first-child input{width:20px!important;height:20px!important}
+  body.bcs-native #view-inventory .inv-table td:nth-child(2){
+    grid-column:1/-1!important;order:-1!important;padding:0 44px 6px 0!important;
+    font-size:17px!important;font-weight:800!important;color:var(--ink)!important;
+  }
+  body.bcs-native #view-inventory .inv-table td:nth-child(2)::before{content:none!important}
+  body.bcs-native #view-inventory .inv-table td:nth-child(10){grid-column:1/-1!important;align-items:flex-start!important}
+  body.bcs-native #view-inventory .inv-table td:last-child{
+    grid-column:1/-1!important;display:block!important;
+    padding-top:9px!important;margin-top:5px!important;border-top:1px solid var(--line2)!important;
+  }
+  body.bcs-native #view-inventory .inv-table td:last-child::before{content:none!important}
+  body.bcs-native #view-inventory .inv-table td:last-child .inv-rowbtns{
+    display:grid!important;grid-template-columns:repeat(auto-fit,minmax(64px,1fr))!important;gap:6px!important;width:100%!important;
+  }
+  body.bcs-native #view-inventory .inv-table td:last-child .btn{
+    width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0!important;font-size:15px!important;
+  }
+  body.bcs-native #view-inventory .inv-table td .pst{min-height:38px!important;padding:0 12px!important}
+  body.bcs-native #view-inventory .inv-plot{
+    width:44px!important;height:42px!important;font-size:11.5px!important;border-radius:10px!important;
+  }
+  body.bcs-native #view-inventory .inv-matrix{gap:6px!important}
+
+  /* ---------- 4 · forms + modals built for the thumb ---------- */
+  body.bcs-native .overlay .modal{
+    width:100%!important;max-width:100%!important;margin:0!important;
+    height:100dvh!important;max-height:100dvh!important;border-radius:0!important;
+    display:flex!important;flex-direction:column!important;
+  }
+  body.bcs-native .overlay .modal .modal-head{
+    position:sticky!important;top:0!important;z-index:4!important;flex:none!important;
+    padding:12px 14px calc(10px + var(--bcs-safe-t))!important;
+    background:color-mix(in oklab,var(--panel) 96%,transparent)!important;
+    border-bottom:1px solid var(--line)!important;
+    -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+  }
+  body.bcs-native .overlay .modal .modal-head h3{font-size:17px!important;line-height:1.2!important}
+  body.bcs-native .overlay .modal .modal-head .xbtn{width:40px!important;height:40px!important;min-width:40px!important;font-size:15px!important}
+  body.bcs-native .overlay .modal .modal-body{
+    flex:1 1 auto!important;min-height:0!important;overflow:auto!important;
+    padding:14px!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  }
+  body.bcs-native .overlay .modal .modal-foot{
+    position:sticky!important;bottom:0!important;z-index:4!important;flex:none!important;
+    padding:10px 14px calc(10px + var(--bcs-safe-b))!important;
+    background:var(--panel)!important;border-top:1px solid var(--line)!important;
+    display:flex!important;gap:8px!important;flex-wrap:nowrap!important;
+  }
+  body.bcs-native .overlay .modal .modal-foot .btn{
+    flex:1 1 0!important;min-width:0!important;min-height:44px!important;height:44px!important;white-space:nowrap!important;
+  }
+  body.bcs-native .overlay .modal :is(input,select,textarea){
+    width:100%!important;max-width:100%!important;min-height:44px!important;font-size:16px!important;box-sizing:border-box!important;
+  }
+  body.bcs-native .overlay .modal :is(.grid2,.form-grid,.field-grid,.adv-grid2){
+    grid-template-columns:1fr!important;gap:10px!important;
+  }
+  body.bcs-native .overlay .modal :is(.field,.f-label){min-width:0!important;width:100%!important}
+  body.bcs-native .overlay .modal .modal-tabs,
+  body.bcs-native .overlay .modal .form-tabs{overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none!important}
+  body.bcs-native .overlay .modal :is(.modal-tabs,.form-tabs)::-webkit-scrollbar{display:none!important}
+
+  /* ---------- 5 · tables that must scroll, never crush ---------- */
+  body.bcs-native .view.on :is(.an-scroll,.inv-table-wrap,.active-adv-table-wrap,.tbl-scroll){
+    overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;max-width:100%!important;
+  }
+  body.bcs-native #view-advisors .active-adv-table-wrap{width:100%!important;min-width:0!important}
+
+  /* ---------- 6 · toolbars: filters stack instead of squeezing ---------- */
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.tmpl-toolbar,.pipeline-toolbar,.news-toolbar,.auction-toolbar){
+    display:grid!important;grid-template-columns:1fr!important;gap:8px!important;
+    padding:12px!important;align-items:stretch!important;width:100%!important;
+  }
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.tmpl-toolbar,.pipeline-toolbar,.news-toolbar,.auction-toolbar)>*{
+    width:100%!important;min-width:0!important;margin:0!important;
+  }
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.tmpl-toolbar,.pipeline-toolbar,.news-toolbar,.auction-toolbar) .spacer,
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.tmpl-toolbar,.pipeline-toolbar,.news-toolbar,.auction-toolbar) .toolbar-sep{
+    display:none!important;
+  }
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.news-toolbar) .field,
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.news-toolbar) .field.grow{width:100%!important;min-width:0!important}
+  body.bcs-native .view.on :is(.inv-toolbar,.toolbar,.news-toolbar) :is(input,select){width:100%!important;min-height:42px!important;font-size:14px!important}
+  body.bcs-native .view.on .adv-search{width:100%!important;min-width:0!important;display:flex!important;flex:1 1 100%!important}
+  body.bcs-native .view.on .adv-search input{width:100%!important;min-width:0!important;min-height:42px!important}
+  body.bcs-native .view.on .inv-bulk{
+    display:grid!important;grid-template-columns:1fr auto!important;gap:7px!important;
+    width:100%!important;padding-top:2px!important;
+  }
+  body.bcs-native .view.on .inv-bulk .inv-count{grid-column:1/-1!important}
+  body.bcs-native .view.on .inv-bulk select{width:100%!important}
+  body.bcs-native .view.on .inv-bulk .btn{min-height:40px!important;white-space:nowrap!important}
+  /* mode tabs scroll sideways instead of shrinking */
+  body.bcs-native .view.on :is(.news-modes,.pipeline-modes,.seg){
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;gap:6px!important;
+  }
+  body.bcs-native .view.on :is(.news-modes,.pipeline-modes,.seg)::-webkit-scrollbar{display:none!important}
+  body.bcs-native .view.on :is(.news-modes,.pipeline-modes) button{
+    flex:0 0 auto!important;min-height:38px!important;white-space:nowrap!important;
+  }
+  /* stat strips: two per row, never a 6px sliver */
+  body.bcs-native .view.on :is(.news-stats,.inv-stats,.stat-grid,.pulse-strip){
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+  }
+  body.bcs-native .view.on :is(.news-stats,.inv-stats,.stat-grid,.pulse-strip)>*{min-width:0!important}
+  body.bcs-native .view.on :is(.inv-map-tools,.live-search){display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+  body.bcs-native .view.on :is(.inv-map-tools,.live-search)>*{min-width:0!important}
+  body.bcs-native .view.on .live-search input{flex:1 1 100%!important;min-height:42px!important}
+  body.bcs-native .view.on .live-search .btn{flex:1 1 100%!important;min-height:42px!important}
+  body.bcs-native .view.on .inv-matrix-head{flex-wrap:wrap!important;gap:6px!important}
+  body.bcs-native .view.on .inv-matrix-head #invMatrixLegend{margin-left:0!important;width:100%!important}
+
+  /* ---------- 7 · leftover sub-34px touch targets ---------- */
+  body.bcs-native .view.on .bm-chip{min-height:38px!important;padding-top:0!important;padding-bottom:0!important}
+  body.bcs-native #view-advisory :is(.link,.shortbtn){
+    min-height:38px!important;min-width:38px!important;padding:0 12px!important;font-size:11.5px!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  }
+  body.bcs-native .view.on .hc-actions{gap:5px!important}
+  body.bcs-native .view.on .hc-actions button{
+    min-width:38px!important;min-height:38px!important;padding:0!important;font-size:13px!important;border-radius:9px!important;
+  }
+  body.bcs-native .view.on .hood-chip{padding:7px 8px 7px 10px!important;min-height:52px!important}
+  body.bcs-native .view.on .pd-item{min-height:40px!important}
+  body.bcs-native #view-pulse .pd-items{grid-template-columns:1fr!important}
+  body.bcs-native #view-links .links-board{grid-template-columns:1fr!important}
+  body.bcs-native #view-links .link-cat,
+  body.bcs-native #view-links .link-cat-head{min-width:0!important;max-width:100%!important}
+  body.bcs-native #view-links .link-cat-head h3{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  body.bcs-native #view-links .link-cat-actions{gap:4px!important}
+  body.bcs-native #view-links .link-cat-actions button{
+    width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+    display:grid!important;place-items:center!important;padding:0!important;font-size:13px!important;
+  }
+  body.bcs-native #view-applications .sec-head{flex-wrap:wrap!important;align-items:flex-start!important}
+  body.bcs-native #view-applications .sec-head>div{flex:1 1 100%!important;min-width:0!important;overflow-wrap:anywhere!important}
+  body.bcs-native #view-applications .sec-head :is(h3,h4){min-width:0!important;overflow-wrap:anywhere!important}
+  body.bcs-native #view-applications a[data-no-frame]{
+    display:inline-flex!important;align-items:center!important;min-height:36px!important;padding:0 10px!important;
+    border:1px solid var(--line2)!important;border-radius:9px!important;background:var(--panel)!important;white-space:nowrap!important;
+  }
+  body.bcs-native #view-whiteboard .ezb-dot{
+    width:34px!important;min-width:34px!important;height:38px!important;min-height:38px!important;
+  }
+  body.bcs-native #view-advisors .gf-link{min-height:38px!important;padding:0 11px!important;font-size:11px!important}
+  body.bcs-native #view-jaipur .bn{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:42px!important}
+  body.bcs-native #view-jaipur .bn a{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:34px!important;padding:0 11px!important;font-size:11px!important;
+    border:1px solid var(--line2)!important;border-radius:8px!important;background:var(--panel)!important;white-space:nowrap!important;
+  }
+  body.bcs-native .view.on .ps-open{min-width:38px!important;min-height:38px!important}
+  body.bcs-native :is(#view-auctions,#view-reeldm,#view-health) :is(p,li) a{
+    display:inline-block!important;padding:7px 2px!important;
+  }
+
+  /* ---------- 8 · final target floor (39–40px) ---------- */
+  body.bcs-native .view.on .show-star{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
+  body.bcs-native .view.on .gf-link{min-height:38px!important;padding:0 11px!important}
+  body.bcs-native #view-applications .apps-meta a{
+    display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:0 9px!important;
+    border:1px solid var(--line2)!important;border-radius:8px!important;background:var(--panel)!important;white-space:nowrap!important;
+  }
+  body.bcs-native #view-jaipur .jp-portal-card a{
+    display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:0 9px!important;
+    border:1px solid var(--line2)!important;border-radius:8px!important;background:var(--panel)!important;white-space:nowrap!important;
+  }
+  body.bcs-native #view-auctions :is(a[href],.btn.sm){min-height:34px!important}
+  body.bcs-native #view-auctions a[href]{display:inline-flex!important;align-items:center!important}
+  body.bcs-native #view-whiteboard :is(.ezb-mini,.ezb-addpage){
+    width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;
+  }
+  body.bcs-native #view-links :is(.on,.link-cat-count,.on *){min-width:38px!important}
+  body.bcs-native .view.on .seg{gap:4px!important}
+  body.bcs-native .view.on .seg button{
+    flex:0 0 auto!important;white-space:nowrap!important;min-height:36px!important;min-width:38px!important;padding-top:0!important;padding-bottom:0!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  }
+  body.bcs-native #view-reeldm .rd-doc-links{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+  body.bcs-native #view-reeldm .rd-doc-links a{
+    display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:0 10px!important;
+    border:1px solid var(--line2)!important;border-radius:8px!important;background:var(--panel)!important;
+  }
+  body.bcs-native #view-health .sync-help a{display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:0 4px!important}
+  body.bcs-native .view.on :is(.chip,.fun-chip,.tts-pill,.proj-type-chip,.proj-corr-chip,.news-pin,.vd-chip,.viewbtn,.dtab,.tax-chip,.auc-source-btn,button.chip){min-height:38px!important}
+  body.bcs-native .view.on .ps-ico{min-width:38px!important;min-height:40px!important}
+  body.bcs-native .view.on #board :is(.col-hub,.add,.fav){width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
+  body.bcs-native #view-links :is(.li-open,.li-edit,button[data-linkedit]){width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;font-size:15px!important}
 }
 </style>
 <script id="bcsDigiPinJs">
