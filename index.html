@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v239">
-<!-- BCS DESK BUILD bcs-desk-v239 · advisory-led consultancy design + iPhone 15 Pro app shell · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v240">
+<!-- BCS DESK BUILD bcs-desk-v240 · advisory-led consultancy design + iPhone 15 Pro app shell · v240 usable desk: live desk report card with real KPIs + attention queue + brief/CSV export, universal ⌘K launcher across every page/project/client/lead/plot/link/news, quick-action FAB sheet with current-page actions, mobile dashboard jump bar, tap-target + density polish · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -77996,6 +77996,744 @@ window.BCS_REELDM = {
 };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once:true });
 else bind();
+})();
+</script>
+
+<style id="bcsDesk240Css">
+/* ============================================================
+   v240 — Desk report card · universal launcher · quick actions
+   Mobile-first usability layer. Nothing above is modified.
+   ============================================================ */
+#desk240{
+  position:relative;margin:16px 0 6px;padding:16px 18px 17px;border-radius:20px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,color-mix(in oklab,var(--gold) 8%,var(--panel)),var(--panel) 58%,color-mix(in oklab,var(--olive) 5%,var(--panel)));
+  box-shadow:0 18px 44px -34px rgba(28,32,24,.55);overflow:hidden;min-width:0;
+}
+#desk240::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),color-mix(in oklab,var(--olive) 70%,var(--gold)),transparent)}
+.d240-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;min-width:0}
+.d240-kicker{display:block;font:800 9.5px/1.3 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.d240-head h3{margin:3px 0 0;font:600 21px/1.15 'Fraunces',serif;color:var(--ink);letter-spacing:-.01em}
+.d240-head p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--mut);max-width:60ch}
+.d240-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.d240-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 11px;
+  border-radius:10px;border:1px solid var(--line);background:color-mix(in oklab,var(--panel) 92%,transparent);
+  color:var(--ink2);font:750 11px/1 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:.16s;
+}
+.d240-btn:hover{border-color:color-mix(in oklab,var(--gold) 42%,var(--line));color:var(--ink);background:color-mix(in oklab,var(--gold) 8%,var(--panel))}
+.d240-btn:active{transform:scale(.97)}
+.d240-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:9px;margin-top:14px;min-width:0}
+.d240-kpi{
+  display:flex;flex-direction:column;gap:1px;padding:10px 12px 11px;border-radius:14px;
+  border:1px solid var(--line2);background:color-mix(in oklab,var(--panel) 90%,transparent);
+  text-align:left;cursor:pointer;min-width:0;transition:.16s;
+}
+.d240-kpi:hover{border-color:color-mix(in oklab,var(--gold) 36%,var(--line2));transform:translateY(-1px)}
+.d240-kpi:active{transform:scale(.985)}
+.d240-kpi-top{display:flex;align-items:center;gap:5px;min-width:0}
+.d240-kpi-top i{font-style:normal;font-size:11px;opacity:.85}
+.d240-kpi-top span{font:750 9.5px/1.2 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d240-kpi b{font:600 21px/1.15 'Fraunces',serif;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.d240-kpi small{font-size:10px;line-height:1.3;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d240-kpi.warn{border-color:color-mix(in oklab,#C2410C 26%,var(--line2));background:color-mix(in oklab,#C2410C 5%,var(--panel))}
+.d240-kpi.warn b{color:#B45309}
+.d240-split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:13px;min-width:0}
+.d240-box{border:1px solid var(--line2);border-radius:14px;padding:11px 12px 12px;background:color-mix(in oklab,var(--panel) 94%,transparent);min-width:0}
+.d240-box h4{margin:0 0 7px;font:800 10.5px/1.3 'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.d240-box h4 span{font:800 9.5px/1 'DM Sans',sans-serif;color:var(--gold);background:color-mix(in oklab,var(--gold) 12%,transparent);border-radius:999px;padding:3px 7px;letter-spacing:.02em}
+.d240-attn{display:grid;gap:4px}
+.d240-row{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:5px 7px;border-radius:10px;border:1px solid transparent;background:transparent;text-align:left;cursor:pointer;transition:.14s}
+.d240-row:hover{background:color-mix(in oklab,var(--gold) 6%,var(--panel));border-color:var(--line2)}
+.d240-row:active{transform:scale(.99)}
+.d240-row i{flex:none;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;background:color-mix(in oklab,var(--gold) 12%,transparent);color:var(--gold)}
+.d240-row .t{min-width:0;flex:1}
+.d240-row b{display:block;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d240-row small{display:block;font-size:10.5px;line-height:1.35;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d240-row em{flex:none;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);text-transform:uppercase}
+.d240-empty{font-size:11.5px;line-height:1.5;color:var(--mut);padding:8px 4px}
+.d240-quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.d240-q{
+  display:flex;align-items:center;gap:6px;min-height:39px;padding:0 8px;border-radius:10px;border:1px solid var(--line2);
+  background:color-mix(in oklab,var(--panel) 96%,transparent);color:var(--ink2);
+  font:700 11.5px/1.2 'DM Sans',sans-serif;cursor:pointer;text-align:left;transition:.15s;
+}
+.d240-q:hover{border-color:color-mix(in oklab,var(--gold) 40%,var(--line2));background:color-mix(in oklab,var(--gold) 7%,var(--panel));color:var(--ink)}
+.d240-q:active{transform:scale(.97)}
+.d240-q b{font-size:13px;font-weight:800;color:var(--gold)}
+
+/* dashboard jump bar */
+#bcsJump240{display:none}
+@media (max-width:430px){
+  body.bcs-native #bcsJump240{
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    padding:8px 10px;margin:2px -10px 0;position:sticky;top:var(--bcs-app-bar-h,56px);z-index:26;
+    background:color-mix(in oklab,var(--bg,var(--panel)) 88%,transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line2);
+  }
+  body.bcs-native #bcsJump240::-webkit-scrollbar{display:none}
+  body.bcs-native #bcsJump240 button{
+    flex:0 0 auto;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink2);font:750 11px/1 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;
+  }
+  body.bcs-native #bcsJump240 button:active{transform:scale(.96);background:color-mix(in oklab,var(--gold) 10%,var(--panel))}
+  body.bcs-native #bcsJump240 button.on{border-color:color-mix(in oklab,var(--gold) 45%,var(--line));color:var(--gold);background:color-mix(in oklab,var(--gold) 10%,var(--panel))}
+  body.bcs-native #view-dashboard :is(#desk240,#command360,#dataDoctor,#monthFestivals,#monthPanel,#pulseStrip,#nextQueue,#journeyPanel,#corridorGrid,#featuredGrid,#bookingMiniPanel,#newsMiniPanel,#linksMiniPanel,[id^="excel"]){
+    scroll-margin-top:calc(var(--bcs-app-bar-h,56px) + 54px);
+  }
+}
+
+/* ---------- mobile report card ---------- */
+@media (max-width:430px){
+  body.bcs-native #desk240{margin:10px 10px 2px;padding:14px 13px 15px;border-radius:17px}
+  body.bcs-native .d240-head h3{font-size:17.5px}
+  body.bcs-native .d240-head p{font-size:11px}
+  body.bcs-native .d240-actions{width:100%;margin-left:0;gap:6px}
+  body.bcs-native .d240-btn{flex:1 1 0;min-height:40px;padding:0 8px}
+  body.bcs-native .d240-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:11px}
+  body.bcs-native .d240-kpi{padding:9px 10px 10px;border-radius:12px}
+  body.bcs-native .d240-kpi b{font-size:16.5px}
+  body.bcs-native .d240-kpi-top span{font-size:8.5px;letter-spacing:.03em}
+  body.bcs-native #desk240.attn-empty .d240-attn-box{display:none}
+  body.bcs-native #desk240.attn-empty .d240-split{grid-template-columns:1fr}
+  body.bcs-native #bcsJump240{order:0!important}
+  body.bcs-native .d240-kpi small{font-size:9.5px}
+  body.bcs-native .d240-split{grid-template-columns:1fr;gap:9px;margin-top:10px}
+  body.bcs-native .d240-row{min-height:44px}
+  body.bcs-native .d240-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  body.bcs-native .d240-q{min-height:44px;padding:0 6px;justify-content:center;font-size:10.5px;gap:3px}
+  body.bcs-native .d240-q b{font-size:12px}
+}
+
+/* ---------- universal launcher results ---------- */
+#bcsCmdModal .bcs-cmd-item.k240{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:7px 11px;border-radius:10px;
+  border:1px solid transparent;background:transparent;text-align:left;cursor:pointer;
+}
+#bcsCmdModal .bcs-cmd-item.k240:hover,#bcsCmdModal .bcs-cmd-item.k240.hot{
+  background:color-mix(in oklab,var(--gold) 9%,var(--panel));border-color:color-mix(in oklab,var(--gold) 30%,var(--line2));
+}
+#bcsCmdModal .k240 .kic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:color-mix(in oklab,var(--gold) 12%,transparent);color:var(--gold)}
+#bcsCmdModal .k240 .kc{min-width:0;flex:1}
+#bcsCmdModal .k240 .kc b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bcsCmdModal .k240 .kc small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bcsCmdModal .k240 .kt{flex:none;font:800 8.5px/1 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:4px 6px}
+#bcsCmdModal .bcs-cmd-foot{padding:8px 4px 2px;font-size:10px;color:var(--mut);letter-spacing:.02em}
+@media (max-width:430px){
+  body.bcs-native #bcsCmdModal.overlay{padding:0!important;align-items:flex-end!important}
+  body.bcs-native #bcsCmdModal .modal{
+    width:100%!important;max-height:88dvh!important;border-radius:20px 20px 0 0!important;
+    padding-bottom:calc(var(--bcs-safe-b,0px) + 6px);
+  }
+  body.bcs-native #bcsCmdModal .bcs-cmd-top{padding-top:6px}
+  body.bcs-native #bcsCmdModal .bcs-cmd-item.k240{min-height:48px}
+}
+
+/* ---------- quick action FAB + sheet ---------- */
+#bcsFab240{
+  position:fixed;right:14px;bottom:calc(var(--bcs-safe-b,0px) + var(--bcs-tabbar-h,56px) + 14px);z-index:58;
+  width:52px;height:52px;border-radius:17px;border:1px solid color-mix(in oklab,var(--gold) 48%,transparent);
+  background:linear-gradient(135deg,var(--gold),color-mix(in oklab,var(--olive) 62%,var(--gold)));
+  color:#fff;font:400 27px/1 'DM Sans',sans-serif;cursor:pointer;
+  box-shadow:0 14px 30px -12px rgba(28,32,24,.55),0 3px 10px rgba(28,32,24,.18);
+  display:none;align-items:center;justify-content:center;transition:transform .16s;
+}
+#bcsFab240:active{transform:scale(.94)}
+body.bcs-native #bcsFab240{display:flex}
+body.bcs-native:has(.overlay.on) #bcsFab240{opacity:0;pointer-events:none;transform:scale(.9)}
+#bcsSheet240 .sheet240{width:min(560px,100%)}
+.s240-label{font:800 9.5px/1.3 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:4px 2px 7px}
+.s240-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}
+.s240-cell{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:7px 4px;
+  border-radius:12px;border:1px solid var(--line2);background:color-mix(in oklab,var(--panel) 96%,transparent);
+  color:var(--ink2);font:700 10px/1.15 'DM Sans',sans-serif;text-align:center;cursor:pointer;transition:.15s;
+}
+.s240-cell b{font-size:17px;font-weight:700;line-height:1;color:var(--gold)}
+.s240-cell:hover{border-color:color-mix(in oklab,var(--gold) 40%,var(--line2));background:color-mix(in oklab,var(--gold) 7%,var(--panel))}
+.s240-cell:active{transform:scale(.96)}
+.s240-list{display:grid;gap:5px;max-height:38dvh;overflow:auto;overscroll-behavior:contain;padding:1px}
+.s240-act{
+  display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 9px;border-radius:10px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  font:700 11.5px/1.3 'DM Sans',sans-serif;text-align:left;cursor:pointer;
+}
+.s240-act:hover{border-color:color-mix(in oklab,var(--gold) 38%,var(--line2));color:var(--ink)}
+.s240-act span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s240-act em{font-style:normal;color:var(--gold);font-size:11px}
+@media (max-width:430px){
+  body.bcs-native .s240-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  body.bcs-native .s240-cell{min-height:66px;font-size:9.5px}
+  body.bcs-native .s240-act{min-height:46px;font-size:12px}
+}
+
+/* ---------- small mobile polish for the new layer ---------- */
+@media (max-width:430px){
+  body.bcs-native #desk240 *{-webkit-tap-highlight-color:transparent}
+  body.bcs-native #view-dashboard .sec-head h3{font-size:15px}
+  body.bcs-native #view-dashboard .sec-head .sub{font-size:11px;line-height:1.45}
+  body.bcs-native #view-dashboard .dash-grid{gap:10px!important}
+}
+</style>
+<script id="bcsDesk240Js">
+(function(){
+  'use strict';
+  var q=function(s,r){return (r||document).querySelector(s);};
+  var qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  function h(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function DB(){try{return typeof db!=='undefined'&&db?db:{};}catch(e){return {};}}
+  function dayISO(){try{return todayISO();}catch(e){return new Date().toISOString().slice(0,10);}}
+  function mny(v){v=Number(v)||0;if(v>=1e7)return '₹'+(v/1e7).toFixed(2)+' Cr';if(v>=1e5)return '₹'+(v/1e5).toFixed(1)+' L';return '₹'+Math.round(v).toLocaleString('en-IN');}
+  function safe(fn){try{return fn();}catch(e){return null;}}
+  function toastMsg(m,b){safe(function(){toast(m,b);});}
+
+  /* ================= 1 · DESK REPORT CARD ================= */
+  function deskData(){
+    var d=safe(function(){return bcs360Data();});
+    return d||null;
+  }
+  function attentionItems(){
+    var list=safe(function(){return nextBestActions();});
+    return (list||[]).slice(0,5);
+  }
+  function iconOf(kind){
+    return kind==='booking'||kind==='due'?'₹':kind==='visit'?'🧭':kind==='client'?'☎':kind==='advisor'?'♟':kind==='lead'?'🎯':kind==='watch'?'🔔':kind==='task'?'☑':kind==='doc'?'📄':kind==='mark'?'▣':'!';
+  }
+  function renderDesk(){
+    var host=q('#d240Kpis');
+    if(!host)return;
+    var d=deskData();
+    if(!d)return;
+    var kpis=[
+      {ic:'👥',k:'Clients',v:d.contacts.clients,s:d.contacts.active+' active',go:'clients'},
+      {ic:'☎',k:'Follow-ups due',v:d.contacts.dueFollow,s:d.contacts.dueFollow?'clear today':'all clear',go:'clients',warn:d.contacts.dueFollow>0},
+      {ic:'☑',k:'Tasks today',v:d.execution.tasksToday,s:d.execution.overdue?d.execution.overdue+' overdue':'on track',go:'dayplan',warn:d.execution.overdue>0},
+      {ic:'⏳',k:'Pending collection',v:mny(d.money.pendingTotal),s:'bookings · deals · plots',go:'pipeline',warn:d.money.pendingTotal>0},
+      {ic:'🏠',k:'Units tracked',v:d.projects.units,s:d.projects.unitsSold+' booked / sold',go:'inventory'},
+      {ic:'₹',k:'Live deals',v:d.money.deals,s:mny(d.money.dealVal),go:'pipeline'}
+    ];
+    host.innerHTML=kpis.map(function(x){
+      return '<button type="button" class="d240-kpi'+(x.warn?' warn':'')+'" data-d240="go" data-go="'+h(x.go)+'">'+
+        '<span class="d240-kpi-top"><i>'+x.ic+'</i><span>'+h(x.k)+'</span></span>'+
+        '<b>'+h(x.v)+'</b><small>'+h(x.s)+'</small></button>';
+    }).join('');
+
+    var items=attentionItems();
+    var att=q('#d240Attn');
+    if(att){
+      att.innerHTML=items.length?items.map(function(it,i){
+        return '<button type="button" class="d240-row" data-d240="attn" data-i="'+i+'" title="Open">'+
+          '<i>'+iconOf(it.kind)+'</i>'+
+          '<span class="t"><b>'+h(it.title)+'</b><small>'+h(it.sub)+'</small></span><em>Open</em></button>';
+      }).join(''):'<div class="d240-empty" style="padding:2px 0 4px">Aaj ka queue clear hai. Shuru karne ke liye ek record add karein:</div>'+
+        '<div class="d240-quick" style="grid-template-columns:1fr 1fr 1fr">'+
+        '<button type="button" class="d240-q" data-d240="quick" data-q="client"><b>＋</b>Client</button>'+
+        '<button type="button" class="d240-q" data-d240="quick" data-q="lead"><b>＋</b>Lead</button>'+
+        '<button type="button" class="d240-q" data-d240="quick" data-q="task"><b>＋</b>Task</button></div>';
+      var c=q('#d240AttnCount'); if(c)c.textContent=items.length?String(items.length):'0';
+      if(host.closest('#desk240'))host.closest('#desk240').classList.toggle('attn-empty',!items.length);
+    }
+  }
+  function placeDesk(card,hero,dash){
+    var mobile=false;
+    try{mobile=window.matchMedia('(max-width:430px)').matches;}catch(e){}
+    var jump=document.getElementById('bcsJump240');
+    var ref=mobile?(hero||dash.firstChild):(hero&&hero.nextSibling);
+    if(ref&&ref.parentNode)ref.parentNode.insertBefore(card,ref);
+    else dash.appendChild(card);
+    if(jump&&jump.parentNode)jump.parentNode.insertBefore(jump,card);
+  }
+  function mountDesk(){
+    var dash=document.getElementById('view-dashboard');
+    if(!dash||document.getElementById('desk240'))return;
+    var hero=dash.querySelector('.hero-life');
+    var card=document.createElement('section');
+    card.id='desk240';
+    card.className='desk240';
+    card.setAttribute('aria-label','Today desk report');
+    card.innerHTML=
+      '<div class="d240-head">'+
+        '<div><span class="d240-kicker">Today · desk report</span><h3>Aaj ka snapshot</h3>'+
+        '<p>Live numbers aapke data se — clients, follow-ups, tasks, collection aur inventory. Tap any number to open that desk.</p></div>'+
+        '<div class="d240-actions">'+
+          '<button type="button" class="d240-btn" data-d240="export-md">↓ Brief</button>'+
+          '<button type="button" class="d240-btn" data-d240="export-csv">↓ CSV</button>'+
+          '<button type="button" class="d240-btn" data-d240="refresh">↻ Refresh</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="d240-kpis" id="d240Kpis"></div>'+
+      '<div class="d240-split">'+
+        '<div class="d240-box d240-attn-box"><h4>Needs attention <span id="d240AttnCount">0</span></h4><div class="d240-attn" id="d240Attn"></div></div>'+
+        '<div class="d240-box"><h4>Quick actions</h4><div class="d240-quick" id="d240Quick"></div></div>'+
+      '</div>';
+    placeDesk(card,hero,dash);
+
+    var quick=q('#d240Quick');
+    if(quick){
+      quick.innerHTML=[
+        ['＋','Project','project'],['＋','Client','client'],['＋','Lead','lead'],['＋','Task','task'],
+        ['＋','Plot','plot'],['＋','Booking','booking'],['＋','Link','link'],['⌕','Search','search']
+      ].map(function(x){return '<button type="button" class="d240-q" data-d240="quick" data-q="'+x[2]+'"><b>'+x[0]+'</b>'+x[1]+'</button>';}).join('');
+    }
+
+    var jump=document.createElement('div');
+    jump.id='bcsJump240';
+    jump.setAttribute('role','navigation');
+    jump.setAttribute('aria-label','Dashboard sections');
+    jump.innerHTML=[
+      ['Aaj','#desk240'],['360','#command360'],['Calendar','#monthPanel'],['Tasks','#nextQueue'],
+      ['Corridors','#corridorGrid'],['Projects','#featuredGrid'],['Bookings','#bookingMiniPanel'],
+      ['News','#newsMiniPanel'],['Links','#linksMiniPanel'],['Top ↑','__top']
+    ].map(function(x){return '<button type="button" data-jump="'+x[1]+'">'+x[0]+'</button>';}).join('');
+    card.parentNode.insertBefore(jump,card);
+    renderDesk();
+  }
+
+  /* ================= 2 · EXPORTS ================= */
+  function briefText(){
+    var d=deskData()||{contacts:{},projects:{},money:{},execution:{}};
+    var items=attentionItems();
+    var L=[];
+    L.push('BCS DESK — DAILY BRIEF');
+    L.push(dayISO());
+    L.push('');
+    L.push('SNAPSHOT');
+    L.push('· Clients: '+(d.contacts.clients||0)+' ('+(d.contacts.active||0)+' active, '+(d.contacts.booked||0)+' booked)');
+    L.push('· Follow-ups due: '+(d.contacts.dueFollow||0));
+    L.push('· Tasks today: '+(d.execution.tasksToday||0)+' · overdue: '+(d.execution.overdue||0));
+    L.push('· Pending collection: '+mny(d.money.pendingTotal||0));
+    L.push('· Live deals: '+(d.money.deals||0)+' · value '+mny(d.money.dealVal||0));
+    L.push('· Units tracked: '+(d.projects.units||0)+' ('+(d.projects.unitsSold||0)+' booked/sold)');
+    L.push('· Visits today: '+(d.projects.visitsToday||0));
+    L.push('');
+    L.push('NEEDS ATTENTION');
+    if(items.length)items.forEach(function(it,i){L.push((i+1)+'. ['+it.kind+'] '+it.title+' — '+it.sub);});
+    else L.push('· Queue clear.');
+    L.push('');
+    L.push('Generated on-device by BCS Desk · bcs-desk-v240');
+    return L.join('\n');
+  }
+  function exportBrief(){
+    var txt=briefText();
+    var ok=safe(function(){
+      preview({title:'BCS daily brief',kind:'Desk report · '+dayISO(),text:txt,filename:'bcs-daily-brief-'+dayISO()+'.txt'});
+      return true;
+    });
+    if(!ok){
+      try{
+        var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);a.download='bcs-daily-brief-'+dayISO()+'.txt';a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);},1200);
+      }catch(e){toastMsg('Brief export failed',true);}
+    }
+  }
+  function exportCsv(){
+    var d=deskData()||{contacts:{},projects:{},money:{},execution:{}};
+    var items=attentionItems();
+    var rows=[['Section','Metric','Value']];
+    rows.push(['Contacts','Clients',d.contacts.clients||0]);
+    rows.push(['Contacts','Active clients',d.contacts.active||0]);
+    rows.push(['Contacts','Booked clients',d.contacts.booked||0]);
+    rows.push(['Contacts','Follow-ups due',d.contacts.dueFollow||0]);
+    rows.push(['Execution','Tasks today',d.execution.tasksToday||0]);
+    rows.push(['Execution','Overdue tasks',d.execution.overdue||0]);
+    rows.push(['Money','Pending collection',d.money.pendingTotal||0]);
+    rows.push(['Money','Live deals',d.money.deals||0]);
+    rows.push(['Money','Deal value',d.money.dealVal||0]);
+    rows.push(['Projects','Units tracked',d.projects.units||0]);
+    rows.push(['Projects','Booked / sold',d.projects.unitsSold||0]);
+    rows.push(['Projects','Visits today',d.projects.visitsToday||0]);
+    rows.push([]);
+    rows.push(['Attention','Type','Title','Detail']);
+    items.forEach(function(it){rows.push(['Attention',it.kind||'',it.title||'',it.sub||'']);});
+    var ok=safe(function(){csvDownload(rows,'bcs-desk-snapshot-'+dayISO()+'.csv');return true;});
+    if(!ok)toastMsg('CSV export not available',true);
+  }
+
+  /* ================= 3 · SHARED NAVIGATION ================= */
+  function goView(v){safe(function(){go(v);});}
+  function openAttn(i){
+    var items=attentionItems();
+    var it=items[i];
+    if(!it)return;
+    var kind=it.kind,id=it.id;
+    if(kind==='client')safe(function(){openClientProfile(id);});
+    else if(kind==='advisor')safe(function(){openAdvisorProfile(id);});
+    else if(kind==='booking')safe(function(){openBooking(id);});
+    else if(kind==='task')goView('dayplan');
+    else if(kind==='doc')safe(function(){openDoc(id);});
+    else if(kind==='mark')safe(function(){openMonthMark(null);});
+    else if(kind==='visit')safe(function(){openCalVisit(id,'');});
+    else if(kind==='due')safe(function(){openCalDue(id);});
+    else if(kind==='lead'){goView('leadgen');setTimeout(function(){safe(function(){window.cnFocusRecord('lead',id);});},160);}
+    else if(kind==='watch')safe(function(){openDetail(id);});
+    else goView('dashboard');
+  }
+  function quickAdd(kind){
+    if(kind==='project'){safe(function(){openNewProject();});return;}
+    if(kind==='client'){safe(function(){openClient(null);});return;}
+    if(kind==='lead'){safe(function(){openLead();});return;}
+    if(kind==='booking'){safe(function(){openBooking(null);});return;}
+    if(kind==='task'){goView('dayplan');setTimeout(function(){var t=document.getElementById('tTitle');if(t){t.focus();t.scrollIntoView({block:'center'});}},240);return;}
+    if(kind==='plot'){goView('inventory');setTimeout(function(){var b=document.getElementById('invRangeBtn');if(b)b.click();},240);return;}
+    if(kind==='link'){goView('links');setTimeout(function(){var b=document.getElementById('addLinkBtn');if(b)b.click();},240);return;}
+    if(kind==='news'){goView('news');setTimeout(function(){var b=document.getElementById('addNewsBtn');if(b)b.click();},240);return;}
+    if(kind==='search'){openPalette();return;}
+  }
+
+  /* ================= 4 · UNIVERSAL LAUNCHER ================= */
+  var IDX=null;
+  function actionList(){
+    return [
+      {ic:'＋',t:'Add project',s:'Create a new project file',type:'action',run:function(){openNewProject();}},
+      {ic:'＋',t:'Add client',s:'New client / requirement',type:'action',run:function(){openClient(null);}},
+      {ic:'＋',t:'Add lead',s:'Lead engine entry',type:'action',run:function(){openLead();}},
+      {ic:'＋',t:'Add task',s:'Day plan',type:'action',run:function(){quickAdd('task');}},
+      {ic:'＋',t:'Add booking',s:'Bookings & collections',type:'action',run:function(){openBooking(null);}},
+      {ic:'＋',t:'Generate plot range',s:'Inventory sheet',type:'action',run:function(){quickAdd('plot');}},
+      {ic:'☀',t:'Open daily brief',s:'Today summary',type:'action',run:function(){document.getElementById('dailyBriefBtn')?document.getElementById('dailyBriefBtn').click():goView('dashboard');}},
+      {ic:'📊',t:'Weekly report',s:'Desk performance',type:'action',run:function(){safe(function(){openWeekly();});}},
+      {ic:'🧾',t:'Download daily brief',s:'Text report',type:'action',run:exportBrief},
+      {ic:'⬇',t:'Download snapshot CSV',s:'Desk numbers',type:'action',run:exportCsv},
+      {ic:'🌙',t:'Toggle dark mode',s:'Theme',type:'action',run:function(){var b=document.getElementById('themeBtn')||document.getElementById('darkBtn');if(b)b.click();else document.body.classList.toggle('dark');}},
+      {ic:'✓',t:'Run visual QA',s:'Self check',type:'action',run:function(){safe(function(){window.BCS_LEVEL2.runQA();});}}
+    ];
+  }
+  function buildIndex(){
+    if(IDX)return IDX;
+    var out=[], d=DB();
+    qa('section.view').forEach(function(s){
+      var id=(s.id||'').replace(/^view-/,'');
+      if(!id)return;
+      var nav=q('[data-view="'+id+'"]');
+      var label=nav?String(nav.textContent||'').replace(/\s+/g,' ').trim():'';
+      if(!label)label=id.charAt(0).toUpperCase()+id.slice(1);
+      out.push({ic:'▤',t:label,s:'Page · '+id,type:'page',run:function(){goView(id);}});
+    });
+    (d.projects||[]).forEach(function(p){
+      out.push({ic:'🏗',t:p.name||'Project',s:'Project · '+(p.location||p.corridor||'Jaipur'),type:'project',run:function(){safe(function(){openDetail(p.id);});}});
+    });
+    (d.clients||[]).forEach(function(c){
+      out.push({ic:'👤',t:c.name||c.phone||'Client',s:'Client · '+(c.phone||c.clientStatus||''),type:'client',run:function(){safe(function(){openClientProfile(c.id);});}});
+    });
+    (d.developers||[]).forEach(function(x){
+      out.push({ic:'🏢',t:x.name||'Developer',s:'Developer · '+(x.phone||''),type:'developer',run:function(){safe(function(){openDeveloperProfile(x.id);});}});
+    });
+    (d.advisors||[]).forEach(function(x){
+      out.push({ic:'♟',t:x.name||'Advisor',s:'Advisor · '+(x.phone||x.status||''),type:'advisor',run:function(){safe(function(){openAdvisorProfile(x.id);});}});
+    });
+    (((d.leadgen||{}).leads)||[]).forEach(function(l){
+      out.push({ic:'🎯',t:l.name||l.phone||'Lead',s:'Lead · '+(l.status||'New'),type:'lead',run:function(){goView('leadgen');setTimeout(function(){safe(function(){window.cnFocusRecord('lead',l.id);});},160);}});
+    });
+    (d.plots||[]).forEach(function(p){
+      out.push({ic:'🏠',t:(p.plotNo?('Plot '+p.plotNo):'Plot')+(p.projectId?' · '+((d.projects||[]).filter(function(x){return x.id===p.projectId;})[0]||{}).name:''),s:'Plot · '+(p.status||'available'),type:'plot',run:function(){goView('inventory');}});
+    });
+    (d.links||[]).forEach(function(l){
+      out.push({ic:'🔗',t:l.name||l.url||'Link',s:'Link · '+((l.url||'').replace(/^https?:\/\//,'').slice(0,42)),type:'link',run:function(){safe(function(){bcsOpenInApp(l.name||'Website',l.url);});}});
+    });
+    (d.news||[]).forEach(function(n){
+      out.push({ic:'📰',t:n.title||'News',s:'News · '+(n.source||n.category||''),type:'news',run:function(){safe(function(){openNewsReader(n.id);});}});
+    });
+    IDX=out;
+    return out;
+  }
+  function paint(qtext){
+    var box=document.getElementById('bcsCmdResults');
+    if(!box)return;
+    var query=String(qtext||'').trim().toLowerCase();
+    var all=buildIndex().concat(actionList());
+    var scored=all.map(function(r){
+      var k=(r.t+' '+r.s+' '+r.type).toLowerCase();
+      var score=query? (String(r.t).toLowerCase().indexOf(query)===0?0:(k.indexOf(query)>-1?1:9)) : (r.type==='page'?0:2);
+      return {r:r,score:score};
+    }).filter(function(x){return x.score<9;});
+    scored.sort(function(a,b){return a.score-b.score||a.r.t.localeCompare(b.r.t);});
+    var list=scored.slice(0,30).map(function(x){return x.r;});
+    window.__bcs240res=list;
+    window.__bcs240sel=0;
+    if(!list.length){
+      box.innerHTML='<div class="bcs-deck-empty">Kuch nahi mila. “project”, “client”, “inventory” ya “add” try karein.</div>';
+      return;
+    }
+    box.innerHTML=list.map(function(r,i){
+      return '<button type="button" class="bcs-cmd-item k240'+(i===0?' hot':'')+'" data-k240="'+i+'">'+
+        '<span class="kic">'+r.ic+'</span>'+
+        '<span class="kc"><b>'+h(r.t)+'</b><small>'+h(r.s)+'</small></span>'+
+        '<span class="kt">'+h(r.type)+'</span></button>';
+    }).join('')+'<div class="bcs-cmd-foot">↵ open · ↑ ↓ move · esc close · ⌘K anytime</div>';
+  }
+  function highlight(i){
+    var box=document.getElementById('bcsCmdResults');
+    if(!box)return;
+    qa('.k240',box).forEach(function(b,j){b.classList.toggle('hot',j===i);});
+    var el=qa('.k240',box)[i];
+    if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+  }
+  function openPalette(){
+    var open=safe(function(){window.BCS_LEVEL2.openCommand();return true;});
+    if(!open){
+      var ov=document.getElementById('bcsCmdModal');
+      if(ov)safe(function(){showOverlay('bcsCmdModal');});
+    }
+    setTimeout(function(){
+      var inp=document.getElementById('bcsCmdInput');
+      if(inp){inp.placeholder='Search projects, clients, pages, actions…';inp.value='';}
+      paint('');
+      if(inp)inp.focus();
+    },50);
+  }
+  function closePalette(){safe(function(){closeModal('bcsCmdModal');});}
+
+  /* ================= 5 · QUICK ACTION SHEET ================= */
+  function pageActions(){
+    var view=document.querySelector('section.view.on');
+    if(!view)return [];
+    var els=qa('.adv-head-actions button, .adv-head-actions a[href], .toolbar button, .toolbar a[href], .sec-head button',view);
+    var seen={},out=[];
+    els.forEach(function(el){
+      if(!el||el.offsetParent===null)return;
+      if(el.classList.contains('xbtn'))return;
+      var txt=String(el.textContent||'').replace(/\s+/g,' ').trim();
+      if(!txt||txt.length>44)return;
+      var key=txt.toLowerCase();
+      if(seen[key])return;
+      seen[key]=1;
+      out.push({el:el,txt:txt});
+    });
+    return out.slice(0,14);
+  }
+  function currentView(){return document.querySelector('section.view.on');}
+  function viewName(){var v=currentView();return v?(v.id||'page').replace(/^view-/,''):'page';}
+  function biggestTable(v){var best=null,n=0;qa('table',v).forEach(function(t){if(t.offsetParent===null)return;var c=t.querySelectorAll('tr').length;if(c>n){n=c;best=t;}});return best;}
+  function pageRows(){
+    var v=currentView();if(!v)return [];
+    var rows=[],t=biggestTable(v);
+    if(t){
+      qa('tr',t).forEach(function(tr){
+        var cells=qa('th,td',tr).map(function(c){return String(c.innerText||'').replace(/\s+/g,' ').trim();});
+        if(cells.some(Boolean))rows.push(cells);
+      });
+    }
+    if(!rows.length){
+      rows.push(['Metric','Value']);
+      qa('.c360-tile,.d240-kpi,.kpi,.istat,.stat-card,.pulse-card,.news-stat',v).forEach(function(el){
+        var txt=String(el.innerText||'').replace(/\s+/g,' ').trim();
+        if(txt)rows.push([txt.split(' ')[0]||'Metric',txt]);
+      });
+    }
+    return rows;
+  }
+  function exportPageCsv(){
+    var rows=pageRows();
+    if(!rows.length){toastMsg('Is page par export karne layak data nahi mila',true);return;}
+    rows.unshift(['BCS · '+viewName()+' · '+dayISO()]);
+    csvDownload(rows,'bcs-'+viewName()+'-'+dayISO()+'.csv');
+  }
+  function copyPageSummary(){
+    var v=currentView();if(!v)return;
+    var lines=['BCS · '+viewName()+' · '+dayISO(),''];
+    qa('h2,h3,h4',v).forEach(function(el){var t=String(el.innerText||'').replace(/\s+/g,' ').trim();if(t&&t.length<90&&lines.indexOf(t)<0)lines.push('## '+t);});
+    var rows=pageRows();
+    rows.slice(0,30).forEach(function(r){lines.push('· '+r.join(' | '));});
+    var text=lines.join('\n');
+    var done=function(){toastMsg('Page summary copied');};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+    }else fallback();
+    function fallback(){
+      try{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+      catch(e){toastMsg('Copy not available',true);}
+    }
+  }
+  function buildSheet(){
+    var grid=document.getElementById('bcsSheetGrid');
+    if(grid){
+      grid.innerHTML=[
+        ['🏗','Project','project'],['👤','Client','client'],['🎯','Lead','lead'],['☑','Task','task'],
+        ['🏠','Plot','plot'],['💰','Booking','booking'],['🔗','Link','link'],['📰','News','news']
+      ].map(function(x){return '<button type="button" class="s240-cell" data-s240="quick" data-q="'+x[2]+'"><b>'+x[0]+'</b>'+x[1]+'</button>';}).join('');
+    }
+    var list=document.getElementById('bcsSheetPage');
+    if(!list)return;
+    var acts=pageActions();
+    list.innerHTML=acts.length?acts.map(function(a,i){
+      return '<button type="button" class="s240-act" data-s240="page" data-i="'+i+'"><span>'+h(a.txt)+'</span><em>→</em></button>';
+    }).join(''):'<div class="d240-empty">Is page par koi extra action nahi mila. Quick create use karein.</div>';
+    window.__bcs240page=acts;
+    var title=document.getElementById('bcsSheetTitle');
+    if(title){
+      var v=document.querySelector('section.view.on');
+      var id=v?(v.id||'').replace(/^view-/,''):'';
+      title.textContent=id?('Quick actions · '+id):'Quick actions';
+    }
+  }
+  function injectShell(){
+    if(!document.getElementById('bcsFab240')){
+      var fab=document.createElement('button');
+      fab.id='bcsFab240';fab.type='button';fab.setAttribute('aria-label','Quick actions');fab.innerHTML='＋';
+      document.body.appendChild(fab);
+      fab.addEventListener('click',function(){
+        buildSheet();
+        safe(function(){showOverlay('bcsSheet240');});
+      });
+    }
+    if(!document.getElementById('bcsSheet240')){
+      var ov=document.createElement('div');
+      ov.className='overlay';ov.id='bcsSheet240';
+      ov.innerHTML='<div class="modal sheet240" role="dialog" aria-modal="true" aria-label="Quick actions">'+
+        '<div class="modal-head"><h3 id="bcsSheetTitle">Quick actions</h3><button class="xbtn" type="button" data-close="bcsSheet240">✕</button></div>'+
+        '<div class="modal-body">'+
+          '<div class="s240-label">Create new</div><div class="s240-grid" id="bcsSheetGrid"></div>'+
+          '<div class="s240-label">On this page</div><div class="s240-list" id="bcsSheetPage"></div>'+
+          '<div class="s240-label" style="margin-top:12px">Report this page</div>'+
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+            '<button type="button" class="s240-act" data-s240="pagecsv"><span>⬇ Export table (CSV)</span><em>↓</em></button>'+
+            '<button type="button" class="s240-act" data-s240="pagesum"><span>⧉ Copy summary</span><em>⧉</em></button>'+
+          '</div>'+
+        '</div></div>';
+      document.body.appendChild(ov);
+    }
+  }
+
+  /* ================= 6 · EVENT WIRING ================= */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+
+    var cmdItem=t.closest('[data-k240]');
+    if(cmdItem){
+      e.preventDefault();e.stopPropagation();
+      var r=(window.__bcs240res||[])[+cmdItem.dataset.k240];
+      closePalette();
+      if(r&&r.run){setTimeout(function(){try{r.run();}catch(err){toastMsg('Action failed',true);}},20);}
+      return;
+    }
+
+    var d240=t.closest('[data-d240]');
+    if(d240){
+      var p=d240.dataset.d240;
+      if(p==='go'){var g=d240.dataset.go;if(g)goView(g);return;}
+      if(p==='attn'){openAttn(+d240.dataset.i);return;}
+      if(p==='quick'){quickAdd(d240.dataset.q);return;}
+      if(p==='export-md'){exportBrief();return;}
+      if(p==='export-csv'){exportCsv();return;}
+      if(p==='refresh'){renderDesk();IDX=null;toastMsg('Snapshot refreshed');return;}
+    }
+
+    var jump=t.closest('[data-jump]');
+    if(jump){
+      var sel=jump.dataset.jump;
+      if(sel==='__top'){window.scrollTo({top:0,behavior:'smooth'});return;}
+      var el=document.querySelector(sel);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+
+    var s240=t.closest('[data-s240]');
+    if(s240){
+      var kind=s240.dataset.s240;
+      if(kind==='quick'){
+        safe(function(){closeModal('bcsSheet240');});
+        setTimeout(function(){quickAdd(s240.dataset.q);},90);
+      }else if(kind==='page'){
+        var act=(window.__bcs240page||[])[+s240.dataset.i];
+        safe(function(){closeModal('bcsSheet240');});
+        if(act&&act.el)setTimeout(function(){try{act.el.click();}catch(err){}},110);
+      }else if(kind==='pagecsv'){
+        exportPageCsv();
+      }else if(kind==='pagesum'){
+        copyPageSummary();
+      }
+      return;
+    }
+
+    if(t.closest('#bcsAskBtn')){
+      setTimeout(function(){
+        var inp=document.getElementById('bcsCmdInput');
+        if(inp)inp.placeholder='Search projects, clients, pages, actions…';
+        paint('');
+      },40);
+    }
+  },true);
+
+  document.addEventListener('input',function(e){
+    if(e.target&&e.target.id==='bcsCmdInput'){
+      e.stopPropagation();
+      paint(e.target.value);
+    }
+  },true);
+
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&String(e.key).toLowerCase()==='k'){
+      e.preventDefault();openPalette();return;
+    }
+    var modal=document.getElementById('bcsCmdModal');
+    if(!modal||!modal.classList.contains('on'))return;
+    var res=window.__bcs240res||[];
+    var sel=window.__bcs240sel||0;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      if(!res.length)return;
+      e.preventDefault();e.stopPropagation();
+      sel=(sel+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;
+      window.__bcs240sel=sel;highlight(sel);
+    }else if(e.key==='Enter'){
+      if(!res.length)return;
+      e.preventDefault();e.stopPropagation();
+      var r=res[sel]||res[0];
+      closePalette();
+      if(r&&r.run)setTimeout(function(){try{r.run();}catch(err){toastMsg('Action failed',true);}},20);
+    }
+  },true);
+
+  /* ================= 7 · BOOT + RE-RENDER HOOKS ================= */
+  function boot(){
+    injectShell();
+    mountDesk();
+    renderDesk();
+    /* keep the card fresh after data changes and dashboard renders */
+    if(typeof window.renderDashboard==='function'&&!window.__bcs240r){
+      window.__bcs240r=true;
+      var orig=window.renderDashboard;
+      window.renderDashboard=function(){
+        var out=orig.apply(this,arguments);
+        try{renderDesk();}catch(e){}
+        return out;
+      };
+    }
+    if(typeof window.save==='function'&&!window.__bcs240s){
+      window.__bcs240s=true;
+      var os=window.save;
+      window.save=function(){
+        var out=os.apply(this,arguments);
+        IDX=null;
+        try{renderDesk();}catch(e){}
+        return out;
+      };
+    }
+    var v=document.querySelector('section.view.on');
+    if(v&&v.id==='view-dashboard')renderDesk();
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)try{renderDesk();}catch(e){}});
+    var lastMq=null;
+    try{
+      var mq=window.matchMedia('(max-width:430px)');
+      var onMq=function(){
+        if(lastMq===mq.matches)return;
+        lastMq=mq.matches;
+        var c=document.getElementById('desk240');
+        var dash=document.getElementById('view-dashboard');
+        if(c&&dash)placeDesk(c,dash.querySelector('.hero-life'),dash);
+      };
+      lastMq=mq.matches;
+      if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+    }catch(e){}
+    window.addEventListener('bcs:refresh',function(){IDX=null;try{renderDesk();}catch(e){}});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+  else boot();
+
+  window.BCS_DESK240={render:renderDesk,openPalette:openPalette,brief:briefText,quick:quickAdd,version:'240'};
 })();
 </script>
 
