@@ -78644,11 +78644,35 @@ body.bcs-native:has(.overlay.on) #bcsFab240{opacity:0;pointer-events:none;transf
     IDX=out;
     return out;
   }
+  /* v245 fix · palette now indexes every page tool (v241/v242) too */
+  function toolList(){
+    var out=[];
+    try{
+      var B=window.BCS_DESK241;
+      if(!B||!B.pages)return out;
+      var current='';
+      Object.keys(B.pages).forEach(function(vid){
+        var pg=B.pages[vid];
+        var label=pg&&pg.label?pg.label:vid;
+        var tools=[];
+        try{tools=pg.tools?pg.tools():[];}catch(e){tools=[];}
+        tools.forEach(function(x){
+          var t=String(x.t||'').trim();
+          if(!t)return;
+          out.push({ic:x.i||'⚙',t:t,s:label+' tools · '+String(x.d||''),type:'tool',run:function(){
+            safe(function(){go(vid);});
+            setTimeout(function(){safe(function(){window.BCS_DESK241.panel('tools');});},260);
+          }});
+        });
+      });
+    }catch(e){}
+    return out;
+  }
   function paint(qtext){
     var box=document.getElementById('bcsCmdResults');
     if(!box)return;
     var query=String(qtext||'').trim().toLowerCase();
-    var all=buildIndex().concat(actionList());
+    var all=buildIndex().concat(actionList()).concat(toolList());
     var scored=all.map(function(r){
       var k=(r.t+' '+r.s+' '+r.type).toLowerCase();
       var score=query? (String(r.t).toLowerCase().indexOf(query)===0?0:(k.indexOf(query)>-1?1:9)) : (r.type==='page'?0:2);
