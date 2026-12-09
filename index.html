@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BCS Desk — Jaipur Real Estate Advisory & Project Intelligence</title>
-<meta name="bcs-build" content="bcs-desk-v243">
-<!-- BCS DESK BUILD bcs-desk-v243 · in-app-first links (every external link opens the embed deck, source tab only on demand) + Gemini sidebar rework (in-app prompt composer, copy-first chips, optional embed attempt, external only on explicit click) + live feeds verified current-date (ticker/news/pulse auto-refresh chains) · v242 350 more per-page functionalities (10 per page × 35 pages) via the same tools sheet: lifecycle boards, payment schedules + overdue tracking, expense/cash-flow, RERA expiry, import mapping + undo, orphan/dead-record detectors, EMD + max-bid calcs, YT-Music audio mode with visible video tile, mobile close bar, flashcards, tax calendar, DIGIPIN distance + batch + self-test · v241 page-wise desk tools: every one of 35 pages gets an injected action bar + tools sheet with 5+ real actions (CSV export, copy summary, saved views, reminders, search jump plus page-specific match/funnel/scan/convert/generator tools), local-first saved views + page notes, real record browser with live search, zero dead buttons · v240 advisory-led consultancy design + iPhone 15 Pro app shell · v240 usable desk: live desk report card with real KPIs + attention queue + brief/CSV export, universal ⌘K launcher across every page/project/client/lead/plot/link/news, quick-action FAB sheet with current-page actions, mobile dashboard jump bar, tap-target + density polish · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
+<meta name="bcs-build" content="bcs-desk-v244">
+<!-- BCS DESK BUILD bcs-desk-v244 · state-wise live details: News + Market Pulse get a region selector (Jaipur default, all major states, Pan-India) fetching current-date headlines from Google News trusted chain + official state RERA / ET Realty / Housing / Magicbricks / 99acres trusted-source links, pulse state panel with cached snapshots + 10-min auto-refresh · v243 in-app-first links (every external link opens the embed deck, source tab only on demand) + Gemini sidebar rework (in-app prompt composer, copy-first chips, optional embed attempt, external only on explicit click) + live feeds verified current-date (ticker/news/pulse auto-refresh chains) · v242 350 more per-page functionalities (10 per page × 35 pages) via the same tools sheet: lifecycle boards, payment schedules + overdue tracking, expense/cash-flow, RERA expiry, import mapping + undo, orphan/dead-record detectors, EMD + max-bid calcs, YT-Music audio mode with visible video tile, mobile close bar, flashcards, tax calendar, DIGIPIN distance + batch + self-test · v241 page-wise desk tools: every one of 35 pages gets an injected action bar + tools sheet with 5+ real actions (CSV export, copy summary, saved views, reminders, search jump plus page-specific match/funnel/scan/convert/generator tools), local-first saved views + page notes, real record browser with live search, zero dead buttons · v240 advisory-led consultancy design + iPhone 15 Pro app shell · v240 usable desk: live desk report card with real KPIs + attention queue + brief/CSV export, universal ⌘K launcher across every page/project/client/lead/plot/link/news, quick-action FAB sheet with current-page actions, mobile dashboard jump bar, tap-target + density polish · v239 mobile work layer: phone-first action bars, inventory card sheet, full-height forms, 34–44px touch floor · v238 mobile overhaul: one-row contextual app bar (Search/Ask/Lock), single Tools dock button with a grid sheet, five-slot tab bar, full-height More navigator with recents + live search + empty state, wrapped dashboard hero CTAs, 38–40px tap targets, stall-proof sheets, keyboard-aware chrome · desktop nav + More + embed deck unchanged · single-file · zero-dependency · pinned More nav + drag-to-bar customization with persisted order + Applications hub + Content Growth Studio + Google field kit + Adobe Express + BCS EZWrite local whiteboard + Jaipur Property Map (source-attributed public portals: Aurum, Square Yards, PropertyWala, 2bigha, Real Estate India, Housing.com, IndiaProperty, TrueHomes24, Anarock media + official registers) · lead-to-referral ladder + free WhatsApp extractor, advisor/client routing, paced outreach + local wacrm handoff + local daily additions + IST live refresh engine + universal in-app web frame with reader fallback + unrestricted live public internet + persistent on-device storage + tiny build-update probe + full dark-mode safety net + command deck (today/client 360/closure timeline/compare/trust/money/tools/iPhone) + verification-first brief pack + data freshness layer + undo + offline queue + pull-to-refresh + DIGIPIN local grid converter with source-backed address standard -->
 <meta name="description" content="BCS (Business City Square) — private Jaipur real estate advisory desk for projects, inventory, client shortlists and daily plan.">
 <meta name="theme-color" content="#3A3928">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19329,7 +19329,7 @@ try{
 
     <div class="news-modes" id="newsModes">
       <button type="button" class="on" data-news-mode="feed">📰 My feed <span class="nm-count" id="newsFeedCount">0</span></button>
-      <button type="button" data-news-mode="live">📡 Live Jaipur <span class="live-dot"></span></button>
+      <button type="button" data-news-mode="live">📡 Live news <span class="live-dot"></span></button>
       <button type="button" data-news-mode="ideas">💡 Video ideas <span class="nm-count" id="newsIdeaCount">0</span></button>
       <button type="button" data-news-mode="videos">▶ Watch</button>
     </div>
@@ -19368,6 +19368,13 @@ try{
           <span id="liveUpdated">Not fetched yet</span>
         </div>
       </div>
+      <div class="rg-bar" id="newsRegionBar">
+        <label class="rg-lab" for="newsRegionSel">State / region</label>
+        <select id="newsRegionSel" class="rg-sel" aria-label="News region — Jaipur default, all states, Pan-India"></select>
+        <button type="button" class="btn ghost sm" id="newsRegionFetch">↻ Fetch region</button>
+        <span class="rg-meta" id="newsRegionMeta">Jaipur default · <span id="newsRegionTime">—</span></span>
+      </div>
+      <div class="rg-links" id="newsRegionLinks" aria-label="Trusted sources for the selected region"></div>
       <div class="live-sources" id="liveSources"></div>
       <form class="live-search" id="liveSearchForm" autocomplete="off">
         <input id="liveQuery" placeholder="Keyword search — JDA, RERA, Ajmer Road, new launch…" aria-label="Search live news">
@@ -20307,7 +20314,15 @@ try{
         <div class="live-market-wrap" id="liveMarketStrip" role="status" aria-live="polite">
           <div class="lm-head"><span class="lm-live"><i></i>LIVE MARKET</span><span class="lm-legend">FX · gold · silver · crypto live — fuel · indices reference</span><span class="lm-updated" id="liveMarketUpdated">Updated just now</span><button type="button" class="btn ghost sm" id="liveMarketRefresh" title="Refresh market data">↻</button></div>
           <div class="lm-row" id="liveMarketRow"></div>
-        </div> Aurum + Square Yards + 2bigha + PropertyWala + Real Estate India</div>
+        </div>
+        <div class="rg-bar" id="pulseRegionBar">
+          <label class="rg-lab" for="pulseRegionSel">State pulse</label>
+          <select id="pulseRegionSel" class="rg-sel" aria-label="Market pulse region — Jaipur default, all states, Pan-India"></select>
+          <button type="button" class="btn ghost sm" id="pulseRegionFetch">↻ Fetch state pulse</button>
+          <span class="rg-meta">FX · gold · silver = Pan-India · <span id="pulseRegionTime">—</span></span>
+        </div>
+        <div class="rg-links" id="pulseRegionLinks" aria-label="Trusted sources for the selected region"></div>
+        <div class="sp-panel" id="statePulse" aria-live="polite"></div> Aurum + Square Yards + 2bigha + PropertyWala + Real Estate India</div>
         <h2 class="adv-title">Jaipur market,<br><em>paanch sources, ek tab.</em></h2>
         <p class="adv-sub">Aurum Pulse + Square Yards + 2bigha (plots map) + PropertyWala (search + news) + Real Estate India (19,800+ listings) — ek hi jagah compare aur reuse karo. Apartments ke liye Pulse/SY/PW/REI, plots ke liye 2bigha. BCS apne project ka rate inke median se match karke Trust Sheet me lagata hai. <b>Vaishali, Mansarovar, Jagatpura, Ajmer Road</b> — verified listings + developer pipeline + live news ek sath.</p>
       </div>
@@ -78484,7 +78499,7 @@ body.bcs-native:has(.overlay.on) #bcsFab240{opacity:0;pointer-events:none;transf
     if(items.length)items.forEach(function(it,i){L.push((i+1)+'. ['+it.kind+'] '+it.title+' — '+it.sub);});
     else L.push('· Queue clear.');
     L.push('');
-    L.push('Generated on-device by BCS Desk · bcs-desk-v243');
+    L.push('Generated on-device by BCS Desk · bcs-desk-v244');
     return L.join('\n');
   }
   function exportBrief(){
@@ -79148,7 +79163,7 @@ body.bcs-native:has(.overlay.on) #bcsFab240{opacity:0;pointer-events:none;transf
     var rows=viewRows();
     rows.slice(0,24).forEach(function(r){L.push('· '+r.join(' | '));});
     L.push('');
-    L.push('Generated on-device · bcs-desk-v243');
+    L.push('Generated on-device · bcs-desk-v244');
     return L.join('\n');
   }
   function remindPage(){
@@ -83921,6 +83936,241 @@ body.bcs-native .yt-audiocard .ymc-tile{width:116px;height:66px}
     }catch(err){}
     try{ window.open(href,'_blank','noopener'); }catch(e2){}
   }, false);
+})();
+</script>
+
+<style id="bcsRegion244Css">
+/* v244 — state-wise region selector on News + Market Pulse (Jaipur default, Pan-India) */
+.rg-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px;padding:9px 12px;border:1px solid var(--line2,var(--line));border-radius:14px;background:color-mix(in oklab,var(--panel,#fff) 94%,transparent)}
+.rg-lab{font:800 10px/1 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rg-sel{min-height:38px;max-width:min(240px,58vw);padding:0 10px;border-radius:10px;border:1px solid var(--line2,var(--line));background:color-mix(in oklab,var(--panel,#fff) 96%,transparent);color:var(--ink);font:600 12.5px/1 'DM Sans',sans-serif}
+.rg-meta{font-size:10.5px;color:var(--mut);line-height:1.4}
+.rg-note{font:800 9.5px/1 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#C79A2E)}
+.rg-links{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.rg-chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line2,var(--line));background:transparent;color:var(--ink2,var(--ink));font:700 10.5px/1 'DM Sans',sans-serif;text-decoration:none;transition:.15s}
+.rg-chip:hover{border-color:color-mix(in oklab,var(--gold,#C79A2E) 45%,var(--line));background:color-mix(in oklab,var(--gold,#C79A2E) 8%,var(--panel,#fff));color:var(--ink)}
+.rg-chip.gov{border-color:color-mix(in oklab,#2F6644 45%,var(--line));color:#2F6644}
+.sp-panel{margin:6px 0 14px;padding:10px;border:1px solid var(--line2,var(--line));border-radius:14px;background:color-mix(in oklab,var(--panel,#fff) 96%,transparent)}
+.sp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.sp-head b{font:600 14px/1.2 'Fraunces',serif;color:var(--ink)}
+.sp-head span{font-size:10px;color:var(--mut)}
+.sp-item{display:flex;gap:8px;align-items:flex-start;width:100%;padding:8px 6px;border-bottom:1px dashed var(--line2,var(--line));color:var(--ink2,var(--ink));text-decoration:none;transition:.15s}
+.sp-item:last-child{border-bottom:0}
+.sp-item:hover{background:color-mix(in oklab,var(--gold,#C79A2E) 7%,var(--panel,#fff))}
+.sp-item .sp-dot{flex:none;width:7px;height:7px;border-radius:50%;margin-top:5px;background:var(--gold,#C79A2E)}
+.sp-item b{font-size:12px;font-weight:700;line-height:1.45;color:var(--ink)}
+.sp-item small{display:block;font-size:10px;color:var(--mut);margin-top:2px}
+.sp-empty{padding:10px 4px;font-size:11.5px;color:var(--mut);line-height:1.6}
+@media (max-width:430px){ .rg-sel{max-width:100%;flex:1 1 100%} .rg-bar .btn{flex:1} }
+</style>
+<script id="bcsRegion244Js">
+(function(){
+  'use strict';
+  /* v244 · state-wise live details for News + Market Pulse.
+     Jaipur is the default; every major state + Pan-India available.
+     Headlines come from Google News RSS (rss2json) — same trusted chain as the
+     news desk. Trusted-source links (state RERA, ET Realty, Housing, Magicbricks,
+     99acres, Google News) open inside the app first via the v243 interceptor. */
+  var REGIONS=[
+    {id:'jaipur',    label:'Jaipur (default)',          q:'Jaipur real estate JDA RERA property when:2d',            rera:'https://rera.rajasthan.gov.in',            city:'jaipur'},
+    {id:'rajasthan', label:'Rajasthan (state)',          q:'Rajasthan real estate RERA JDA property when:2d',         rera:'https://rera.rajasthan.gov.in',            city:'jaipur'},
+    {id:'delhi',     label:'Delhi NCR',                  q:'Delhi NCR real estate RERA property when:2d',             rera:'https://rera.delhi.gov.in',                city:'delhi'},
+    {id:'gurugram',  label:'Gurugram · Haryana',         q:'Gurugram real estate property HRERA when:2d',             rera:'https://hrera.nic.in',                     city:'gurgaon'},
+    {id:'noida',     label:'Noida · Greater Noida (UP)', q:'Noida Greater Noida real estate RERA property when:2d',   rera:'https://uprera.gov.in',                    city:'noida'},
+    {id:'lucknow',   label:'Lucknow · Uttar Pradesh',    q:'Lucknow Uttar Pradesh real estate RERA property when:2d', rera:'https://uprera.gov.in',                    city:'lucknow'},
+    {id:'mumbai',    label:'Mumbai · Maharashtra',       q:'Mumbai real estate RERA MahaRERA property when:2d',       rera:'https://maharera.mahaonline.gov.in',       city:'mumbai'},
+    {id:'pune',      label:'Pune · Maharashtra',         q:'Pune real estate RERA property when:2d',                  rera:'https://maharera.mahaonline.gov.in',       city:'pune'},
+    {id:'bengaluru', label:'Bengaluru · Karnataka',      q:'Bengaluru real estate RERA property when:2d',             rera:'https://rera.karnataka.gov.in',            city:'bangalore'},
+    {id:'hyderabad', label:'Hyderabad · Telangana',      q:'Hyderabad real estate RERA property when:2d',             rera:'https://rera.telangana.gov.in',            city:'hyderabad'},
+    {id:'chennai',   label:'Chennai · Tamil Nadu',       q:'Chennai real estate RERA property when:2d',               rera:'https://rera.gov.in',                      city:'chennai'},
+    {id:'ahmedabad', label:'Ahmedabad · Gujarat',        q:'Ahmedabad real estate RERA GujRERA property when:2d',     rera:'https://gujrera.gujarat.gov.in',           city:'ahmedabad'},
+    {id:'indore',    label:'Indore · Madhya Pradesh',    q:'Indore Madhya Pradesh real estate RERA property when:2d', rera:'https://rera.mp.gov.in',                   city:'indore'},
+    {id:'kolkata',   label:'Kolkata · West Bengal',      q:'Kolkata real estate HIRA property when:2d',               rera:'https://rera.gov.in',                      city:'kolkata'},
+    {id:'panindia',  label:'Pan-India (all updates)',    q:'India real estate market RERA housing policy launch when:2d', rera:'https://rera.gov.in',                  city:null}
+  ];
+  function byId(id){for(var i=0;i<REGIONS.length;i++){if(REGIONS[i].id===id)return REGIONS[i];}return REGIONS[0];}
+  function getRegion(){try{return localStorage.getItem('bcs_region_v1')||'jaipur';}catch(e){return 'jaipur';}}
+  function setRegion(id){try{localStorage.setItem('bcs_region_v1',id);}catch(e){}}
+  function q(s){return document.querySelector(s);}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function gnewsUrl(rg){return 'https://news.google.com/search?q='+encodeURIComponent(rg.q)+'&hl=en-IN&gl=IN&ceid=IN:en';}
+  function rssOf(rg){return 'https://news.google.com/rss/search?q='+encodeURIComponent(rg.q)+'&hl=en-IN&gl=IN&ceid=IN:en';}
+
+  function fillSelect(sel, current){
+    if(!sel)return;
+    sel.innerHTML=REGIONS.map(function(r){return '<option value="'+r.id+'"'+(r.id===current?' selected':'')+'>'+esc(r.label)+'</option>';}).join('');
+  }
+  function trustedLinks(rg){
+    var L=[
+      {t:'State RERA (gov)', u:rg.rera, gov:true},
+      {t:'RERA directory (gov)', u:'https://rera.gov.in', gov:true},
+      {t:'ET Realty', u:'https://realty.economictimes.indiatimes.com'},
+      {t:'Google News · '+rg.label.split(' (')[0], u:gnewsUrl(rg)}
+    ];
+    if(rg.city){
+      L.push({t:'Housing · '+rg.label.split(' (')[0].split(' ·')[0], u:'https://www.housing.com/in/buy/'+rg.city});
+      L.push({t:'Magicbricks', u:'https://www.magicbricks.com/'});
+      L.push({t:'99acres', u:'https://www.99acres.com/'});
+    }
+    return L.map(function(x){
+      return '<a class="rg-chip'+(x.gov?' gov':'')+'" href="'+esc(x.u)+'" target="_blank" rel="noopener" title="'+esc(x.t)+' — opens inside the app first">'+(x.gov?'🏛 ':'↗ ')+esc(x.t)+'</a>';
+    }).join('');
+  }
+  function fmtTime(at){try{return at?new Date(at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'—';}catch(e){return '—';}}
+
+  /* fallback fetch: Google News RSS directly via allorigins + DOMParser —
+     used automatically when rss2json is rate-limited (503). Free, no key. */
+  function altFetchRss(rss){
+    return fetchWithTimeout('https://api.allorigins.win/raw?url='+encodeURIComponent(rss),{cache:'no-store'},12000).then(function(res){
+      if(!res.ok)throw new Error('allorigins '+res.status);
+      return res.text();
+    }).then(function(xml){
+      var doc=new DOMParser().parseFromString(xml,'text/xml');
+      var nodes=Array.prototype.slice.call(doc.querySelectorAll('item')).slice(0,30);
+      if(!nodes.length)throw new Error('allorigins empty');
+      var out=[];
+      nodes.forEach(function(n){
+        var g=function(t){var e2=n.querySelector(t);return e2?String(e2.textContent||'').trim():'';};
+        var title=g('title'),link=g('link'),src=g('source')||'Google News',pd=g('pubDate');
+        if(!title||!link)return;
+        var dl='';
+        try{var dt=new Date(pd);if(!isNaN(dt))dl=dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}catch(e){}
+        out.push({title:title.slice(0,180),link:link,source:src,dateLabel:dl,summary:''});
+      });
+      if(!out.length)throw new Error('allorigins parse empty');
+      return out;
+    });
+  }
+  /* wrap the global news engine so News + Pulse both get the fallback.
+     503-backoff: once rss2json rate-limits, skip it for 5 min (faster + no spam). */
+  (function(){
+    if(typeof fetchLiveFeedRss!=='function')return;
+    var orig=fetchLiveFeedRss;
+    var last503=0;
+    var wrapped=function(rss){
+      if(Date.now()-last503<5*60000)return altFetchRss(rss);
+      return orig(rss).catch(function(err){
+        var msg=String(err&&err.message||err);
+        if(/503|rate|429/i.test(msg)){ last503=Date.now(); }
+        return altFetchRss(rss);
+      });
+    };
+    try{ window.fetchLiveFeedRss=wrapped; }catch(e){}
+  })();
+
+  /* ---------- NEWS page ---------- */
+  function wireNews(){
+    var sel=q('#newsRegionSel');if(!sel)return;
+    var cur=getRegion();
+    fillSelect(sel,cur);
+    var rg=byId(cur);
+    var links=q('#newsRegionLinks');if(links)links.innerHTML=trustedLinks(rg);
+    var timeEl=q('#newsRegionTime');
+    if(timeEl&&typeof liveState!=='undefined'&&liveState.fetchedAt)timeEl.textContent=fmtTime(liveState.fetchedAt);
+    function apply(fetchNow){
+      var r2=byId(sel.value);
+      setRegion(r2.id);
+      var lk=q('#newsRegionLinks');if(lk)lk.innerHTML=trustedLinks(r2);
+      if(fetchNow&&typeof fetchLiveNews==='function'){
+        fetchLiveNews(typeof liveState!=='undefined'&&liveState.sourceId?liveState.sourceId:undefined, r2.q).catch(function(){});
+        var m2=q('#newsRegionMeta');
+        if(m2)m2.innerHTML=esc(r2.label)+' · <span id="newsRegionTime">fetching…</span>';
+        var wait=setInterval(function(){
+          if(typeof liveState==='undefined'||liveState.loading)return;
+          clearInterval(wait);
+          var m3=q('#newsRegionMeta'),t3=q('#newsRegionTime');
+          if(m3)m3.innerHTML=esc(r2.label)+' · <span id="newsRegionTime">'+fmtTime(liveState.fetchedAt)+'</span>';
+          if(t3)t3.textContent=fmtTime(liveState.fetchedAt);
+        },400);
+        setTimeout(function(){clearInterval(wait);},30000);
+      }
+    }
+    sel.addEventListener('change',function(){apply(true);});
+    var fb=q('#newsRegionFetch');
+    if(fb)fb.addEventListener('click',function(){apply(true);});
+    /* on first live-tab activation, if a non-default region is stored, use it */
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('[data-news-mode="live"]'):null;
+      if(!b)return;
+      var r2=byId(getRegion());
+      if(r2.id!=='jaipur'&&typeof fetchLiveNews==='function'&&(typeof liveState==='undefined'||!liveState.fetchedAt)){
+        setTimeout(function(){apply(true);},150);
+      }
+    });
+  }
+
+  /* ---------- MARKET PULSE page ---------- */
+  var pulseBusy=false;
+  function renderPulse(rg,items,at,err){
+    var host=q('#statePulse');if(!host)return;
+    var head='<div class="sp-head"><b>'+esc(rg.label)+' — state pulse</b><span>'+(at?('updated '+fmtTime(at)):'')+' · current-date headlines · trusted feeds</span></div>';
+    var body='';
+    if(err)body='<div class="sp-empty">'+esc(err)+'<br>↻ Fetch dobara try karein — ya neeche trusted links directly kholein.</div>';
+    else if(!items||!items.length)body='<div class="sp-empty">Abhi koi fresh headline nahi mila. ↻ Fetch dabayein.</div>';
+    else body=items.slice(0,8).map(function(it){
+      return '<a class="sp-item" href="'+esc(it.link)+'" target="_blank" rel="noopener" title="'+esc(it.title)+' — opens inside the app first">'+
+        '<span class="sp-dot"></span><span><b>'+esc(it.title)+'</b><small>'+esc(it.source||'Google News')+(it.dateLabel?(' · '+esc(it.dateLabel)):'')+' · live</small></span></a>';
+    }).join('');
+    host.innerHTML=head+body;
+  }
+  function pulseFetch(){
+    var sel=q('#pulseRegionSel');if(!sel||pulseBusy)return;
+    var rg=byId(sel.value);
+    setRegion(rg.id);
+    var lk=q('#pulseRegionLinks');if(lk)lk.innerHTML=trustedLinks(rg);
+    pulseBusy=true;
+    var done=function(items,err){
+      pulseBusy=false;
+      var at=err?0:Date.now();
+      renderPulse(rg,items,at,err);
+      var t2=q('#pulseRegionTime');if(t2)t2.textContent=err?'retry':fmtTime(at);
+      if(!err){try{localStorage.setItem('bcs_pulse_region_v1',JSON.stringify({id:rg.id,at:at,items:items}));}catch(e){}}
+    };
+    if(typeof fetchLiveFeedRss!=='function'){done(null,'Live engine load nahi hua.');return;}
+    fetchLiveFeedRss(rssOf(rg)).then(function(items){done(items,null);}).catch(function(){
+      if(typeof altFetchRss==='function'){
+        altFetchRss(rssOf(rg)).then(function(items){done(items,null);}).catch(function(){done(null,'Fetch nahi hua — feed host rate-limiting hai, thodi der baad ↻ retry karein.');});
+      }else{
+        done(null,'Fetch nahi hua — network slow hai, ↻ retry karein.');
+      }
+    });
+  }
+  function wirePulse(){
+    var sel=q('#pulseRegionSel');if(!sel)return;
+    var cur=getRegion();
+    fillSelect(sel,cur);
+    var rg=byId(cur);
+    var links=q('#pulseRegionLinks');if(links)links.innerHTML=trustedLinks(rg);
+    /* paint cached snapshot instantly */
+    var snap=null;
+    try{snap=JSON.parse(localStorage.getItem('bcs_pulse_region_v1')||'null');}catch(e){}
+    if(snap&&snap.id===cur&&snap.items&&snap.items.length){
+      renderPulse(rg,snap.items,snap.at,null);
+      var t2=q('#pulseRegionTime');if(t2)t2.textContent=fmtTime(snap.at);
+    }else{
+      renderPulse(rg,null,0,null);
+    }
+    sel.addEventListener('change',pulseFetch);
+    var fb=q('#pulseRegionFetch');
+    if(fb)fb.addEventListener('click',pulseFetch);
+    /* auto-refresh: when pulse page visible and snapshot older than 10 min */
+    setInterval(function(){
+      if(!document.getElementById('view-pulse')||!document.getElementById('view-pulse').classList.contains('on'))return;
+      if(document.visibilityState!=='visible')return;
+      var s2=null;try{s2=JSON.parse(localStorage.getItem('bcs_pulse_region_v1')||'null');}catch(e){}
+      var r2=byId(getRegion());
+      if(!s2||s2.id!==r2.id||!s2.at||Date.now()-s2.at>10*60000){pulseFetch();}
+    },25000);
+    if(document.getElementById('view-pulse').classList.contains('on'))setTimeout(pulseFetch,600);
+  }
+
+  function boot244(){
+    wireNews();
+    wirePulse();
+    window.BCS_REGIONS_244={regions:REGIONS,get:getRegion,set:setRegion,pulseFetch:pulseFetch};
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot244,{once:true});
+  else boot244();
 })();
 </script>
 
